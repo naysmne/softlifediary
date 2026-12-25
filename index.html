@@ -1555,8 +1555,67 @@ function renderMoney() {
     '<details class="card coll" data-coll="ns" style="margin-top:14px"' + (mo.open.ns ? ' open' : '') + '><summary><span style="display:grid"><span class="cap">No-spend days</span><b>' + nsMonth + ' this month' + (data.money.nospend[TODAY] ? ' \u00b7 today \u2661' : '') + '</b></span></summary><div>' +
       '<button type="button" class="pill' + (data.money.nospend[TODAY] ? ' solid' : '') + '" data-mo="ns" aria-pressed="' + !!data.money.nospend[TODAY] + '">' + (data.money.nospend[TODAY] ? 'Today is a no-spend day \u2661' : 'Today was a no-spend day') + '</button>' +
       '<span>' + nsMonth + ' this month' + (nsStreak() > 1 ? ' \u00b7 ' + nsStreak() + '-day streak' : '') + '</span>' +
-      calendarSimple(THIS_MONTH, (k) => data.money.nospend[k]) + '</div></details>' + spendCard();
+      calendarSimple(THIS_MONTH, (k) => data.money.nospend[k]) + '</div></details>' + spendCard() + debtCard();
 }
+if (!data.money.debts) data.money.debts = [];
+const db = { form: null, manage: '', del: '', pay: '', msg: '' };
+function debtPaid(d) { return Math.round((d.payments || []).reduce((a, p) => a + p.amt, 0) * 100) / 100; }
+function syncDebtSpends() {
+  data.money.spends = data.money.spends.filter((x) => x.from !== 'debt');
+  data.money.debts.forEach((d) => (d.payments || []).forEach((p) => { data.money.spends.push({ id: 'db_' + p.id, from: 'debt', date: p.date, amt: p.amt, cat: 'Debt', note: 'Paid \u00b7 ' + d.name }); delete data.money.nospend[p.date]; }));
+}
+function debtCard() {
+  const L = data.money.debts; const owe = L.reduce((a, d) => a + Math.max(0, d.total - debtPaid(d)), 0);
+  const form = (d) => '<div class="card hcard wform" style="margin-top:10px"><b>' + (d.id ? 'Edit debt' : 'Add a debt') + '</b>' +
+    '<label for="db-name">What is it?</label><input id="db-name" maxlength="50" placeholder="PTPTN, car loan, credit card, owe Aina" value="' + esc(d.name || '') + '">' +
+    '<div class="two"><label>Total amount (RM)<input type="number" inputmode="decimal" min="0" step="any" id="db-total" value="' + esc(d.total || '') + '"></label><label>Monthly payment (optional)<input type="number" inputmode="decimal" min="0" step="any" id="db-monthly" value="' + esc(d.monthly || '') + '"></label></div>' +
+    '<label for="db-note">Note (optional)</label><input id="db-note" maxlength="80" placeholder="Due every 15th" value="' + esc(d.note || '') + '">' +
+    '<div class="msg" role="status">' + esc(db.msg) + '</div><div class="acts" style="margin:0"><button type="button" class="solid" data-db="save">Save</button><button type="button" data-db="cancel">Cancel</button></div></div>';
+  return '<details class="card coll" data-coll="db" style="margin-top:14px"' + (mo.open.db ? ' open' : '') + '><summary><span style="display:grid"><span class="cap">Debts</span><b>' + (L.length ? (owe > 0 ? rm(owe) + ' left to pay' : 'All paid off \u2661') : 'Track what you owe') + '</b></span></summary><div>' +
+    L.map((d) => {
+      if (db.form && db.form.id === d.id) return form(db.form);
+      const paid = debtPaid(d); const left = Math.max(0, d.total - paid); const pct = d.total ? Math.min(100, Math.round((paid / d.total) * 100)) : 0; const mg = db.manage === d.id;
+      const pays = (d.payments || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+      return '<div class="card hcard" style="margin-top:10px;gap:6px"><div class="lvhead"><div style="flex:1;min-width:0"><b>' + esc(d.name) + '</b><span class="small" style="display:block">' + (left > 0 ? rm(left) + ' left of ' + rm(d.total) : 'Paid off \u2661 alhamdulillah') + (d.monthly ? ' \u00b7 ' + rm(d.monthly) + '/month' : '') + '</span></div>' +
+        '<button type="button" class="lvmini" data-dbmanage="' + esc(d.id) + '" aria-pressed="' + mg + '" aria-label="' + (mg ? 'Done editing' : 'Edit or delete') + '">' + (mg ? '\u2713' : '\u22ef') + '</button></div>' +
+        '<span class="bar"><i style="width:' + pct + '%"></i></span><span class="small">' + pct + '% paid' + (d.note ? ' \u00b7 ' + esc(d.note) : '') + '</span>' +
+        (left > 0 ? (db.pay === d.id ? '<div class="two"><label>Amount paid (RM)<input type="number" inputmode="decimal" min="0" step="any" id="db-amt" value="' + esc(d.monthly ? Math.min(d.monthly, left) : '') + '"></label><label>Date<input type="date" id="db-date" value="' + TODAY + '" max="' + TODAY + '"></label></div><div class="acts" style="margin:0"><button type="button" class="solid" data-db="paysave" data-id="' + esc(d.id) + '">Save payment</button><button type="button" data-db="paycancel">Cancel</button></div>' : '<button type="button" class="pill solid" data-dbpay="' + esc(d.id) + '">I paid some today</button>') : '') +
+        (mg ? (pays.length ? '<span class="fl2">Payments</span>' + pays.map((p) => '<div class="row" style="align-items:center;border-top:1px solid var(--line);padding-top:6px"><span>' + rm(p.amt) + ' <span class="small">\u00b7 ' + esc(fmtDate(p.date)) + '</span></span><button type="button" class="del" data-dbprm="' + esc(p.id) + '" data-id="' + esc(d.id) + '" aria-label="Delete this payment">\u00d7</button></div>').join('') : '') +
+          (db.del === d.id ? '<div class="ask" role="alert"><p>Delete \u201c' + esc(d.name) + '\u201d and its payments? They\u2019ll be removed from Spend today too.</p><div class="acts" style="margin:0"><button type="button" class="solid" data-db="delyes" data-id="' + esc(d.id) + '">Yes, delete</button><button type="button" data-db="delno">Keep it</button></div></div>'
+            : '<div class="acts" style="margin:0"><button type="button" data-db="edit" data-id="' + esc(d.id) + '">Edit</button><button type="button" data-db="del" data-id="' + esc(d.id) + '">Delete</button></div>') : '') + '</div>';
+    }).join('') +
+    (db.form && !db.form.id ? form(db.form) : '<button type="button" class="addbtn" data-db="add" style="margin-top:10px">+ Add a debt</button>') +
+    '<span class="small" style="display:block;margin-top:8px">Payments you log here are added to Spend today automatically.</span></div></details>';
+}
+$('money').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const ds = b.dataset; const D = (id) => data.money.debts.find((d) => d.id === id);
+  if (ds.db === 'add') { db.form = {}; db.msg = ''; }
+  else if (ds.db === 'cancel') db.form = null;
+  else if (ds.db === 'save' && db.form) {
+    const name = $('db-name').value.trim(); const total = parseFloat($('db-total').value);
+    if (!name) { db.msg = 'Give it a name first.'; renderMoney(); $('db-name').focus(); return; }
+    if (!(total > 0)) { db.msg = 'Add the total amount.'; renderMoney(); $('db-total').focus(); return; }
+    const rec = { name, total: Math.round(total * 100) / 100, monthly: parseFloat($('db-monthly').value) > 0 ? Math.round(parseFloat($('db-monthly').value) * 100) / 100 : '', note: $('db-note').value.trim() };
+    if (db.form.id) Object.assign(D(db.form.id), rec); else data.money.debts.push(Object.assign({ id: newId(), payments: [], created: TODAY }, rec));
+    db.form = null; db.manage = ''; save();
+  }
+  else if (ds.dbmanage) { db.manage = db.manage === ds.dbmanage ? '' : ds.dbmanage; db.del = ''; }
+  else if (ds.db === 'edit') { db.form = Object.assign({}, D(ds.id)); db.msg = ''; }
+  else if (ds.db === 'del') db.del = ds.id;
+  else if (ds.db === 'delno') db.del = '';
+  else if (ds.db === 'delyes') { data.money.debts = data.money.debts.filter((d) => d.id !== ds.id); db.del = ''; db.manage = ''; syncDebtSpends(); save(); }
+  else if (ds.dbpay) db.pay = ds.dbpay;
+  else if (ds.db === 'paycancel') db.pay = '';
+  else if (ds.db === 'paysave') {
+    const d = D(ds.id); const amt = parseFloat($('db-amt').value); if (!(amt > 0)) { $('db-amt').focus(); return; }
+    (d.payments = d.payments || []).push({ id: newId(), date: $('db-date').value || TODAY, amt: Math.round(amt * 100) / 100 });
+    db.pay = ''; syncDebtSpends(); save();
+    if (debtPaid(d) >= d.total) { toast('Debt paid off! Alhamdulillah, so proud of you \u2661'); fxFall(); } else toast('Payment saved \u2661 one step lighter');
+  }
+  else if (ds.dbprm) { const d = D(ds.id); d.payments = d.payments.filter((p) => p.id !== ds.dbprm); syncDebtSpends(); save(); }
+  else return;
+  renderMoney();
+});
 function spendCard() {
   const today = data.money.spends.filter((x) => x.date === TODAY);
   const month = data.money.spends.filter((x) => inMonth(x.date, THIS_MONTH));
@@ -1567,7 +1626,7 @@ function spendCard() {
     chipRow('Category', 'scat', SPEND_CATS, mo.cat) +
     '<div class="two"><label>Amount (RM)<input type="number" inputmode="decimal" step="any" min="0" id="sp-amt" placeholder="12.50"></label><label>What for? (optional)<input id="sp-note" maxlength="60" placeholder="Lunch with Aina"></label></div>' +
     '<button type="button" class="pill solid" data-sp="add">Add spending</button><div class="msg" role="status">' + esc(mo.smsg) + '</div>' +
-    (today.length ? today.map((x) => '<div class="row" style="align-items:center;border-top:1px solid var(--line);padding-top:6px"><span><b>' + rm(x.amt) + '</b> \u00b7 ' + esc(x.cat) + (x.note ? '<br><span class="small">' + esc(x.note) + '</span>' : '') + '</span>' + (x.from === 'charity' ? '<a class="small" href="#charity" style="color:var(--rose);font-weight:700">From Charity \u203a</a>' : '<button type="button" class="del" data-sprm="' + esc(x.id) + '" aria-label="Delete this spending">\u00d7</button>') + '</div>').join('') : '') +
+    (today.length ? today.map((x) => '<div class="row" style="align-items:center;border-top:1px solid var(--line);padding-top:6px"><span><b>' + rm(x.amt) + '</b> \u00b7 ' + esc(x.cat) + (x.note ? '<br><span class="small">' + esc(x.note) + '</span>' : '') + '</span>' + (x.from === 'charity' ? '<a class="small" href="#charity" style="color:var(--rose);font-weight:700">From Charity \u203a</a>' : x.from === 'debt' ? '<span class="small" style="color:var(--rose);font-weight:700">From Debts</span>' : '<button type="button" class="del" data-sprm="' + esc(x.id) + '" aria-label="Delete this spending">\u00d7</button>') + '</div>').join('') : '') +
     (cats.length ? '<span class="fl2">This month by category</span>' + cats.map((c) => '<div class="mb" style="grid-template-columns:84px minmax(0,1fr) auto"><span>' + esc(c) + '</span><span class="mbar"><i style="width:' + Math.round((byCat[c] / top) * 100) + '%"></i></span><b>' + rm(byCat[c]) + '</b></div>').join('') : '') +
     '</div></details>';
 }
