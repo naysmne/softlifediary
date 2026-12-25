@@ -2599,7 +2599,7 @@ function homeGrid() {
   out += pins.length ? '<div class="tiles four">' + pins.map((id) => tileHtml(by[id])).join('') + '</div>' : '<p class="small" style="margin:0 4px">Tap Edit pins to keep your favourites here.</p>';
   out += glow;
   GROUPS.forEach((g) => { const ids = g[1].filter((id) => by[id] && !pins.includes(id)); if (ids.length) out += '<div class="ghead"><span>' + esc(g[0]) + '</span></div><div class="tiles four">' + ids.map((id) => tileHtml(by[id])).join('') + '</div>'; });
-  out += '<a class="nudge" style="margin-top:16px" href="../soft-life-arcade/">\u2728 Soft Life Arcade \u00b7 unlock cute rewards \u203a</a>';
+  out += '<a class="nudge" style="margin-top:16px" href="../softlifearcade/">\u2728 Soft Life Arcade \u00b7 unlock cute rewards \u203a</a>';
   return out;
 }
 $('home').addEventListener('click', (e) => {
