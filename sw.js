@@ -1,6 +1,6 @@
 // Lets Soft Life Diary open even without internet.
 // Change the version name whenever you upload a new version of the app.
-const CACHE = 'soft-life-diary-v26';
+const CACHE = 'soft-life-diary-v28';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

@@ -366,6 +366,12 @@ details p{margin:0 0 12px;white-space:pre-wrap}
 @media (prefers-reduced-motion:reduce){.tile.pinme{animation:none}}
 .niyyah{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--soft);margin:18px 0 0}
 .gt.gpriv{position:relative}.gt.gpriv::after{content:'\2661';position:absolute;top:6px;right:9px;font-size:12px;color:var(--soft)}
+.stt{font-family:'Quicksand',sans-serif;font-weight:700;font-size:20px;color:var(--deep)}
+.sth{display:block;font-family:'Quicksand',sans-serif;font-weight:700;font-size:16px;color:var(--deep);margin-top:8px}
+.sr{position:absolute;left:-9999px}
+.lm{display:grid;gap:6px;background:#FFF8FA;border:1px dashed var(--pink);border-radius:18px;padding:10px}.lmrow{display:flex;gap:6px;align-items:center}.lmrow input{flex:1;min-width:0}
+.bday{position:fixed;inset:0;z-index:60;background:#4a1d3255;display:grid;place-items:center;padding:20px;animation:fadein .3s}.bdcard{background:#fff;border-radius:30px;padding:26px 22px;text-align:center;max-width:340px;box-shadow:0 20px 50px #0003;border:2px solid var(--pink)}.bdcard h3{font-size:40px;line-height:1.1;margin:6px 0;color:var(--rose)}.bdcard p{font-size:20px;font-style:italic;margin:0 0 16px}.bdcake{font-size:54px}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
 .tiles.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .tiles.four .tile{min-height:72px;padding:6px 3px 5px;border-radius:16px;gap:2px}
 .tiles.four .ti{width:30px;height:30px}.tiles.four .ti svg{width:19px;height:19px}
@@ -440,11 +446,11 @@ label.lvmini:focus-within{outline:3px solid var(--pink);outline-offset:2px}
     <p class="serif" style="text-align:center;margin:0 0 16px;font-style:italic;font-size:18px;color:var(--soft)">listening to my body</p>
     <div id="cycle"></div>
   </section>
-  <section class="view" id="v-puasa" hidden aria-label="Puasa Ganti">
+  <section class="view" id="v-puasa" hidden aria-label="Fasts Replacement">
     <a href="#home" class="back">‹ Home</a>
     <div style="margin-top:4px"><svg width="44" height="30" viewBox="0 0 40 28" aria-hidden="true" style="display:block;margin:0 auto 2px"><path d="M20 12C12 2 2 2 3 10c1 7 9 6 17 3z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><path d="M20 12c8-10 18-10 17-2-1 7-9 6-17 3z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><path d="M18.5 14 12 26l4-1.5 3 2.5 1-12z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><path d="M21.5 14 28 26l-4-1.5-3 2.5-1-12z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><ellipse cx="20" cy="13" rx="3.4" ry="3.1" fill="#EE9AB5"/></svg></div>
-    <h2 class="script" id="t-puasa" style="text-align:center;font-size:44px;line-height:1.1">Puasa Ganti</h2>
-    <p class="serif" style="text-align:center;margin:0 0 16px;font-style:italic;font-size:18px;color:var(--soft)">one fast at a time</p>
+    <h2 class="script" id="t-puasa" style="text-align:center;font-size:44px;line-height:1.1">Fasts Replacement</h2>
+    <p class="serif" style="text-align:center;margin:0 0 16px;font-style:italic;font-size:18px;color:var(--soft)">One fast at a time</p>
     <div id="puasa"></div>
     <p class="niyyah">For Allah, not for the numbers ♡</p>
   </section>
@@ -490,7 +496,7 @@ label.lvmini:focus-within{outline:3px solid var(--pink);outline-offset:2px}
   <section class="view" id="v-growth" hidden aria-labelledby="t-growth">
     <a href="#home" class="back">‹ Home</a>
     <div style="margin-top:4px"><svg width="44" height="30" viewBox="0 0 40 28" aria-hidden="true" style="display:block;margin:0 auto 2px"><path d="M20 12C12 2 2 2 3 10c1 7 9 6 17 3z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><path d="M20 12c8-10 18-10 17-2-1 7-9 6-17 3z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><path d="M18.5 14 12 26l4-1.5 3 2.5 1-12z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><path d="M21.5 14 28 26l-4-1.5-3 2.5-1-12z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><ellipse cx="20" cy="13" rx="3.4" ry="3.1" fill="#EE9AB5"/></svg></div>
-    <h2 class="script" id="t-growth" style="text-align:center;font-size:44px;line-height:1.1">Self Growth</h2>
+    <h2 class="script" id="t-growth" style="text-align:center;font-size:44px;line-height:1.1">Growth</h2>
     <p class="serif" style="text-align:center;margin:0 0 16px;font-style:italic;font-size:18px;color:var(--soft)">becoming her, one small step at a time</p>
     <div id="growth"></div>
   </section>
@@ -550,7 +556,7 @@ label.lvmini:focus-within{outline:3px solid var(--pink);outline-offset:2px}
   <section class="view" id="v-settings" hidden aria-labelledby="t-settings">
     <a href="#home" class="back">‹ Home</a>
     <h2 class="script" id="t-settings" style="text-align:center;font-size:44px;line-height:1.1">Settings</h2>
-    <p class="serif" style="text-align:center;margin:0 0 4px;font-style:italic;font-size:18px;color:var(--soft)">make it yours</p>
+    <p class="serif" style="text-align:center;margin:0 0 4px;font-style:italic;font-size:18px;color:var(--soft)">Make this app all yours, customise it as you like.</p>
     <div id="settings"></div>
   </section>
   <p class="small" style="text-align:center;margin-top:32px">Everything is saved privately on this phone only.</p>
@@ -1308,6 +1314,27 @@ const monthName = (ym) => { const [y, m] = ym.split('-').map(Number); return new
 const inMonth = (k, ym) => typeof k === 'string' && k.slice(0, 7) === ym;
 const shiftMonth = (ym, n) => { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
 const THIS_MONTH = TODAY.slice(0, 7);
+function lmHtml(id, list, addPh) {
+  return '<div class="lm" data-lm="' + id + '">' + list.map((x, i) => '<div class="lmrow"><label class="sr" for="lm-' + id + '-' + i + '">Rename ' + esc(x) + '</label><input id="lm-' + id + '-' + i + '" data-lmi="' + i + '" maxlength="24" value="' + esc(x) + '"><button type="button" class="del" data-lmdel="' + i + '" aria-label="Delete ' + esc(x) + '">\u00d7</button></div>').join('') +
+    '<div class="lmrow"><label class="sr" for="lm-' + id + '-new">Add new</label><input id="lm-' + id + '-new" data-lmnew maxlength="24" placeholder="' + esc(addPh) + '"><button type="button" class="pill solid" data-lmadd style="min-height:40px">Add</button></div></div>';
+}
+function lmBind(el, id, getList, setList, onRename, rerender) {
+  const box = () => el.querySelector('[data-lm="' + id + '"]');
+  const clean = (v) => { v = (v || '').trim().replace(/\s+/g, ' '); return v ? v.charAt(0).toUpperCase() + v.slice(1) : ''; };
+  el.addEventListener('change', (e) => {
+    if (!box() || !box().contains(e.target) || e.target.dataset.lmi === undefined) return;
+    const list = getList().slice(); const i = +e.target.dataset.lmi; const v = clean(e.target.value);
+    if (!v || list.some((x, j) => j !== i && x.toLowerCase() === v.toLowerCase())) { e.target.value = list[i]; return; }
+    const old = list[i]; list[i] = v; setList(list); onRename(old, v); save(); rerender();
+  });
+  el.addEventListener('click', (e) => {
+    const b = box(); if (!b || !b.contains(e.target)) return; const btn = e.target.closest('button'); if (!btn) return;
+    const list = getList().slice();
+    if (btn.dataset.lmdel !== undefined) { if (list.length <= 1) { toast('Keep at least one \u2661'); return; } list.splice(+btn.dataset.lmdel, 1); setList(list); save(); rerender(); }
+    else if (btn.dataset.lmadd !== undefined) { const inp = b.querySelector('[data-lmnew]'); const v = clean(inp.value); if (!v) { inp.focus(); return; } if (list.some((x) => x.toLowerCase() === v.toLowerCase())) { toast('That one\u2019s already there'); return; } list.push(v); setList(list); save(); rerender(); const n = el.querySelector('[data-lm="' + id + '"] [data-lmnew]'); if (n) n.focus(); }
+  });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.lmnew !== undefined) { e.preventDefault(); const a = el.querySelector('[data-lm="' + id + '"] [data-lmadd]'); if (a) a.click(); } });
+}
 const chipRow = (label, key, opts, val, multi) => '<span class="fl2">' + esc(label) + '</span><div class="seg" role="group" aria-label="' + esc(label) + '">' + opts.map((o) => {
   const on = multi ? (val || []).includes(o) : val === o;
   return '<button type="button" data-' + key + '="' + esc(o) + '" aria-pressed="' + on + '">' + esc(o) + '</button>';
@@ -1315,8 +1342,8 @@ const chipRow = (label, key, opts, val, multi) => '<span class="fl2">' + esc(lab
 
 if (!data.cycle) data.cycle = { periods: [], days: {} };
 if (!data.puasa) data.puasa = { ramadan: {}, carried: 0, paid: [] };
-if (!data.puasa.ramadan['2026']) data.puasa.ramadan['2026'] = { start: '2026-02-19', end: '2026-03-20' };
-if (!data.puasa.ramadan['2027']) data.puasa.ramadan['2027'] = { start: '2027-02-08', end: '2027-03-09', tentative: true };
+// Ramadan dates are set by the app (updated with each release once officially announced)
+data.puasa.ramadan = { '2027': { start: '2027-02-08', end: '2027-03-09', tentative: true } };
 if (!data.ibadah) data.ibadah = { days: {} };
 if (!data.money) data.money = { goals: [], nospend: {} };
 if (!data.money.spends) data.money.spends = [];
@@ -1454,10 +1481,7 @@ function renderPuasa() {
       (paid.length ? '<div class="seg">' + paid.map((k) => '<button type="button" data-pzrm="' + k + '" aria-label="Remove ' + esc(fmtDate(k)) + '">' + esc(shortDay(k)) + ' \u00d7</button>').join('') + '</div>' : '') + '</div>' +
     '<div class="card hcard"><span class="cap">Missed during Ramadan (from your cycle log)</span>' +
       (c.missed.length ? '<div class="stat">' + c.missed.map((k) => '<span>' + esc(shortDay(k)) + '</span>').join('') + '</div>' : '<span class="small">Period days you log in the Cycle Tracker during Ramadan will appear here automatically.</span>') +
-      '<span class="fl2">Fasts carried over from earlier years</span><div class="step"><button type="button" data-pz="minus" aria-label="One less">\u2212</button><b>' + (data.puasa.carried || 0) + '</b><button type="button" data-pz="plus" aria-label="One more">+</button></div></div>' +
-    '<details class="card" style="margin-top:14px;padding:0 20px"><summary>Ramadan dates</summary><div style="display:grid;gap:10px;padding-bottom:16px">' +
-      Object.keys(data.puasa.ramadan).sort().map((y) => { const r = data.puasa.ramadan[y]; return '<div class="two"><label>' + y + ' start<input type="date" data-rs="' + y + '" value="' + esc(r.start) + '"></label><label>' + y + ' last day<input type="date" data-re="' + y + '" value="' + esc(r.end) + '"></label></div>' + (r.tentative ? '<span class="small">' + y + ' dates are an estimate. Update them after the official announcement.</span>' : ''); }).join('') +
-      '<button type="button" class="pill" data-pz="year">Add another year</button></div></details>';
+      '<span class="fl2">Fasts carried over from earlier years</span><div class="step"><button type="button" data-pz="minus" aria-label="One less">\u2212</button><b>' + (data.puasa.carried || 0) + '</b><button type="button" data-pz="plus" aria-label="One more">+</button></div></div>';
 }
 $('puasa').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const ds = b.dataset;
@@ -1543,7 +1567,7 @@ function spendCard() {
     chipRow('Category', 'scat', SPEND_CATS, mo.cat) +
     '<div class="two"><label>Amount (RM)<input type="number" inputmode="decimal" step="any" min="0" id="sp-amt" placeholder="12.50"></label><label>What for? (optional)<input id="sp-note" maxlength="60" placeholder="Lunch with Aina"></label></div>' +
     '<button type="button" class="pill solid" data-sp="add">Add spending</button><div class="msg" role="status">' + esc(mo.smsg) + '</div>' +
-    (today.length ? today.map((x) => '<div class="row" style="align-items:center;border-top:1px solid var(--line);padding-top:6px"><span><b>' + rm(x.amt) + '</b> \u00b7 ' + esc(x.cat) + (x.note ? '<br><span class="small">' + esc(x.note) + '</span>' : '') + '</span><button type="button" class="del" data-sprm="' + esc(x.id) + '" aria-label="Delete this spending">\u00d7</button></div>').join('') : '') +
+    (today.length ? today.map((x) => '<div class="row" style="align-items:center;border-top:1px solid var(--line);padding-top:6px"><span><b>' + rm(x.amt) + '</b> \u00b7 ' + esc(x.cat) + (x.note ? '<br><span class="small">' + esc(x.note) + '</span>' : '') + '</span>' + (x.from === 'charity' ? '<a class="small" href="#charity" style="color:var(--rose);font-weight:700">From Charity \u203a</a>' : '<button type="button" class="del" data-sprm="' + esc(x.id) + '" aria-label="Delete this spending">\u00d7</button>') + '</div>').join('') : '') +
     (cats.length ? '<span class="fl2">This month by category</span>' + cats.map((c) => '<div class="mb" style="grid-template-columns:84px minmax(0,1fr) auto"><span>' + esc(c) + '</span><span class="mbar"><i style="width:' + Math.round((byCat[c] / top) * 100) + '%"></i></span><b>' + rm(byCat[c]) + '</b></div>').join('') : '') +
     '</div></details>';
 }
@@ -1590,7 +1614,8 @@ $('money').addEventListener('submit', (e) => {
 
 /* ---- Gentle movement ---- */
 const MOVES = ['Walk', 'Pilates', 'Yoga', 'Stretching', 'Dance', 'Gym', 'Swim', 'Cycling', 'Other'];
-const mv = { type: 'Walk', del: '', other: '' };
+const mv = { type: 'Walk', del: '', other: '', manage: false };
+if (!Array.isArray(data.move.types)) data.move.types = MOVES.filter((x) => x !== 'Other').concat(data.move.custom || []);
 function moveDays() { const s = new Set(); data.move.logs.forEach((l) => s.add(l.date)); return s; }
 function moveStreak() { const s = moveDays(); let n = 0; let k = s.has(TODAY) ? TODAY : addDays(TODAY, -1); while (s.has(k)) { n++; k = addDays(k, -1); } return n; }
 function renderMove() {
@@ -1599,17 +1624,19 @@ function renderMove() {
   const recent = data.move.logs.slice().sort((a, b) => (b.date + b.id > a.date + a.id ? 1 : -1)).slice(0, 20);
   $('move').innerHTML =
     '<div class="card glow" style="text-align:center"><span class="cap">This week</span><b class="serif" style="font-size:34px;line-height:1">' + total + ' minutes</b><span>' + (moveStreak() ? moveStreak() + '-day movement streak \u2661' : 'Every little bit of movement counts.') + '</span></div>' +
-    '<div class="card hcard"><span class="cap">Log movement</span>' + chipRow('Type', 'mvt', MOVES.filter((x) => x !== 'Other').concat(data.move.custom || [], ['Other']), mv.type) +
+    '<div class="card hcard"><span class="cap">Log movement</span>' + chipRow('Type', 'mvt', data.move.types.concat(['Other']), mv.type) + '<button type="button" class="editbtn" data-mv="manage" aria-pressed="' + mv.manage + '" style="align-self:flex-start">' + (mv.manage ? 'Done editing types' : 'Edit types') + '</button>' + (mv.manage ? lmHtml('mvtypes', data.move.types, 'Add a type, e.g. Badminton') : '') +
       (mv.type === 'Other' ? '<label class="fl2" for="mv-other" style="margin:0">What did you do?</label><input id="mv-other" maxlength="30" placeholder="Badminton, hiking, muay thai\u2026" value="' + esc(mv.other || '') + '">' : '') +
       '<div class="two"><label>Minutes<input type="number" inputmode="numeric" min="1" id="mv-min" placeholder="30"></label><label>Steps (optional)<input type="number" inputmode="numeric" min="0" id="mv-steps"></label></div>' +
       '<div class="two"><label>Date<input type="date" id="mv-date" value="' + TODAY + '" max="' + TODAY + '"></label><button type="button" class="pill solid" data-mv="add" style="align-self:end">Log it</button></div><div class="msg" id="mv-msg" role="status"></div></div>' +
-    '<div class="card hcard"><span class="cap">Last 7 days</span><div class="week">' + week.map((w) => '<div><span class="wb"><i style="height:' + Math.round((w.m / max) * 100) + '%"></i></span><b>' + w.m + '</b><span class="small">' + esc(parseDay(w.k).toLocaleDateString('en-GB', { weekday: 'short' })) + '</span></div>').join('') + '</div><span class="small">Minutes moved each day</span></div>' +
-    (recent.length ? '<div class="card hcard"><span class="cap">Recent</span>' + recent.map((l) => '<div class="row" style="align-items:center;border-top:1px solid var(--line);padding-top:6px"><span><b>' + esc(l.type) + '</b> \u00b7 ' + l.mins + ' min' + (l.steps ? ' \u00b7 ' + Number(l.steps).toLocaleString('en-MY') + ' steps' : '') + '<br><span class="small">' + esc(fmtDate(l.date)) + '</span></span><button type="button" class="del" data-mvrm="' + esc(l.id) + '" aria-label="Delete this entry">\u00d7</button></div>').join('') + '</div>' : '');
+    (recent.length ? '<div class="card hcard"><span class="cap">Recent</span>' + recent.map((l) => '<div class="row" style="align-items:center;border-top:1px solid var(--line);padding-top:6px"><span><b>' + esc(l.type) + '</b> \u00b7 ' + l.mins + ' min' + (l.steps ? ' \u00b7 ' + Number(l.steps).toLocaleString('en-MY') + ' steps' : '') + '<br><span class="small">' + esc(fmtDate(l.date)) + '</span></span><button type="button" class="del" data-mvrm="' + esc(l.id) + '" aria-label="Delete this entry">\u00d7</button></div>').join('') + '</div>' : '') +
+    '<div class="card hcard"><span class="cap">Last 7 days</span><div class="week">' + week.map((w) => '<div><span class="wb"><i style="height:' + Math.round((w.m / max) * 100) + '%"></i></span><b>' + w.m + '</b><span class="small">' + esc(parseDay(w.k).toLocaleDateString('en-GB', { weekday: 'short' })) + '</span></div>').join('') + '</div><span class="small">Minutes moved each day</span></div>';
 }
 $('move').addEventListener('input', (e) => { if (e.target.id === 'mv-other') mv.other = e.target.value; });
+lmBind($('move'), 'mvtypes', () => data.move.types, (l) => { data.move.types = l; if (mv.type !== 'Other' && !l.includes(mv.type)) mv.type = l[0]; }, (o, n) => { data.move.logs.forEach((x) => { if (x.type === o) x.type = n; }); if (mv.type === o) mv.type = n; }, () => renderMove());
 $('move').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const ds = b.dataset;
   if (ds.mvt) mv.type = ds.mvt;
+  else if (ds.mv === 'manage') mv.manage = !mv.manage;
   else if (ds.mv === 'add') {
     const mins = parseInt($('mv-min').value, 10); if (!(mins > 0)) { $('mv-msg').textContent = 'How many minutes did you move?'; $('mv-min').focus(); return; }
     let type = mv.type;
@@ -1617,8 +1644,8 @@ $('move').addEventListener('click', (e) => {
       const name = ($('mv-other').value || '').trim().replace(/\s+/g, ' ');
       if (!name) { $('mv-msg').textContent = 'What kind of movement was it?'; $('mv-other').focus(); return; }
       type = name.charAt(0).toUpperCase() + name.slice(1);
-      const all = MOVES.concat(data.move.custom || []);
-      if (!all.some((x) => x.toLowerCase() === type.toLowerCase())) data.move.custom = (data.move.custom || []).concat(type).slice(-6);
+      const all = data.move.types;
+      if (!all.some((x) => x.toLowerCase() === type.toLowerCase())) data.move.types = all.concat(type);
       else type = all.find((x) => x.toLowerCase() === type.toLowerCase());
       mv.type = type; mv.other = '';
     }
@@ -2119,6 +2146,7 @@ $('wishlist').addEventListener('submit', (e) => {
 
 /* ---------- Ramadan Mode (+ Syawal) ---------- */
 if (!data.ramadan) data.ramadan = { days: {}, khatam: {}, syawal: {} };
+Object.keys(data.ramadan.days).forEach((k) => { if (data.ramadan.days[k].fast === 'missed') data.ramadan.days[k].fast = ''; });
 const rmd = { year: '', sel: '', msg: '' };
 function rYears() { return Object.keys(data.puasa.ramadan).filter((y) => data.puasa.ramadan[y].start && data.puasa.ramadan[y].end).sort(); }
 function rPhase() {
@@ -2139,39 +2167,39 @@ const R_TICKS = [['sahur', 'Sahur'], ['iftar', 'Iftar'], ['tarawih', 'Tarawih'],
 const MOON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
 function renderRamadan() {
   const ph = rPhase();
-  if (!ph) { $('ramadan').innerHTML = '<div class="empty">Add Ramadan dates in Puasa Ganti to begin.</div>'; return; }
+  if (!ph) { $('ramadan').innerHTML = '<div class="empty">Ramadan dates are coming soon ♡</div>'; return; }
   const y = rmd.year && data.puasa.ramadan[rmd.year] ? rmd.year : ph.y; const r = data.puasa.ramadan[y];
   const len = dayDiff(r.start, r.end) + 1; const days = Array.from({ length: len }, (_, i) => addDays(r.start, i));
   const sel = rmd.sel && days.includes(rmd.sel) ? rmd.sel : (days.includes(TODAY) ? TODAY : '');
   rmd.sel = sel;
   const fasted = days.filter((k) => rFastState(k) === 'yes').length;
   const rest = days.filter((k) => rFastState(k) === 'period').length;
-  const missed = days.filter((k) => rFastState(k) === 'missed').length;
   const juz = new Set(data.ramadan.khatam[y] || []);
   const syawal = data.ramadan.syawal[y] || [];
   let hero = '';
   if (ph.phase === 'before' && y === ph.y) hero = '<span class="cap">Ramadan ' + y + '</span><b class="serif" style="font-size:34px;line-height:1.1">' + ph.inDays + ' ' + pl(ph.inDays, 'day') + ' to go</b><span>Starts around <b>' + esc(fmtDate(r.start)) + '</b>' + (r.tentative ? ' (estimate)' : '') + '</span><span class="small">A soft, sacred month is coming. Prepare your heart gently \u2661</span>';
   else if (ph.phase === 'during' && y === ph.y) hero = '<span class="cap">Ramadan ' + y + '</span><b class="serif" style="font-size:34px;line-height:1.1">Day ' + ph.day + ' of ' + len + '</b><span class="bar"><i style="width:' + Math.round((ph.day / len) * 100) + '%;background:#D9B86C"></i></span><span class="small">' + fasted + ' fasted' + (rest ? ' \u00b7 ' + rest + ' rest ' + pl(rest, 'day') : '') + ' \u00b7 ' + juz.size + '/30 juz</span>';
-  else hero = '<span class="cap">Ramadan ' + y + '</span><b class="serif" style="font-size:30px;line-height:1.1">' + fasted + ' ' + pl(fasted, 'day') + ' fasted</b><span class="small">' + (rest ? rest + ' rest ' + pl(rest, 'day') + ' \u00b7 ' : '') + (missed ? missed + ' missed \u00b7 ' : '') + juz.size + '/30 juz read</span>';
-  const yearChips = rYears().length > 1 ? '<div class="seg" role="group" aria-label="Ramadan year" style="justify-content:center;margin-top:12px">' + rYears().map((yy) => '<button type="button" data-ry="' + yy + '" aria-pressed="' + (yy === y) + '">Ramadan ' + yy + '</button>').join('') + '</div>' : '';
+  else hero = '<span class="cap">Ramadan ' + y + '</span><b class="serif" style="font-size:30px;line-height:1.1">' + fasted + ' ' + pl(fasted, 'day') + ' fasted</b><span class="small">' + (rest ? rest + ' rest ' + pl(rest, 'day') + ' \u00b7 ' : '') +  juz.size + '/30 juz read</span>';
+  const yearChips = false ? '<div class="seg" role="group" aria-label="Ramadan year" style="justify-content:center;margin-top:12px">' + rYears().map((yy) => '<button type="button" data-ry="' + yy + '" aria-pressed="' + (yy === y) + '">Ramadan ' + yy + '</button>').join('') + '</div>' : '';
   const dlog = sel ? rDay(sel) : null; const fs = sel ? rFastState(sel) : '';
   $('ramadan').innerHTML =
     '<div class="card glow rglow" style="text-align:center">' + hero + '</div>' + yearChips +
     '<div class="card hcard"><span class="cap">The ' + len + ' days</span><div class="rgrid">' + days.map((k, i) => {
       const st = rFastState(k); const fut = k > TODAY;
       return '<button type="button" class="rday ' + (st ? 'r-' + st : '') + (k === TODAY ? ' tod' : '') + '" data-rday="' + k + '" aria-pressed="' + (sel === k) + '"' + (fut ? ' disabled' : '') + ' aria-label="Day ' + (i + 1) + ', ' + esc(fmtDate(k)) + (st === 'yes' ? ', fasted' : st === 'period' ? ', rest day' : st === 'missed' ? ', missed' : '') + '">' + (i + 1) + '</button>';
-    }).join('') + '</div><div class="legend"><span><i class="lg rl-yes"></i>Fasted</span><span><i class="lg rl-period"></i>Rest day</span><span><i class="lg rl-missed"></i>Missed</span></div>' +
+    }).join('') + '</div><div class="legend"><span><i class="lg rl-yes"></i>Fasted</span><span><i class="lg rl-period"></i>Rest day</span></div>' +
       (days[0] > TODAY ? '<span class="small" style="text-align:center">Days unlock as Ramadan begins.</span>' : '') + '</div>' +
     (sel ? '<div class="card hcard"><span class="cap">Day ' + (days.indexOf(sel) + 1) + ' \u00b7 ' + esc(fmtDate(sel)) + '</span>' +
-      (periodDaySet().has(sel) && !dlog.fast ? '<p class="note" style="margin:0;text-align:left">You logged your period today. Rest, lovely \u2661 This day is added to your Puasa Ganti.</p>' : '') +
-      '<span class="fl2">Today I\u2019m\u2026</span><div class="seg">' + [['yes', 'Fasting'], ['period', 'On my period'], ['missed', 'Not fasting (sick, travel\u2026)']].map((o) => '<button type="button" data-rfast="' + o[0] + '" aria-pressed="' + (fs === o[0]) + '">' + o[1] + '</button>').join('') + '</div>' +
+      (periodDaySet().has(sel) && !dlog.fast ? '<p class="note" style="margin:0;text-align:left">You logged your period today. Rest, lovely \u2661 This day is added to your Fasts Replacement.</p>' : '') +
+      '<span class="fl2">Today I\u2019m\u2026</span><div class="seg">' + [['yes', 'Fasting'], ['period', 'On my period']].map((o) => '<button type="button" data-rfast="' + o[0] + '" aria-pressed="' + (fs === o[0]) + '">' + o[1] + '</button>').join('') + '</div>' +
       '<span class="fl2">Little acts</span><div class="seg">' + R_TICKS.filter((t) => !(fs === 'period' && t[0] === 'tarawih')).map((t) => '<button type="button" data-rtick="' + t[0] + '" aria-pressed="' + !!dlog[t[0]] + '">' + t[1] + '</button>').join('') + '</div>' +
       '<label class="fl2" for="r-note">One reflection</label><textarea id="r-note" maxlength="400" style="min-height:70px" placeholder="What softened my heart today?">' + esc(dlog.note || '') + '</textarea>' +
       '<button type="button" class="pill solid" data-r="savenote">Save reflection</button><div class="msg" role="status">' + esc(rmd.msg) + '</div></div>' : '') +
+    (() => { const nights = days.filter((k) => rDay(k).tarawih).length; return '<div class="card hcard"><span class="cap">Tarawih \u00b7 ' + nights + ' of ' + len + ' nights</span><span class="bar"><i style="width:' + Math.round((nights / len) * 100) + '%;background:#D9B86C"></i></span><div class="jgrid">' + days.map((k, i) => '<button type="button" data-trw="' + k + '" aria-pressed="' + !!rDay(k).tarawih + '"' + (k > TODAY ? ' disabled' : '') + ' aria-label="Night ' + (i + 1) + (rDay(k).tarawih ? ', prayed' : '') + '">' + (i + 1) + '</button>').join('') + '</div>' + (nights >= len ? '<b class="when">All ' + len + ' nights of tarawih, alhamdulillah \u2661</b>' : '<span class="small">Tap each night you prayed tarawih.</span>') + '</div>'; })() +
     '<div class="card hcard"><span class="cap">Quran khatam \u00b7 ' + juz.size + ' of 30 juz</span><span class="bar"><i style="width:' + Math.round((juz.size / 30) * 100) + '%;background:#D9B86C"></i></span><div class="jgrid">' + Array.from({ length: 30 }, (_, i) => '<button type="button" data-juz="' + (i + 1) + '" aria-pressed="' + juz.has(i + 1) + '" aria-label="Juz ' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '</div><span class="small">Tap a juz when you finish it.</span></div>' +
     ((ph.phase === 'syawal' && y === ph.y) || syawal.length ? '<div class="card hcard"><span class="cap">Syawal \u00b7 puasa 6</span><div class="six">' + Array.from({ length: 6 }, (_, i) => '<span class="' + (syawal[i] ? 'on' : '') + '">' + (syawal[i] ? '\u2661' : i + 1) + '</span>').join('') + '</div>' +
       (syawal.length < 6 && ph.phase === 'syawal' && y === ph.y ? '<button type="button" class="pill solid" data-r="six">I fasted today</button>' : syawal.length < 6 ? '' : '<b class="when">All 6 done, alhamdulillah \u2661</b>') + (syawal.length ? '<button type="button" class="editbtn" data-r="sixundo">Undo last</button>' : '') + '</div>' : '') +
-    '<p class="note">Dates follow your Ramadan dates in Puasa Ganti, where you can edit them.</p>';
+    '<p class="note">Dates are based on the expected start of Ramadan and will be updated once it\u2019s officially announced.</p>';
 }
 $('ramadan').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const ds = b.dataset;
@@ -2181,6 +2209,7 @@ $('ramadan').addEventListener('click', (e) => {
   else if (ds.rday) { rmd.sel = rmd.sel === ds.rday ? '' : ds.rday; rmd.msg = ''; }
   else if (ds.rfast && rmd.sel) { const d = setD(rmd.sel); d.fast = d.fast === ds.rfast ? '' : ds.rfast; if (ds.rfast === 'period' && d.fast === 'period' && !periodDaySet().has(rmd.sel)) d.fast = 'period'; save(); }
   else if (ds.rtick && rmd.sel) { const d = setD(rmd.sel); d[ds.rtick] = !d[ds.rtick]; save(); }
+  else if (ds.trw) { const d = setD(ds.trw); d.tarawih = !d.tarawih; save(); const r0 = data.puasa.ramadan[y]; const L = dayDiff(r0.start, r0.end) + 1; let n = 0; for (let i = 0; i < L; i++) if (rDay(addDays(r0.start, i)).tarawih) n++; if (d.tarawih && n >= L) { toast('All ' + L + ' nights of tarawih! Alhamdulillah, may Allah accept it \u2661'); fxFall(); } }
   else if (ds.r === 'savenote' && rmd.sel) { setD(rmd.sel).note = $('r-note').value.trim(); save(); rmd.msg = 'Saved \u2661'; }
   else if (ds.juz) { const s = new Set(data.ramadan.khatam[y] || []); const n = +ds.juz; if (s.has(n)) s.delete(n); else s.add(n); data.ramadan.khatam[y] = Array.from(s).sort((a, c) => a - c); save(); if (s.size === 30) { toast('Khatam! Alhamdulillah, what a beautiful achievement \u2661'); fxFall(); } }
   else if (ds.r === 'six') { const a = data.ramadan.syawal[y] || (data.ramadan.syawal[y] = []); if (!a.includes(TODAY)) a.push(TODAY); save(); if (a.length === 6) { toast('Puasa 6 complete, alhamdulillah \u2661'); fxFall(); } }
@@ -2192,12 +2221,15 @@ $('ramadan').addEventListener('click', (e) => {
 /* ---------- Self Growth ---------- */
 if (!data.growth) data.growth = { goals: [], reflections: {} };
 const GCATS = ['Faith', 'Career', 'Health', 'Money', 'Relationships', 'Personal'];
-const gr = { draft: null, manage: '', open: {}, stepFor: '', msg: '', del: '' };
+const gr = { draft: null, manage: '', open: {}, stepFor: '', msg: '', del: '', areas: false };
+if (!Array.isArray(data.growth.areas)) data.growth.areas = GCATS.slice();
 function goalPct(g) { const st = g.steps || []; return st.length ? Math.round((st.filter((x) => x.done).length / st.length) * 100) : (g.done ? 100 : 0); }
 function goalForm(d) {
   return '<div class="card hcard wform"><h3 class="serif" style="font-size:22px">' + (d.id ? 'Edit goal' : 'New goal') + '</h3>' +
     '<label for="gr-title">What do you want to grow into?</label><input id="gr-title" data-grf="title" maxlength="80" placeholder="Hafal Surah Al-Mulk" value="' + esc(d.title || '') + '">' +
-    chipRow('Area of life', 'grcat', GCATS, d.cat) +
+    chipRow('Area of life', 'grcat', data.growth.areas.concat(['Other']), d.cat === 'Other' || data.growth.areas.includes(d.cat) ? d.cat : 'Other') +
+    (d.cat === 'Other' ? '<div class="tadd"><label for="gr-newarea" class="sr">New area of life</label><input id="gr-newarea" maxlength="24" placeholder="e.g. Motherhood, Studies"><button type="button" class="pill solid" data-gr="addarea">Add</button></div>' : '') +
+    '<button type="button" class="editbtn" data-gr="areas" aria-pressed="' + gr.areas + '" style="align-self:flex-start">' + (gr.areas ? 'Done editing areas' : 'Edit areas') + '</button>' + (gr.areas ? lmHtml('grareas', data.growth.areas, 'Add an area') : '') +
     '<label for="gr-why">Why it matters to me (optional)</label><textarea id="gr-why" data-grf="why" maxlength="300" style="min-height:70px" placeholder="So I feel closer to Allah before sleeping">' + esc(d.why || '') + '</textarea>' +
     '<div class="two"><label>Target date (optional)<input type="date" id="gr-date" data-grf="target" value="' + esc(d.target || '') + '"></label><span></span></div>' +
     '<div class="msg" role="status">' + esc(gr.msg) + '</div><div class="acts" style="margin:0"><button type="button" class="solid" data-gr="save">Save</button><button type="button" data-gr="cancel">Cancel</button></div></div>';
@@ -2226,6 +2258,7 @@ function renderGrowth() {
     (!gs.length && !gr.draft ? '<div class="empty">Dream it, then break it into tiny steps. Every step counts \u2661</div>' : '') +
     '';
 }
+lmBind($('growth'), 'grareas', () => data.growth.areas, (l) => { data.growth.areas = l; if (gr.draft && gr.draft.cat !== 'Other' && !l.includes(gr.draft.cat)) gr.draft.cat = l[0]; }, (o, n) => { data.growth.goals.forEach((g) => { if (g.cat === o) g.cat = n; }); if (gr.draft && gr.draft.cat === o) gr.draft.cat = n; }, () => renderGrowth());
 $('growth').addEventListener('input', (e) => { const f = e.target.dataset && e.target.dataset.grf; if (f && gr.draft) gr.draft[f] = e.target.value; });
 $('growth').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'gr-step') { e.preventDefault(); const b = document.querySelector('[data-graddstep]'); if (b) b.click(); } });
 $('growth').addEventListener('click', (e) => {
@@ -2234,8 +2267,11 @@ $('growth').addEventListener('click', (e) => {
   if (ds.gr === 'add') { gr.draft = { title: '', cat: 'Personal', why: '', target: '' }; gr.msg = ''; }
   else if (ds.gr === 'cancel') gr.draft = null;
   else if (ds.grcat && gr.draft) gr.draft.cat = ds.grcat;
+  else if (ds.gr === 'areas') gr.areas = !gr.areas;
+  else if (ds.gr === 'addarea' && gr.draft) { let v = ($('gr-newarea').value || '').trim().replace(/\s+/g, ' '); if (!v) { $('gr-newarea').focus(); return; } v = v.charAt(0).toUpperCase() + v.slice(1); const ex = data.growth.areas.find((x) => x.toLowerCase() === v.toLowerCase()); if (!ex) data.growth.areas.push(v); gr.draft.cat = ex || v; save(); }
   else if (ds.gr === 'save' && gr.draft) {
     const d = gr.draft; if (!(d.title || '').trim()) { gr.msg = 'Name your goal first.'; renderGrowth(); return; }
+    if (d.cat === 'Other') { const v = $('gr-newarea') ? $('gr-newarea').value.trim() : ''; if (v) { const vv = v.charAt(0).toUpperCase() + v.slice(1); if (!data.growth.areas.some((x) => x.toLowerCase() === vv.toLowerCase())) data.growth.areas.push(vv); d.cat = data.growth.areas.find((x) => x.toLowerCase() === vv.toLowerCase()); } }
     if (d.id) Object.assign(G(d.id), { title: d.title.trim(), cat: d.cat, why: (d.why || '').trim(), target: d.target || '' });
     else { const g = { id: newId(), title: d.title.trim(), cat: d.cat, why: (d.why || '').trim(), target: d.target || '', steps: [], created: TODAY }; data.growth.goals.push(g); gr.stepFor = g.id; }
     gr.draft = null; gr.manage = ''; save();
@@ -2373,12 +2409,17 @@ if (!data.charity) data.charity = { logs: [], goal: '' };
 const CTYPES = ['Sedekah', 'Zakat', 'Waqf', 'Infaq'];
 data.charity.logs.forEach((x) => { if (!CTYPES.includes(x.type)) x.type = 'Sedekah'; });
 const ch = { draft: null, month: THIS_MONTH, manage: '', del: '', msg: '', goalEdit: false };
+function syncCharitySpends() {
+  data.money.spends = data.money.spends.filter((x) => x.from !== 'charity');
+  data.charity.logs.forEach((c) => { if (+c.amt > 0) { data.money.spends.push({ id: 'ch_' + c.id, from: 'charity', date: c.date, amt: +c.amt, cat: 'Charity', note: [c.type, c.to].filter(Boolean).join(' \u00b7 ') }); delete data.money.nospend[c.date]; } });
+}
+syncCharitySpends();
 const chMonth = (ym) => data.charity.logs.filter((x) => inMonth(x.date, ym));
 function charityForm(d) {
   return '<div class="card hcard wform"><h3 class="serif" style="font-size:22px">' + (d.id ? 'Edit' : 'Log my giving') + '</h3>' +
     chipRow('Type', 'chtype', CTYPES, d.type) +
     '<label for="ch-to">To whom or for what?</label><input id="ch-to" data-chf="to" maxlength="80" placeholder="Masjid Jumaat box, orphanage, a friend in need" value="' + esc(d.to || '') + '">' +
-    '<div class="two"><label>Amount (RM, optional)<input type="number" inputmode="decimal" min="0" step="0.01" id="ch-amt" data-chf="amt" value="' + esc(d.amt === '' || d.amt == null ? '' : d.amt) + '"></label><label>Date<input type="date" id="ch-date" data-chf="date" max="' + TODAY + '" value="' + esc(d.date) + '"></label></div>' +
+    '<span class="small">Amounts are added to Spend today in Financial automatically.</span><div class="two"><label>Amount (RM, optional)<input type="number" inputmode="decimal" min="0" step="0.01" id="ch-amt" data-chf="amt" value="' + esc(d.amt === '' || d.amt == null ? '' : d.amt) + '"></label><label>Date<input type="date" id="ch-date" data-chf="date" max="' + TODAY + '" value="' + esc(d.date) + '"></label></div>' +
     '<label for="ch-note">Note (optional)</label><input id="ch-note" data-chf="note" maxlength="140" placeholder="Bought lunch for the cleaner" value="' + esc(d.note || '') + '">' +
     '<div class="msg" role="status">' + esc(ch.msg) + '</div><div class="acts" style="margin:0"><button type="button" class="solid" data-ch="save">Save</button><button type="button" data-ch="cancel">Cancel</button></div></div>';
 }
@@ -2411,7 +2452,7 @@ $('charity').addEventListener('click', (e) => {
     const rec = { type: d.type, to: (d.to || '').trim(), amt: amt, date: d.date, note: (d.note || '').trim() };
     if (d.id) Object.assign(data.charity.logs.find((x) => x.id === d.id), rec);
     else { data.charity.logs.push(Object.assign({ id: newId() }, rec)); toast('May it be accepted \u2661'); }
-    ch.month = d.date.slice(0, 7); ch.draft = null; ch.manage = ''; save();
+    ch.month = d.date.slice(0, 7); ch.draft = null; ch.manage = ''; syncCharitySpends(); save();
   }
   else if (ds.chm) { const [y, m] = ch.month.split('-').map(Number); const dt = new Date(y, m - 1 + +ds.chm, 1); ch.month = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0'); ch.draft = null; }
   else if (ds.ch === 'goal') ch.goalEdit = true;
@@ -2420,7 +2461,7 @@ $('charity').addEventListener('click', (e) => {
   else if (ds.ch === 'edit') { ch.draft = Object.assign({}, data.charity.logs.find((x) => x.id === ds.id)); ch.msg = ''; }
   else if (ds.ch === 'del') ch.del = ds.id;
   else if (ds.ch === 'delno') ch.del = '';
-  else if (ds.ch === 'delyes') { data.charity.logs = data.charity.logs.filter((x) => x.id !== ds.id); ch.del = ''; ch.manage = ''; save(); }
+  else if (ds.ch === 'delyes') { data.charity.logs = data.charity.logs.filter((x) => x.id !== ds.id); syncCharitySpends(); ch.del = ''; ch.manage = ''; save(); }
   else return;
   renderCharity();
   if (ds.ch === 'add' || ds.ch === 'edit') $('ch-to').focus();
@@ -2433,17 +2474,17 @@ const GOOGLE_CLIENT_ID = '';
 const MODS = [
   { id: 'today', label: 'Daily Habits', hint: 'Habit checklist and streak', nav: true },
   { id: 'journal', label: 'Journal', hint: 'Self Reflection and Dear Diary', nav: true },
-  { id: 'world', label: 'Life Tracker', hint: 'Books, movies, places and more', nav: true },
-  { id: 'outfits', label: 'Outfit Archive', hint: 'Your looks and style story', nav: true },
+  { id: 'world', label: 'Tracker', hint: 'Books, movies, places and more', nav: true },
+  { id: 'outfits', label: 'Style', hint: 'Your looks and style story', nav: true },
   { id: 'ramadan', label: 'Ramadan Mode', hint: 'Fasting days, tarawih, khatam and puasa 6' },
-  { id: 'cycle', label: 'My Cycle', hint: 'Period, mood and energy' },
-  { id: 'puasa', label: 'Puasa Ganti', hint: 'Fasts to replace after Ramadan' },
+  { id: 'cycle', label: 'Cycle', hint: 'Period, mood and energy' },
+  { id: 'puasa', label: 'Fasts Replacement', hint: 'Fasts to replace after Ramadan' },
   { id: 'ibadah', label: 'My Ibadah', hint: 'Solat, Quran and dhikr' },
   { id: 'move', label: 'Fitness', hint: 'Walks, pilates, gym and steps' },
   { id: 'money', label: 'Financial', hint: 'Savings goals and no-spend days' },
-  { id: 'people', label: 'My People', hint: 'Birthdays and checking in on loved ones' },
+  { id: 'people', label: 'People', hint: 'Birthdays and checking in on loved ones' },
   { id: 'water', label: 'Water Intake', hint: 'Glasses of water a day' },
-  { id: 'growth', label: 'Self Growth', hint: 'Goals, small steps and monthly lessons' },
+  { id: 'growth', label: 'Growth', hint: 'Goals, small steps and monthly lessons' },
   { id: 'supps', label: 'Supplements', hint: 'Daily vitamins and when to restock' },
   { id: 'sleep', label: 'Sleep', hint: 'Bedtime, wake time and how rested I feel' },
   { id: 'charity', label: 'Charity', hint: 'Sedekah, zakat, waqf and infaq each month' },
@@ -2474,7 +2515,7 @@ function backupCard() {
   const last = S.lastBackup;
   const warn = !last || daysAgo(last) >= 7;
   return '<div class="card hcard" style="' + (warn ? 'border-color:#E58AA8' : '') + '">' +
-    '<span class="cap">Backup</span>' +
+    '<span class="stt">Backup</span>' +
     '<b class="big">' + (last ? 'Last backup ' + (daysAgo(last) === 0 ? 'today' : daysAgo(last) + ' day' + (daysAgo(last) === 1 ? '' : 's') + ' ago') : 'Not backed up yet') + '</b>' +
     '<span class="small">Your diary lives only on this phone. Save a copy to your own Google Drive or Gmail so it\u2019s safe if you change or lose your phone.</span>' +
     (GOOGLE_CLIENT_ID ? '<button type="button" class="pill solid" data-h="gdrive">Back up to Google Drive</button>' : '') +
@@ -2488,10 +2529,10 @@ function backupCard() {
 function customCard() {
   if (!h.custom) return '<button type="button" class="addbtn" data-h="custom" aria-expanded="false">Customise my app</button>';
   const sw = (id, label, hint, on, kind) => '<label class="sw"><span><b>' + esc(label) + '</b>' + (hint ? '<span class="small">' + esc(hint) + '</span>' : '') + '</span><input type="checkbox" role="switch" data-' + kind + '="' + id + '"' + (on ? ' checked' : '') + '><i aria-hidden="true"></i></label>';
-  return '<div class="card hcard"><span class="cap">Customise my app</span><span class="small">Switch off anything you don\u2019t use. Your saved entries stay safe and come back when you switch it on again.</span>' +
+  return '<div class="card hcard"><span class="stt">Customise my app</span><span class="small">Switch off anything you don\u2019t use. Your saved entries stay safe and come back when you switch it on again.</span>' +
     MODS.filter((m) => m.nav).map((m) => sw(m.id, m.label, m.hint, modOn(m.id), 'mod')).join('') +
-    '<span class="fl2" style="margin-top:6px">Extra sections</span>' + MODS.filter((m) => !m.nav).map((m) => sw(m.id, m.label, m.hint, modOn(m.id), 'mod')).join('') +
-    (modOn('world') ? '<span class="fl" style="font-family:\'Cormorant Garamond\',serif;font-weight:700;font-size:18px;margin-top:6px">Life Tracker lists</span>' + Object.keys(CATS).map((k) => sw(k, CATS[k].label, '', listOn(k), 'list')).join('') : '') +
+    '<span class="sth">Extra sections</span>' + MODS.filter((m) => !m.nav).map((m) => sw(m.id, m.label, m.hint, modOn(m.id), 'mod')).join('') +
+    (modOn('world') ? '<span class="sth">Tracker lists</span>' + Object.keys(CATS).map((k) => sw(k, CATS[k].label, '', listOn(k), 'list')).join('') : '') +
     '</div>';
 }
 
@@ -2531,7 +2572,7 @@ function tiles() {
   const ps = peopleSummary(); add('people', 'People', ps.bdays.length && ps.bdays[0].b.days === 0 ? 'Birthday today!' : ps.due.length ? ps.due.length + ' to say hi' : ps.bdays.length ? 'Birthday in ' + ps.bdays[0].b.days + 'd' : data.people.length + ' ' + (data.people.length === 1 ? 'person' : 'people'));
   add('water', 'Water', litres(waterToday()).replace(' ', '') + ' / ' + litres(data.water.goalMl).replace(' ', ''));
   { const cl = chMonth(THIS_MONTH); const ct = cl.reduce((a, x) => a + (+x.amt || 0), 0); add('charity', 'Charity', ct ? rm(ct) + ' this month' : cl.length ? cl.length + ' this month' : 'Log giving'); }
-  { const ag = data.growth.goals.filter((g) => goalPct(g) < 100); add('growth', 'Self Growth', ag.length ? ag.length + ' ' + pl(ag.length, 'goal') : 'Set a goal'); }
+  { const ag = data.growth.goals.filter((g) => goalPct(g) < 100); add('growth', 'Growth', ag.length ? ag.length + ' ' + pl(ag.length, 'goal') : 'Set a goal'); }
   { const L = data.supps.list; add('supps', 'Supplements', L.length ? suppTakenN(TODAY) + '/' + suppDoses() + ' today' : 'Add yours'); }
   { const m = sleepMins(data.sleep.logs[TODAY]); add('sleep', 'Sleep', m ? hm(m) + ' last night' : 'Log last night'); }
   add('glow', 'Glow Up Report', 'See your ' + monthName(THIS_MONTH).split(' ')[0] + ' \u2728');
@@ -2558,6 +2599,7 @@ function homeGrid() {
   out += pins.length ? '<div class="tiles four">' + pins.map((id) => tileHtml(by[id])).join('') + '</div>' : '<p class="small" style="margin:0 4px">Tap Edit pins to keep your favourites here.</p>';
   out += glow;
   GROUPS.forEach((g) => { const ids = g[1].filter((id) => by[id] && !pins.includes(id)); if (ids.length) out += '<div class="ghead"><span>' + esc(g[0]) + '</span></div><div class="tiles four">' + ids.map((id) => tileHtml(by[id])).join('') + '</div>'; });
+  out += '<a class="nudge" style="margin-top:16px" href="../soft-life-arcade/">\u2728 Soft Life Arcade \u00b7 unlock cute rewards \u203a</a>';
   return out;
 }
 $('home').addEventListener('click', (e) => {
@@ -2586,10 +2628,11 @@ function renderHome() {
 }
 function renderSettings() {
   h.custom = true;
-  $('settings').innerHTML = '<div class="card hcard"><span class="cap">Daily reminder</span>' + reminderBlock('st') + '<p class="msg" role="status" id="st-rmsg"></p></div>' +
-    (isInstalled() ? '' : '<div class="card hcard"><span class="cap">Add to your home screen</span>' + installSteps() + '</div>') + backupCard() + customCard() +
-    '<div class="card hcard"><span class="cap">Sounds</span><label class="sw" style="border-top:0;padding-top:0"><span><b>Cute sounds</b><span class="small">A soft ting when you tick things off</span></span><input type="checkbox" role="switch" id="st-sound"' + (S.sounds !== false ? ' checked' : '') + '><i aria-hidden="true"></i></label></div>' +
-    '<div class="card hcard"><span class="cap">Profile</span><label class="fl2" for="st-name" style="margin:0">Your name</label><input id="st-name" maxlength="24" value="' + esc(S.name || '') + '"></div>';
+  $('settings').innerHTML =
+    '<div class="card hcard"><span class="stt">Profile</span><label class="sth" for="st-name">Your name</label><input id="st-name" maxlength="24" value="' + esc(S.name || '') + '"><label class="sth" for="st-bday">Your birthday</label><input type="date" id="st-bday" value="' + esc(S.birthday || '') + '"><span class="small">We\u2019ll celebrate you on your day \u2661</span></div>' +
+    '<div class="card hcard"><span class="stt">Daily reminder</span>' + reminderBlock('st') + '<p class="msg" role="status" id="st-rmsg"></p></div>' +
+    backupCard() + customCard() +
+    '<div class="card hcard"><span class="stt">Sounds</span><label class="sw" style="border-top:0;padding-top:0"><span><b>Cute sounds</b><span class="small">A soft ting when you tick things off</span></span><input type="checkbox" role="switch" id="st-sound"' + (S.sounds !== false ? ' checked' : '') + '><i aria-hidden="true"></i></label></div>';
 }
 
 /* ---- backup file ---- */
@@ -2727,6 +2770,15 @@ if (!S.milestones) S.milestones = {};
 const appUrl = () => location.origin + location.pathname;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const isInstalled = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+function checkBirthday() {
+  if (!S.birthday || S.birthday.slice(5) !== TODAY.slice(5) || S.bdayShown === TODAY) return;
+  S.bdayShown = TODAY; save();
+  const m = document.createElement('div'); m.className = 'bday'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'bday-t');
+  m.innerHTML = '<div class="bdcard"><div class="bdcake" aria-hidden="true">\uD83C\uDF82</div><h3 id="bday-t" class="script">It\u2019s your birthday, ' + esc(S.name || 'lovely') + '!</h3><p class="serif">Have a great day ahead \u2661</p><button type="button" class="pill solid">Thank you \u2661</button></div>';
+  document.body.appendChild(m); m.querySelector('button').focus();
+  const close = () => m.remove(); m.querySelector('button').addEventListener('click', close); m.addEventListener('click', (e) => { if (e.target === m) close(); });
+  setTimeout(() => { fxFall(); sound('yay'); }, 250);
+}
 function greet() {
   const hr = new Date().getHours();
   $('hello').textContent = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', ' + (S.name || 'lovely');
@@ -2771,8 +2823,7 @@ function addPhoneCalendar() {
 function reminderBlock(prefix) {
   return '<div class="two"><label>Remind me at<input type="time" id="' + prefix + '-time" value="' + esc(S.remindTime || '21:00') + '"></label><span></span></div>' +
     '<a class="pill solid gcal" id="' + prefix + '-gcal" href="' + esc(googleCalLink()) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' +
-    '<button type="button" class="pill" data-rem="ics">Add to my phone\u2019s calendar</button>' +
-    '<span class="small">You\u2019ll get a gentle daily reminder from your own calendar app. Nothing is sent to us.</span>';
+    '<span class="small">You\u2019ll get a gentle daily reminder from Google Calendar. Nothing is sent to us.</span>';
 }
 function installSteps() {
   return isIOS
@@ -2787,22 +2838,22 @@ function renderWelcome() {
   if (!wf.picks) wf.picks = new Set(['today', 'journal']);
   const dots = '<div class="wdots" aria-label="Step ' + wf.step + ' of 4">' + [1, 2, 3, 4].map((i) => '<i' + (i === wf.step ? ' class="on"' : '') + '></i>').join('') + '</div>';
   let body = '';
-  if (wf.step === 1) body = '<h2 class="script wt">Welcome, lovely</h2><p class="serif wsub">Soft Life Diary is your soft place to grow: habits, reflection, your cycle, your style and your little wins, all in one.</p>' +
+  if (wf.step === 1) body = '<h2 class="script wt">Hi there, welcome!</h2><p class="serif wsub">Soft Life Diary is your cosy safe space to grow and reflect on your habits, cycles, styles, faith, little wins, and everything in between, all in one.</p>' +
     '<label class="fl2" for="wf-name">What should we call you?</label><input id="wf-name" class="winput" maxlength="24" placeholder="Your name" value="' + esc(S.name || '') + '">' +
     '<button type="button" class="pill solid wbtn" data-wf="next">Continue</button>';
-  if (wf.step === 2) body = '<h2 class="script wt">Start small</h2><p class="serif wsub">Pick 2 or 3 to begin with. You can add the rest anytime in Settings.</p>' +
+  if (wf.step === 2) body = '<h2 class="script wt">Your Choices</h2><p class="serif wsub">You may pick 2 to 4 to begin. Add the rest anytime in Settings.</p>' +
     '<div class="wpick">' + PICKABLE.map((id) => { const m = MODS.find((x) => x.id === id); return '<button type="button" data-wpick="' + id + '" aria-pressed="' + wf.picks.has(id) + '"><span class="ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[id] + '</svg></span><b>' + esc(m.label) + '</b><span class="small">' + esc(m.hint) + '</span></button>'; }).join('') + '</div>' +
     '<p class="msg" role="status" id="wf-msg"></p><button type="button" class="pill solid wbtn" data-wf="next">Continue (' + wf.picks.size + ' picked)</button>';
-  if (wf.step === 3) body = '<h2 class="script wt">A gentle nudge</h2><p class="serif wsub">A little daily reminder makes showing up so much easier. Pick a time that feels calm.</p>' +
+  if (wf.step === 3) body = '<h2 class="script wt">Little Reminder</h2><p class="serif wsub">A daily reminder for you to show up, at your own pace. Pick any time that works best for you.</p>' +
     '<div class="card hcard">' + reminderBlock('wf') + '</div><p class="msg" role="status" id="wf-rmsg"></p><button type="button" class="pill solid wbtn" data-wf="next">Continue</button>';
-  if (wf.step === 4) body = '<h2 class="script wt">Keep me close</h2><p class="serif wsub">Add Soft Life Diary to your home screen so it opens like a real app, one tap away.</p>' +
+  if (wf.step === 4) body = '<h2 class="script wt">Closer to You</h2><p class="serif wsub">Add Soft Life Diary to your home screen like a real app, just one tap away!</p>' +
     (isInstalled() ? '<div class="card hcard"><b>You\u2019re all set, it\u2019s already on your home screen \u2661</b></div>' : '<div class="card hcard">' + installSteps() + '</div>') +
     '<button type="button" class="pill solid wbtn" data-wf="done">Let\u2019s begin \u2661</button>';
   $('welcome').innerHTML = dots + body + (wf.step < 4 ? '<button type="button" class="editbtn" data-wf="skip" style="display:block;margin:6px auto 0">Skip for now</button>' : '');
 }
 $('welcome').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const ds = b.dataset;
-  if (ds.wpick) { if (wf.picks.has(ds.wpick)) wf.picks.delete(ds.wpick); else wf.picks.add(ds.wpick); }
+  if (ds.wpick) { if (wf.picks.has(ds.wpick)) wf.picks.delete(ds.wpick); else wf.picks.add(ds.wpick); b.setAttribute('aria-pressed', wf.picks.has(ds.wpick)); const c = document.querySelector('#welcome [data-wf="next"]'); if (c) c.textContent = 'Continue (' + wf.picks.size + ' picked)'; return; }
   else if (ds.rem === 'ics') { saveRemTime('wf-time'); if (!addPhoneCalendar()) $('wf-rmsg').textContent = 'Couldn\u2019t open your calendar here. Try Google Calendar instead.'; return; }
   else if (ds.wf === 'next') {
     if (wf.step === 1) { S.name = $('wf-name').value.trim(); save(); greet(); }
@@ -2859,7 +2910,7 @@ function welcomeBack() {
 }
 
 $('settings').addEventListener('click', (e) => { const b = e.target.closest('[data-rem]'); if (!b) return; saveRemTime('st-time'); if (!addPhoneCalendar()) $('st-rmsg').textContent = 'Couldn\u2019t open your calendar here. Try Google Calendar instead.'; });
-$('settings').addEventListener('change', (e) => { if (e.target.id === 'st-sound') { S.sounds = e.target.checked; save(); if (S.sounds) sound('tick'); return; } if (e.target.id === 'st-name') { S.name = e.target.value.trim(); save(); greet(); } });
+$('settings').addEventListener('change', (e) => { if (e.target.id === 'st-sound') { S.sounds = e.target.checked; save(); if (S.sounds) sound('tick'); return; } if (e.target.id === 'st-name') { S.name = e.target.value.trim(); save(); greet(); } if (e.target.id === 'st-bday') { S.birthday = e.target.value; save(); checkBirthday(); } });
 
 function route() {
   let hs = location.hash.slice(1);
@@ -2887,6 +2938,7 @@ function route() {
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
+setTimeout(() => { if (S.onboarded) checkBirthday(); }, 700);
 
 greet(); welcomeBack(); fixWorldCat(); applyNav(); renderMods(); renderRamadan(); renderOutfits(); renderPeople(); renderWater(); renderWishlist(); renderToday(); renderJournal(); fillForm(); renderWorld(); route();
 
