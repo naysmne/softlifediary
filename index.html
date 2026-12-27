@@ -197,7 +197,7 @@ nav a[hidden],nav[hidden]{display:none}
 .aff .bow{position:absolute;top:-18px;left:50%;margin-left:-26px}
 .cap{font-size:12px;font-weight:700;color:var(--soft)}
 .affbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.myaffs{width:100%;display:grid;gap:8px;text-align:left}
+.myaffs{width:100%;display:grid;gap:8px;text-align:left}.myaffs[hidden]{display:none}
 .myaffs .ar{display:flex;gap:8px}.myaffs .ar input{flex:1;min-width:0;min-height:44px;border:1.5px solid #F2C4D3;border-radius:14px;padding:0 12px;background:#fff;font-size:15px}
 .myaffs ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.myaffs li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border-radius:14px;padding:8px 6px 8px 12px;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:600}.myaffs li span{flex:1}.myaffs li button{min-width:40px;min-height:40px;border:0;background:none;color:var(--rose);font-size:20px}
 .aff q{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;line-height:1.25}
@@ -208,6 +208,18 @@ nav a[hidden],nav[hidden]{display:none}
 textarea{width:100%;resize:vertical;border:1px solid #F2C4D3;border-radius:16px;padding:14px;background:#FFF9FA;font-size:16px;line-height:1.6;min-height:150px}
 .grat{background:var(--lav);border-color:var(--lavline)}
 .wins{background:var(--blush);border-color:#F5CFDC}
+.mmt{display:grid;gap:6px;padding:10px 0;border-top:1px dashed #F2C4D3}.mmt:first-child{border-top:0;padding-top:0}
+.mmh{display:flex;align-items:center;gap:8px}.mmh .tm{background:var(--blush);color:var(--rose);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}.mmh .del{margin-left:auto}
+.mmt p{margin:0;white-space:pre-wrap}.mmph{display:flex;gap:6px;flex-wrap:wrap}.mmph img{width:76px;height:76px;object-fit:cover;border-radius:12px;background:var(--blush)}
+.mmadd{display:grid;gap:8px;margin-top:8px;padding:12px;border-radius:16px;background:#FFF4F7}.mmadd .row2{display:flex;gap:8px;align-items:center}.mmadd input[type=time]{min-height:44px;border:1.5px solid #F2C4D3;border-radius:12px;padding:0 10px;background:#fff;font-size:15px}
+.mmadd .up{min-height:44px;flex:1;margin:0}.mmpend{display:flex;gap:6px;flex-wrap:wrap}.mmpend span{position:relative}.mmpend img{width:60px;height:60px;object-fit:cover;border-radius:10px}.mmpend button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:var(--rose);color:#fff;font-size:14px;line-height:1}
+.affdet{width:100%}.affdet summary{cursor:pointer;list-style:none;font-weight:700;font-size:14px;color:var(--rose);text-align:center;padding:6px}.affdet summary::-webkit-details-marker{display:none}.affdet ul{margin-top:6px}
+.jsec{padding:0}.jsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:16px 18px;min-height:56px}.jsec>summary::-webkit-details-marker{display:none}
+.jsec>summary::after{content:'\25BE';color:var(--rose);font-size:14px;flex:none}.jsec[open]>summary::after{content:'\25B4'}
+.jst{flex:1;display:grid;gap:2px;min-width:0}.jst b{font-size:21px;line-height:1.2}.jsc{font-size:12px;font-weight:700;color:var(--rose);background:rgba(255,255,255,.8);border-radius:99px;padding:3px 10px;white-space:nowrap}.jsc:empty{display:none}
+.jsec>:not(summary){margin-left:18px;margin-right:18px}.jsec>:last-child{margin-bottom:18px}.jsec>textarea{display:block;width:calc(100% - 36px);box-sizing:border-box}
+.jsaved{display:block;width:100%;margin-top:10px;min-height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.7);color:var(--rose);font-weight:700;font-size:13px;text-align:left;padding:8px 12px}
+.jli{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed rgba(194,87,127,.25)}.jli>span:not(.dot){flex:1}.jli .dot{width:20px;height:20px}.jli .dot svg{display:block}
 .myday{background:#FFFBFC}.myday textarea{min-height:64px}.myday .cap{margin-top:4px}
 .wins input{width:100%;min-height:48px;border:1px solid #F2C4D3;border-radius:14px;padding:0 14px;background:var(--white);font-size:16px}
 form .card{margin-top:14px}
@@ -247,31 +259,24 @@ details p{margin:0 0 12px;white-space:pre-wrap}
     </div>
 
     <form id="j-form">
-      <div class="card block">
-        <span class="cap">Today's prompt</span>
-        <label for="entry" class="serif" id="prompt" style="font-size:22px;font-weight:700;line-height:1.2"></label>
-        <textarea id="entry" placeholder="Write freely, no one is grading this…"></textarea>
-      </div>
-      <div class="card block myday">
-        <h3 class="serif" style="font-size:22px">My Day</h3>
-        <label for="day-am" class="cap">Morning</label><textarea id="day-am" maxlength="300" placeholder="How did your morning feel?"></textarea>
-        <label for="day-pm" class="cap">Afternoon</label><textarea id="day-pm" maxlength="300" placeholder="What happened this afternoon?"></textarea>
-        <label for="day-night" class="cap">Night</label><textarea id="day-night" maxlength="300" placeholder="How are you ending your day?"></textarea>
-      </div>
-      <div class="card block grat">
-        <h3 class="serif" style="font-size:22px">Three little gratitudes</h3>
-        <input id="g1" aria-label="Gratitude 1" placeholder="1. Today I'm grateful for…" maxlength="120">
-        <input id="g2" aria-label="Gratitude 2" placeholder="2." maxlength="120">
-        <input id="g3" aria-label="Gratitude 3" placeholder="3." maxlength="120">
-      </div>
-      <div class="card block wins">
-        <h3 class="serif" style="font-size:22px">My small wins</h3>
-        <input id="w1" aria-label="Small win 1" placeholder="1. I showed up for myself by…" maxlength="120">
-        <input id="w2" aria-label="Small win 2" placeholder="2." maxlength="120">
-        <input id="w3" aria-label="Small win 3" placeholder="3." maxlength="120">
-      </div>
-      <button type="submit" class="pill solid" style="width:100%;margin-top:20px;min-height:54px;font-size:16px">Save to my diary</button>
-      <div class="saved" id="saved" role="status"></div>
+      <details class="card block jsec" data-js="prompt">
+        <summary><span class="jst"><span class="cap">Today's prompt</span><b class="serif" id="prompt"></b></span><span class="jsc" id="jsc-prompt"></span></summary>
+        <label for="entry" class="sr">Your answer</label><textarea id="entry" placeholder="Write freely, no one is grading this…"></textarea>
+      </details>
+      <details class="card block jsec wins" data-js="wins">
+        <summary><span class="jst"><b class="serif">My little wins</b></span><span class="jsc" id="jsc-wins"></span></summary>
+        <div id="jl-w"></div>
+      </details>
+      <details class="card block jsec grat" data-js="grat">
+        <summary><span class="jst"><b class="serif">Gratitude list</b></span><span class="jsc" id="jsc-grat"></span></summary>
+        <div id="jl-g"></div>
+      </details>
+      <details class="card block jsec myday" data-js="day">
+        <summary><span class="jst"><b class="serif">My Day</b></span><span class="jsc" id="jsc-day"></span></summary>
+        <p class="small" style="margin:0 18px 4px">Jot little moments as your day goes ♡</p>
+        <div id="moments"></div>
+      </details>
+      <p class="note" style="margin-top:14px">Everything saves as you go ♡</p>
     </form>
 
   </section>
@@ -721,6 +726,9 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } ca
 let editing = false;
 const now = new Date();
 const TODAY = dayKey(now);
+const newDayCheck = () => { if (dayKey(new Date()) !== TODAY) location.reload(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) newDayCheck(); });
+window.addEventListener('pageshow', newDayCheck); window.addEventListener('focus', newDayCheck);
 const dayNum = Math.floor(parseDay(TODAY).getTime() / 864e5);
 
 $('today-label').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -804,10 +812,87 @@ function renderJournal() {
 function fillForm() {
   const j = data.journal[TODAY] || {};
   $('entry').value = j.entry || '';
-  ['g1', 'g2', 'g3'].forEach((id, i) => { $(id).value = (j.g && j.g[i]) || ''; });
-  ['w1', 'w2', 'w3'].forEach((id, i) => { $(id).value = (j.w && j.w[i]) || ''; });
-  const dy = j.day || {}; $('day-am').value = dy.am || ''; $('day-pm').value = dy.pm || ''; $('day-night').value = dy.night || '';
+  renderJLists(); renderMoments(); jsSync();
 }
+const js = { prompt: false, wins: false, grat: false, day: null };
+const jv = { w: false, g: false, day: false };
+const savedLine = (k, n, noun) => '<button type="button" class="jsaved" data-jv="' + k + '" aria-expanded="' + jv[k] + '">\u2713 ' + n + ' ' + pl(n, noun) + ' saved today \u00b7 ' + (jv[k] ? 'Hide \u25B4' : 'Show \u25BE') + '</button>';
+const clean3 = (a) => (a || []).map((x) => (x || '').trim()).filter(Boolean);
+function markSaved(j) { const has = (j.entry || '').trim() || clean3(j.w).length || clean3(j.g).length || (j.moments || []).length; if (has && !j.saved) { j.saved = Date.now(); } if (has) j.prompt = j.prompt || PROMPTS[dayNum % PROMPTS.length]; if (!has) delete j.saved; }
+function jsSync() {
+  const j = data.journal[TODAY] || {}; const nm = (j.moments || []).length;
+  if (js.day === null) js.day = !nm;
+  document.querySelectorAll('#j-form .jsec').forEach((d) => { d.open = !!js[d.dataset.js]; });
+  $('jsc-prompt').textContent = (j.entry || '').trim() ? 'Written \u2713' : '';
+  $('jsc-wins').textContent = clean3(j.w).length ? clean3(j.w).length + ' ' + pl(clean3(j.w).length, 'win') : '';
+  $('jsc-grat').textContent = clean3(j.g).length ? clean3(j.g).length + ' \u2661' : '';
+  const ms = momentsOf(j); $('jsc-day').textContent = nm ? nm + ' ' + pl(nm, 'moment') + ' \u00b7 last ' + tf(ms[ms.length - 1].t) : '';
+}
+const JL = { w: ['jl-w', 'win', 'I showed up for myself by\u2026', 'Add a little win'], g: ['jl-g', 'gratitude', 'Today I\u2019m grateful for\u2026', 'Add something you\u2019re grateful for'] };
+function renderJLists() {
+  const j = data.journal[TODAY] || {};
+  ['w', 'g'].forEach((k) => {
+    const [id, noun, ph, lab] = JL[k]; const L = clean3(j[k]);
+    $(id).innerHTML = '<div class="tadd"><label class="sr" for="jl-in-' + k + '">' + lab + '</label><input id="jl-in-' + k + '" data-jlin="' + k + '" maxlength="140" placeholder="' + ph + '"><button type="button" class="pill solid" data-jl="add" data-k="' + k + '">Add</button></div>' +
+      (L.length ? savedLine(k, L.length, noun) + (jv[k] ? L.map((x, i) => '<div class="jli"><span class="dot" style="background:var(--pink)">' + HEART + '</span><span>' + esc(x) + '</span><button type="button" class="del" data-jl="del" data-k="' + k + '" data-i="' + i + '" aria-label="Delete ' + esc(x) + '">\u00d7</button></div>').join('') : '') : '');
+  });
+}
+function jlClick(e) {
+  const v = e.target.closest('[data-jv]'); if (v) { jv[v.dataset.jv] = !jv[v.dataset.jv]; renderJLists(); return; }
+  const b = e.target.closest('[data-jl]'); if (!b) return; const k = b.dataset.k;
+  const j = data.journal[TODAY] || (data.journal[TODAY] = {}); j[k] = clean3(j[k]);
+  if (b.dataset.jl === 'add') { const inp = $('jl-in-' + k); const v = inp.value.trim(); if (!v) { inp.focus(); return; } j[k].push(v); jv[k] = false; sound('tick'); toast(k === 'w' ? 'Win saved, so proud of you \u2661' : 'Gratitude saved \u2661'); }
+  else j[k].splice(+b.dataset.i, 1);
+  markSaved(j); save(); renderJLists(); jsSync(); renderPast();
+  if (b.dataset.jl === 'add') $('jl-in-' + k).focus();
+}
+$('jl-w').addEventListener('click', jlClick); $('jl-g').addEventListener('click', jlClick);
+['jl-w', 'jl-g'].forEach((id) => $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.jlin) { e.preventDefault(); $(id).querySelector('[data-jl=add]').click(); } }));
+['jl-w', 'jl-g'].forEach((id) => $(id).addEventListener('input', (e) => e.stopPropagation()));
+$('j-form').addEventListener('toggle', (e) => { const d = e.target; if (d.dataset && d.dataset.js) js[d.dataset.js] = d.open; }, true);
+const tf = (t) => { if (!t) return ''; const [h, m] = t.split(':').map(Number); return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+const nowHM = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const mm = { pend: [], msg: '', del: '' };
+const mmKey = (t) => (t && t < '04:00' ? '2' : '1') + (t || '');
+const momentsOf = (j) => (j.moments || []).slice().sort((a, b) => (mmKey(a.t) < mmKey(b.t) ? -1 : 1));
+function momentHtml(x, canDel) {
+  return '<div class="mmt"><div class="mmh"><span class="tm">' + esc(tf(x.t)) + '</span>' + (canDel ? (mm.del === x.id ? '<button type="button" class="pill solid" data-mm="delyes" data-id="' + esc(x.id) + '" style="margin-left:auto;min-height:36px">Delete?</button><button type="button" class="pill" data-mm="delno" style="min-height:36px">Keep</button>' : '<button type="button" class="del" data-mm="del" data-id="' + esc(x.id) + '" aria-label="Delete moment at ' + esc(tf(x.t)) + '">\u00d7</button>') : '') + '</div>' +
+    (x.text ? '<p>' + esc(x.text) + '</p>' : '') + ((x.photos || []).length ? '<div class="mmph">' + x.photos.map((id) => '<img data-mid="' + esc(id) + '" alt="Photo from ' + esc(tf(x.t)) + '">').join('') + '</div>' : '') + '</div>';
+}
+function renderMoments() {
+  const j = data.journal[TODAY] || {}; const L = momentsOf(j);
+  $('moments').innerHTML = '<div class="mmadd" style="margin-top:0"><div class="row2"><label class="sr" for="mm-time">Time</label><input type="time" id="mm-time" value="' + nowHM() + '"><label class="up">+ Photo<input type="file" id="mm-photo" accept="image/*" multiple></label></div>' +
+    (mm.pend.length ? '<div class="mmpend">' + mm.pend.map((id, i) => '<span><img data-mid="' + esc(id) + '" alt="New photo ' + (i + 1) + '"><button type="button" data-mm="rmp" data-i="' + i + '" aria-label="Remove photo ' + (i + 1) + '">\u00d7</button></span>').join('') + '</div>' : '') +
+    '<label class="sr" for="mm-text">What\u2019s happening?</label><textarea id="mm-text" maxlength="500" style="min-height:70px" placeholder="' + (L.length ? 'What\u2019s happening now?' : 'Coffee with Mama, felt so calm\u2026') + '"></textarea>' +
+    '<div class="msg" role="status">' + esc(mm.msg) + '</div><button type="button" class="pill solid" data-mm="add">Add moment</button></div>' +
+    (L.length ? savedLine('day', L.length, 'moment') + (jv.day ? '<div style="margin-top:6px">' + L.map((x) => momentHtml(x, true)).join('') + '</div>' : '') : '');
+  hydrateIn($('moments'));
+}
+$('moments').addEventListener('click', (e) => {
+  const v = e.target.closest('[data-jv]'); if (v) { jv.day = !jv.day; renderMoments(); return; }
+  const b = e.target.closest('[data-mm]'); if (!b) return; const a = b.dataset.mm;
+  const j = data.journal[TODAY] || (data.journal[TODAY] = {});
+  if (a === 'add') {
+    const text = $('mm-text').value.trim(); if (!text && !mm.pend.length) { mm.msg = 'Write a little or add a photo first \u2661'; renderMoments(); $('mm-text').focus(); return; }
+    (j.moments = j.moments || []).push({ id: newId(), t: $('mm-time').value || nowHM(), text: text, photos: mm.pend.slice() });
+    markSaved(j); js.day = false; jv.day = false;
+    mm.pend = []; mm.msg = ''; save(); renderPast(); sound('tick'); toast('Moment saved \u2661');
+  }
+  else if (a === 'rmp') { const id = mm.pend.splice(+b.dataset.i, 1)[0]; if (id) mdel(id); }
+  else if (a === 'del') mm.del = b.dataset.id;
+  else if (a === 'delno') mm.del = '';
+  else if (a === 'delyes') { const x = (j.moments || []).find((y) => y.id === b.dataset.id); if (x) (x.photos || []).forEach(mdel); j.moments = (j.moments || []).filter((y) => y.id !== b.dataset.id); mm.del = ''; markSaved(j); save(); renderPast(); }
+  renderMoments(); jsSync();
+});
+$('moments').addEventListener('change', async (e) => {
+  if (e.target.id !== 'mm-photo') return; const fs = [...(e.target.files || [])].slice(0, 6); if (!fs.length) return;
+  const keep = $('mm-text').value, tm = $('mm-time').value;
+  mm.msg = 'Adding photo\u2026'; renderMoments();
+  try { for (const f of fs) { const bl = await shrink(f); const id = newId(); await mput(id, bl); mm.pend.push(id); } mm.msg = ''; } catch (err) { mm.msg = 'Couldn\u2019t save that photo. Your phone may be low on space.'; }
+  renderMoments(); $('mm-text').value = keep; if (tm) $('mm-time').value = tm;
+});
+$('moments').addEventListener('input', (e) => e.stopPropagation());
+$('moments').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); });
 let openKey = '', editKey = '', delKey = '';
 const fmtDay = (k) => parseDay(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 function entryRead(k, j) {
@@ -815,10 +900,11 @@ function entryRead(k, j) {
   const w = (j.w || []).filter(Boolean);
   const part = (title, body) => '<p class="eh">' + esc(title) + '</p><p>' + body + '</p>';
   return (j.entry ? part(j.prompt || 'My thoughts', esc(j.entry)) : '') +
-    (j.day && (j.day.am || j.day.pm || j.day.night) ? part('My day', [['Morning', j.day.am], ['Afternoon', j.day.pm], ['Night', j.day.night]].filter((x) => x[1]).map((x) => '<b>' + x[0] + ':</b> ' + esc(x[1])).join('<br>')) : '') +
+    ((j.moments || []).length ? '<p class="eh">My day</p>' + momentsOf(j).map((x) => momentHtml(x, false)).join('') : '') +
+    (j.day && (j.day.am || j.day.pm || j.day.night) ? part((j.moments || []).length ? 'Earlier notes' : 'My day', [['Morning', j.day.am], ['Afternoon', j.day.pm], ['Night', j.day.night]].filter((x) => x[1]).map((x) => '<b>' + x[0] + ':</b> ' + esc(x[1])).join('<br>')) : '') +
     (j.inspo ? part('Inspired by', esc(j.inspo)) : '') +
-    (w.length ? part('My small wins', w.map(esc).join('<br>')) : '') +
-    (g.length ? part('Grateful for', g.map(esc).join('<br>')) : '') +
+    (w.length ? part('My little wins', w.map(esc).join('<br>')) : '') +
+    (g.length ? part('Gratitude list', g.map(esc).join('<br>')) : '') +
     (delKey === k
       ? '<div class="ask" role="alert"><p>Delete this page from ' + esc(fmtDay(k)) + '? This can\u2019t be undone.</p><div class="acts" style="margin:0"><button type="button" class="solid" data-act="del-yes" data-k="' + k + '">Yes, delete</button><button type="button" data-act="del-no" data-k="' + k + '">Keep it</button></div></div>'
       : '<div class="acts"><button type="button" data-act="edit" data-k="' + k + '">Edit</button><button type="button" data-act="del" data-k="' + k + '">Delete</button></div>');
@@ -829,11 +915,12 @@ function entryEdit(k, j) {
   return '<div class="ed">' +
     '<span class="fl2" id="e-mood-l">Mood</span><div class="seg" role="group" aria-labelledby="e-mood-l" id="e-mood">' + MOODS.map((m) => '<button type="button" data-act="emood" data-k="' + k + '" data-m="' + m + '" aria-pressed="' + moodsOf(j).includes(m) + '">' + m + '</button>').join('') + '</div>' +
     '<label for="e-entry">' + v(j.prompt || 'My thoughts') + '</label><textarea id="e-entry">' + v(j.entry) + '</textarea>' +
-    '<label for="e-am">Morning</label><textarea id="e-am" style="min-height:64px">' + v((j.day || {}).am) + '</textarea>' +
+    momentsOf(j).map((x, i) => '<label for="e-mt' + i + '">Moment at ' + esc(tf(x.t)) + '</label><div class="two"><input type="time" id="e-mtt' + i + '" data-mid2="' + esc(x.id) + '" aria-label="Time" value="' + v(x.t) + '"><span></span></div><textarea id="e-mt' + i + '" data-mtx="' + esc(x.id) + '" style="min-height:64px">' + v(x.text) + '</textarea>').join('') +
+    (j.day && (j.day.am || j.day.pm || j.day.night) ? '<label for="e-am">Morning</label><textarea id="e-am" style="min-height:64px">' + v((j.day || {}).am) + '</textarea>' +
     '<label for="e-pm">Afternoon</label><textarea id="e-pm" style="min-height:64px">' + v((j.day || {}).pm) + '</textarea>' +
-    '<label for="e-night">Night</label><textarea id="e-night" style="min-height:64px">' + v((j.day || {}).night) + '</textarea>' +
-    '<label for="e-w1">My small wins</label>' + [0, 1, 2].map((i) => '<input id="e-w' + (i + 1) + '" maxlength="120" aria-label="Small win ' + (i + 1) + '" value="' + v(w[i]) + '">').join('') +
-    '<label for="e-g1">Grateful for</label>' + [0, 1, 2].map((i) => '<input id="e-g' + (i + 1) + '" maxlength="120" aria-label="Gratitude ' + (i + 1) + '" value="' + v(g[i]) + '">').join('') +
+    '<label for="e-night">Night</label><textarea id="e-night" style="min-height:64px">' + v((j.day || {}).night) + '</textarea>' : '') +
+    '<label for="e-w0">My little wins</label>' + clean3(w).concat(['']).map((x, i) => '<input id="e-w' + i + '" data-ew maxlength="140" aria-label="Win ' + (i + 1) + '" placeholder="' + (x ? '' : 'Add a win') + '" value="' + v(x) + '">').join('') +
+    '<label for="e-g0">Gratitude list</label>' + clean3(g).concat(['']).map((x, i) => '<input id="e-g' + i + '" data-eg maxlength="140" aria-label="Gratitude ' + (i + 1) + '" placeholder="' + (x ? '' : 'Add a gratitude') + '" value="' + v(x) + '">').join('') +
     '</div><div class="acts"><button type="button" class="solid" data-act="save" data-k="' + k + '">Save changes</button><button type="button" data-act="cancel" data-k="' + k + '">Cancel</button></div>';
 }
 function renderPast() {
@@ -842,7 +929,8 @@ function renderPast() {
     const j = data.journal[k];
     return '<details data-k="' + k + '"' + (openKey === k ? ' open' : '') + '><summary>' + esc(fmtDay(k)) + (j.mood ? ' <span class="small">\u00b7 ' + esc(j.mood) + '</span>' : '') + '</summary>' +
       (editKey === k ? entryEdit(k, j) : entryRead(k, j)) + '</details>';
-  }).join('') : '<p class="small" style="margin:0;text-align:center">Your saved entries will appear here. Write one in Journal and tap Save.</p>';
+  }).join('') : '<p class="small" style="margin:0;text-align:center">Your saved entries will appear here. Write in Journal and it saves by itself.</p>';
+  hydrateIn($('past'));
 }
 $('past').addEventListener('toggle', (e) => {
   const d = e.target; if (!d.dataset || !d.dataset.k) return;
@@ -857,13 +945,14 @@ $('past').addEventListener('click', (e) => {
   else if (act === 'cancel') editKey = '';
   else if (act === 'del') delKey = k;
   else if (act === 'del-no') delKey = '';
-  else if (act === 'del-yes') { delete data.journal[k]; delKey = ''; openKey = ''; save(); if (k === TODAY) { fillForm(); renderJournal(); return; } }
+  else if (act === 'del-yes') { (data.journal[k].moments || []).forEach((x) => (x.photos || []).forEach(mdel)); delete data.journal[k]; delKey = ''; openKey = ''; save(); if (k === TODAY) { fillForm(); renderJournal(); return; } }
   else if (act === 'save' && j) {
     j.mood = [...$('e-mood').querySelectorAll('[aria-pressed=true]')].map((x) => x.dataset.m).join(', ');
     j.entry = $('e-entry').value;
-    j.day = { am: $('e-am').value.trim(), pm: $('e-pm').value.trim(), night: $('e-night').value.trim() };
-    j.w = ['e-w1', 'e-w2', 'e-w3'].map((id) => $(id).value.trim());
-    j.g = ['e-g1', 'e-g2', 'e-g3'].map((id) => $(id).value.trim());
+    if ($('e-am')) j.day = { am: $('e-am').value.trim(), pm: $('e-pm').value.trim(), night: $('e-night').value.trim() };
+    j.w = clean3([...document.querySelectorAll('[data-ew]')].map((x) => x.value));
+    j.g = clean3([...document.querySelectorAll('[data-eg]')].map((x) => x.value));
+    (j.moments || []).forEach((x) => { const tx2 = document.querySelector('[data-mtx="' + x.id + '"]'); const tt = document.querySelector('[data-mid2="' + x.id + '"]'); if (tx2) x.text = tx2.value.trim(); if (tt && tt.value) x.t = tt.value; });
     j.edited = Date.now();
     editKey = ''; save();
     if (k === TODAY) { fillForm(); renderJournal(); return; }
@@ -872,14 +961,14 @@ $('past').addEventListener('click', (e) => {
   if (act === 'edit') { const f = $('e-entry'); if (f) f.focus(); }
 });
 
-let myAffOpen = false;
+let myAffOpen = false, maffList = false;
 function renderMyAffs() {
   const box = $('my-affs'); if (!box) return;
   box.hidden = !myAffOpen; $('my-aff-btn').setAttribute('aria-expanded', myAffOpen);
   if (!myAffOpen) return;
   const list = data.myAffs || [];
   box.innerHTML = '<label class="cap" for="my-aff-in">Words that soothe you</label><div class="ar"><input id="my-aff-in" maxlength="140" placeholder="I am allowed to rest."><button type="button" class="pill solid" data-maff="add">Add</button></div>' +
-    (list.length ? '<ul>' + list.map((a, i) => '<li><span>' + esc(a) + '</span><button type="button" data-maff="del" data-i="' + i + '" aria-label="Delete ' + esc(a) + '">\u00d7</button></li>').join('') + '</ul>' : '<p class="small" style="margin:0;text-align:center">Your own affirmations will join the daily ones \u2661</p>');
+    (list.length ? '<details class="affdet"' + (maffList ? ' open' : '') + '><summary>My affirmations (' + list.length + ') ' + (maffList ? '\u25B4' : '\u25BE') + '</summary><ul>' + list.map((a, i) => '<li><span>' + esc(a) + '</span><button type="button" data-maff="del" data-i="' + i + '" aria-label="Delete ' + esc(a) + '">\u00d7</button></li>').join('') + '</ul></details>' : '<p class="small" style="margin:0;text-align:center">Your own affirmations will join the daily ones \u2661</p>');
 }
 $('my-aff-btn').addEventListener('click', () => { myAffOpen = !myAffOpen; renderMyAffs(); if (myAffOpen) $('my-aff-in').focus(); });
 $('my-affs').addEventListener('click', (e) => {
@@ -890,9 +979,10 @@ $('my-affs').addEventListener('click', (e) => {
     data.myAffs.push(v);
     const n = AFFS().length, idx = n - 1; data.affShift[TODAY] = ((idx - dayNum) % n + n) % n;
   } else { data.myAffs.splice(+b.dataset.i, 1); }
+  if (b.dataset.maff === 'add') { myAffOpen = false; maffList = false; toast('Added to your affirmations \u2661'); }
   save(); $('aff').textContent = AFFS()[affIndex()]; renderMyAffs();
-  if (b.dataset.maff === 'add') $('my-aff-in').focus();
 });
+$('my-affs').addEventListener('toggle', (e) => { if (e.target.classList && e.target.classList.contains('affdet')) { maffList = e.target.open; const sm = e.target.querySelector('summary'); sm.textContent = sm.textContent.replace(/[\u25B4\u25BE]/, maffList ? '\u25B4' : '\u25BE'); } }, true);
 $('my-affs').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'my-aff-in') { e.preventDefault(); $('my-affs').querySelector('[data-maff=add]').click(); } });
 $('next-aff').addEventListener('click', () => {
   data.affShift[TODAY] = (data.affShift[TODAY] || 0) + 1;
@@ -904,27 +994,14 @@ $('moods').addEventListener('click', (e) => {
   togMood(j, b.dataset.mood);
   save(); renderJournal();
 });
-$('j-form').addEventListener('input', () => {
+let jTimer = 0;
+$('j-form').addEventListener('input', (e) => {
+  if (e.target.id !== 'entry') return;
   const j = data.journal[TODAY] || (data.journal[TODAY] = {});
-  j.entry = $('entry').value;
-  j.g = ['g1', 'g2', 'g3'].map((id) => $(id).value);
-  j.w = ['w1', 'w2', 'w3'].map((id) => $(id).value);
-  j.day = { am: $('day-am').value, pm: $('day-pm').value, night: $('day-night').value };
-  save();
+  j.entry = $('entry').value; markSaved(j); save(); jsSync();
+  clearTimeout(jTimer); jTimer = setTimeout(renderPast, 800);
 });
-$('j-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const j = data.journal[TODAY] || (data.journal[TODAY] = {});
-  j.entry = $('entry').value;
-  j.g = ['g1', 'g2', 'g3'].map((id) => $(id).value.trim());
-  j.w = ['w1', 'w2', 'w3'].map((id) => $(id).value.trim());
-  j.day = { am: $('day-am').value.trim(), pm: $('day-pm').value.trim(), night: $('day-night').value.trim() };
-  j.prompt = PROMPTS[dayNum % PROMPTS.length];
-  j.saved = Date.now();
-  save(); renderPast();
-  $('saved').textContent = 'Saved to your diary \u2661';
-  setTimeout(() => { $('saved').textContent = ''; }, 3000);
-});
+$('j-form').addEventListener('submit', (e) => e.preventDefault());
 
 /* ---------- My Little World ---------- */
 const LISTHINT = { love: 'Your love story, memories and lessons', wishlist: 'Things you\u2019re wishing for', books: 'Current reads, TBR and finished books', movies: 'Films to watch and ones you loved', shows: 'Series you\u2019re watching or want to', places: 'Dream spots and places you\u2019ve been', exp: 'Classes, workshops and conferences', wins: 'Big and small things you\u2019re proud of', food: 'Caf\u00e9s and dishes to try', cook: 'Dishes you\u2019ve cooked and recipes', beauty: 'Products you love (or not)' };
@@ -2041,7 +2118,7 @@ function renderMods() { renderCycle(); renderPuasa(); renderIbadah(); renderMone
 if (!Array.isArray(data.outfits)) data.outfits = [];
 const OCCASIONS = ['Work', 'Casual', 'Date', 'Event', 'Raya', 'Kenduri', 'Travel', 'Home'];
 if (!Array.isArray(data.outfitOcc)) data.outfitOcc = [];
-const FELT = ['Confident', 'Pretty', 'Comfy', 'Powerful'];
+const FELT = ['Confident', 'Pretty', 'Comfy', 'Powerful', 'So so', 'Meh'];
 if (!Array.isArray(data.occList)) { data.occList = []; OCCASIONS.concat(data.outfitOcc).forEach((x) => { if (x && !data.occList.some((y) => y.toLowerCase() === x.toLowerCase())) data.occList.push(x); }); }
 data.outfits.forEach((o) => { if (!Array.isArray(o.felt)) o.felt = o.felt ? [o.felt] : []; });
 const feltTxt = (f) => (f && f.length ? 'Felt ' + f.join(' & ').toLowerCase() : '');
@@ -2061,9 +2138,8 @@ function outfitForm(d) {
     (d.photo ? '<div class="of-big"><img data-mid="' + esc(d.photo) + '" alt="Outfit photo"></div><div class="seg"><button type="button" data-of="rmphoto">Change photo</button></div>'
       : '<label class="up" style="min-height:120px">+ Add outfit photo<input type="file" id="of-photo" accept="image/*"></label>') +
     '<div class="two"><label>Date<input type="date" id="of-date" data-off="date" value="' + esc(d.date) + '" max="' + TODAY + '"></label><button type="button" class="favbtn" data-of="fav" aria-pressed="' + !!d.fav + '"><span class="dot">' + HEART + '</span>Favourite</button></div>' +
-    chipRow('Occasion', 'ofocc', data.occList.concat(['Other']), d.occasion) +
+    chipRow('Occasion', 'ofocc', data.occList, d.occasion) +
     '<button type="button" class="editbtn" data-of="occedit" aria-pressed="' + of.occEdit + '" style="align-self:flex-start">' + (of.occEdit ? 'Done editing occasions' : 'Edit occasions') + '</button>' + (of.occEdit ? lmHtml('occs', data.occList, 'Add an occasion, e.g. Convo') : '') +
-    (d.occasion === 'Other' ? '<label class="fl2" for="of-occ" style="margin:0">What\u2019s the occasion?</label><input id="of-occ" data-off="occOther" maxlength="30" placeholder="Graduation, convocation, bridesmaid\u2026" value="' + esc(d.occOther || '') + '">' : '') +
     chipRow('How I felt (pick any)', 'offelt', FELT, d.felt || [], true) +
     '<span class="fl2" id="of-r-l">Rating</span><div class="stars" role="group" aria-labelledby="of-r-l">' + [1, 2, 3, 4, 5].map((i) => '<button type="button" data-ofstar="' + i + '" aria-label="' + i + ' star' + (i > 1 ? 's' : '') + '" aria-pressed="' + (d.rating === i) + '">' + STAR(i <= (d.rating || 0)) + '</button>').join('') + '</div>' +
     '<span class="fl2">What I wore</span>' +
@@ -2138,20 +2214,13 @@ $('outfits').addEventListener('submit', (e) => {
   e.preventDefault(); const d = of.draft; if (!d) return;
   if (!d.photo) { of.msg = 'Add a photo of your outfit first.'; $('of-msg').textContent = of.msg; return; }
   const pend = normPiece($('of-piece').value); if (pend && !d.pieces.some((p) => p.toLowerCase() === pend.toLowerCase())) d.pieces.push(pend);
-  if (d.occasion === 'Other') {
-    const nm = (d.occOther || '').trim().replace(/\s+/g, ' ');
-    if (!nm) { of.msg = 'What was the occasion?'; $('of-msg').textContent = of.msg; $('of-occ').focus(); return; }
-    const found = data.occList.find((x) => x.toLowerCase() === nm.toLowerCase());
-    d.occasion = found || nm.charAt(0).toUpperCase() + nm.slice(1);
-    if (!found) data.occList.push(d.occasion);
-  }
   const o = { id: d.id || newId(), date: d.date || TODAY, photo: d.photo, occasion: d.occasion, felt: d.felt || [], rating: d.rating || 0, pieces: d.pieces, note: (d.note || '').trim(), fav: !!d.fav };
   const i = data.outfits.findIndex((x) => x.id === o.id); if (i >= 0) data.outfits[i] = o; else data.outfits.push(o);
   if (d.oldPhoto && d.oldPhoto !== o.photo) mdel(d.oldPhoto);
   save(); of.draft = null; of.msg = ''; of.open = o.id; renderOutfits(); window.scrollTo({ top: 0 });
 });
 
-lmBind($('outfits'), 'occs', () => data.occList, (l) => { data.occList = l; if (of.draft && of.draft.occasion && of.draft.occasion !== 'Other' && !l.includes(of.draft.occasion)) of.draft.occasion = ''; }, (o, n) => { data.outfits.forEach((x) => { if (x.occasion === o) x.occasion = n; }); if (of.draft && of.draft.occasion === o) of.draft.occasion = n; if (of.filter === o) of.filter = n; }, () => renderOutfits());
+lmBind($('outfits'), 'occs', () => data.occList, (l) => { data.occList = l; if (of.draft && of.draft.occasion && !l.includes(of.draft.occasion)) of.draft.occasion = ''; }, (o, n) => { data.outfits.forEach((x) => { if (x.occasion === o) x.occasion = n; }); if (of.draft && of.draft.occasion === o) of.draft.occasion = n; if (of.filter === o) of.filter = n; }, () => renderOutfits());
 
 /* ---------- My People ---------- */
 if (!Array.isArray(data.people)) data.people = [];
@@ -2295,7 +2364,9 @@ $('water').addEventListener('click', (e) => {
 
 /* ---------- My Wishlist ---------- */
 if (!Array.isArray(data.wishes)) data.wishes = [];
-const WCATS = ['Fashion', 'Beauty', 'Home', 'Tech', 'Books', 'Experience', 'Other'];
+const WCATS = ['Fashion', 'Beauty', 'Home', 'Tech', 'Books', 'Experience'];
+if (!Array.isArray(data.wishCats)) data.wishCats = [];
+const wcatOpts = () => WCATS.concat(data.wishCats, ['Other']);
 (function moveBuyToWishlist() {
   const buy = data.items.filter((x) => x.cat === 'beauty' && x.status === 'buy'); if (!buy.length) return;
   buy.forEach((x) => data.wishes.push({ id: newId(), name: x.title, price: 0, link: '', cat: 'Beauty', pri: 'Want', note: [x.sub, x.review].filter(Boolean).join(' \u00b7 '), photo: (x.photos || [])[0] || '', status: 'Wishing', doneAt: '', created: TODAY }));
@@ -2307,7 +2378,10 @@ function wishForm(d) {
   return '<form class="card item wform" id="wl-form" novalidate><h3 class="serif" style="font-size:22px">' + (d.id ? 'Edit wish' : 'Add a wish') + '</h3>' +
     '<label for="wl-name">What is it?</label><input id="wl-name" data-wlf="name" maxlength="60" placeholder="Pink tweed blazer" value="' + esc(d.name || '') + '">' +
     '<div class="two"><label>Price (' + CUR() + ')<input id="wl-price" data-wlf="price" type="number" inputmode="decimal" min="0" step="any" value="' + esc(d.price || '') + '"></label><label>Link (optional)<input id="wl-link" data-wlf="link" type="url" inputmode="url" placeholder="https://" value="' + esc(d.link || '') + '"></label></div>' +
-    chipRow('Category', 'wlcat', WCATS, d.cat) + chipRow('How much do I want it?', 'wlpri', WPRI, d.pri) +
+    chipRow('Category', 'wlcat', wcatOpts(), d.cat) +
+    (d.cat === 'Other' ? '<div class="card hcard" style="margin:8px 0 0;background:#FFF9FA"><label class="fl2" for="wl-newcat" style="margin:0">New category</label><div class="tadd"><input id="wl-newcat" maxlength="24" placeholder="Bags, skincare, travel\u2026"><button type="button" class="pill solid" data-wl="addcat">Add</button></div>' +
+      (data.wishCats.length ? '<span class="small">Your categories</span><div class="seg">' + data.wishCats.map((c) => '<button type="button" data-wlcatrm="' + esc(c) + '" aria-label="Delete category ' + esc(c) + '">' + esc(c) + ' \u00d7</button>').join('') + '</div>' : '') + '</div>' : '') +
+    chipRow('How much do I want it?', 'wlpri', WPRI, d.pri) +
     (d.photo ? '<div class="of-big"><img data-mid="' + esc(d.photo) + '" alt="Wish photo"></div><div class="seg"><button type="button" data-wl="rmphoto">Remove photo</button></div>' : '<label class="up">+ Add a photo (optional)<input type="file" id="wl-photo" accept="image/*"></label>') +
     '<label for="wl-note">Notes</label><textarea id="wl-note" data-wlf="note" maxlength="300" style="min-height:70px" placeholder="Size S, waiting for the 11.11 sale">' + esc(d.note || '') + '</textarea>' +
     '<div class="msg" role="status" id="wl-msg">' + esc(wl.msg) + '</div><div class="acts" style="margin:0"><button type="submit" class="solid">Save</button><button type="button" data-wl="cancel">Cancel</button></div></form>';
@@ -2320,7 +2394,7 @@ function wishCard(x) {
     (x.note ? '<p>' + esc(x.note) + '</p>' : '') + (safeLink ? '<a class="editbtn" href="' + esc(safeLink) + '" target="_blank" rel="noopener" style="padding:0">Open link \u203a</a>' : '') +
     (x.status !== 'Wishing' ? '<span class="when">' + (x.status === 'Bought' ? 'Bought it' : 'Received as a gift') + (x.doneAt ? ' \u00b7 ' + esc(fmtDate(x.doneAt)) : '') + ' \u2661</span>' : '') +
     (wl.del === x.id ? '<div class="ask" role="alert"><p>Delete \u201c' + esc(x.name) + '\u201d?</p><div class="acts" style="margin:0"><button type="button" class="solid" data-wl="del-yes" data-id="' + esc(x.id) + '">Yes, delete</button><button type="button" data-wl="del-no">Keep it</button></div></div>'
-      : '<div class="acts" style="margin:0">' + (x.status === 'Wishing' ? '<button type="button" class="solid" data-wlgot="Bought" data-id="' + esc(x.id) + '">I bought it</button><button type="button" data-wlgot="Gifted" data-id="' + esc(x.id) + '">It was a gift</button>' : '<button type="button" data-wlgot="Wishing" data-id="' + esc(x.id) + '">Back to wishlist</button>') + '<button type="button" data-wl="edit" data-id="' + esc(x.id) + '">Edit</button><button type="button" data-wl="del" data-id="' + esc(x.id) + '">Delete</button><button type="button" data-wlopen="' + esc(x.id) + '" aria-expanded="true">Close \u25B4</button></div>') + '</article>';
+      : '<div class="acts" style="margin:0">' + (x.status === 'Wishing' ? '<button type="button" class="solid" data-wlgot="Bought" data-id="' + esc(x.id) + '">I bought it</button><button type="button" data-wlgot="Gifted" data-id="' + esc(x.id) + '">It was a gift</button>' : '') + '<button type="button" data-wl="edit" data-id="' + esc(x.id) + '">Edit</button><button type="button" data-wl="del" data-id="' + esc(x.id) + '">Delete</button><button type="button" data-wlopen="' + esc(x.id) + '" aria-expanded="true">Close \u25B4</button></div>') + '</article>';
 }
 function renderWishlist() {
   const d = wl.draft; const wishing = data.wishes.filter((x) => x.status === 'Wishing');
@@ -2329,7 +2403,7 @@ function renderWishlist() {
   const list = data.wishes.filter((x) => (wl.filter === 'Wishing' ? x.status === 'Wishing' : x.status !== 'Wishing')).sort((a, b) => (order[a.pri] ?? 3) - (order[b.pri] ?? 3) || (b.created > a.created ? 1 : -1));
   $('wishlist').innerHTML =
     '<div class="card glow" style="text-align:center"><span class="cap">On my wishlist</span><b class="serif" style="font-size:34px;line-height:1">' + wishing.length + ' ' + (wishing.length === 1 ? 'wish' : 'wishes') + '</b><span class="small">' + (total ? rm(total) + ' in total \u00b7 save for it in Financial Goals' : 'Dream a little \u2661') + '</span></div>' +
-    '<div class="jtabs" role="group" aria-label="Wishlist view"><button type="button" class="tabb" data-wlfil="Wishing" aria-pressed="' + (wl.filter === 'Wishing') + '">Wishing</button><button type="button" class="tabb" data-wlfil="Got" aria-pressed="' + (wl.filter === 'Got') + '">Got it \u2661</button></div>' +
+    '<div class="jtabs" role="group" aria-label="Wishlist view"><button type="button" class="tabb" data-wlfil="Wishing" aria-pressed="' + (wl.filter === 'Wishing') + '">Wishlist</button><button type="button" class="tabb" data-wlfil="Got" aria-pressed="' + (wl.filter === 'Got') + '">Got it \u2661</button></div>' +
     (d && !d.id ? wishForm(d) : '<button type="button" class="addbtn" data-wl="add">+ Add a wish</button>') +
     (list.length ? '<div class="list">' + (wl.all || list.length <= 3 ? list : list.slice(0, 3).concat(d && d.id && list.findIndex((y) => y.id === d.id) > 2 ? [list.find((y) => y.id === d.id)] : [])).map((x) => (d && d.id === x.id ? wishForm(d) : wishCard(x))).join('') + '</div>' + (list.length > 3 ? '<button type="button" class="showmore" data-wl="toggleall" aria-expanded="' + wl.all + '">' + (wl.all ? 'Show less \u25B4' : 'Show all ' + list.length + ' ' + (wl.filter === 'Wishing' ? 'wishes' : 'items') + ' \u25BE') + '</button>' : '') : '<div class="empty">' + (wl.filter === 'Wishing' ? 'What\u2019s on your heart? Add your first wish.' : 'Things you get will move here.') + '</div>');
   hydrateIn($('wishlist'));
@@ -2340,6 +2414,12 @@ $('wishlist').addEventListener('click', (e) => {
   if (ds.wl === 'add') { wl.draft = { name: '', price: '', link: '', cat: '', pri: 'Want', note: '', photo: '', newIds: [] }; wl.msg = ''; }
   else if (ds.wl === 'cancel') { if (d) (d.newIds || []).forEach(mdel); wl.draft = null; }
   else if (ds.wlcat && d) d.cat = d.cat === ds.wlcat ? '' : ds.wlcat;
+  else if (ds.wl === 'addcat' && d) {
+    const v = $('wl-newcat').value.trim(); if (!v) { $('wl-newcat').focus(); return; }
+    const vv = v.charAt(0).toUpperCase() + v.slice(1); const ex = wcatOpts().find((x) => x.toLowerCase() === vv.toLowerCase());
+    if (!ex) data.wishCats.push(vv); d.cat = ex && ex !== 'Other' ? ex : vv; save();
+  }
+  else if (ds.wlcatrm) { data.wishCats = data.wishCats.filter((x) => x !== ds.wlcatrm); if (d && d.cat === ds.wlcatrm) d.cat = 'Other'; save(); }
   else if (ds.wlpri && d) d.pri = ds.wlpri;
   else if (ds.wl === 'rmphoto' && d) { if ((d.newIds || []).includes(d.photo)) mdel(d.photo); else d.oldPhoto = d.photo; d.photo = ''; }
   else if (ds.wlfil) { wl.filter = ds.wlfil; wl.all = false; }
@@ -2353,7 +2433,9 @@ $('wishlist').addEventListener('click', (e) => {
   else return;
   renderWishlist();
   if (ds.wl === 'add' || ds.wl === 'edit') $('wl-name').focus();
+  if (ds.wlcat === 'Other' && $('wl-newcat')) $('wl-newcat').focus();
 });
+$('wishlist').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'wl-newcat') { e.preventDefault(); $('wishlist').querySelector('[data-wl=addcat]').click(); } });
 $('wishlist').addEventListener('change', async (e) => {
   const d = wl.draft; if (!d || e.target.id !== 'wl-photo') return;
   const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -3176,7 +3258,7 @@ $('checkin').addEventListener('click', (e) => {
   else if (ds.ckh) { const day = data.days[TODAY] || (data.days[TODAY] = { done: {} }); day.done[ds.ckh] = !day.done[ds.ckh]; save(); renderToday(); }
   else if (ds.ck === 'save') {
     const v = $('ck-good').value.trim(); const j = data.journal[TODAY] || (data.journal[TODAY] = {});
-    if (v) { j.g = j.g || ['', '', '']; j.g[0] = v; }
+    if (v) { j.g = clean3(j.g); if (!j.g.includes(v)) j.g.push(v); markSaved(j); }
     S.checkin[TODAY] = true; save(); ck.done = true; renderJournal(); fillForm(); renderToday(); renderCheckin(); fxFall(); celebrate(); window.scrollTo(0, 0); return;
   }
   else return;
