@@ -210,7 +210,7 @@ textarea{width:100%;resize:vertical;border:1px solid #F2C4D3;border-radius:16px;
 .wins{background:var(--blush);border-color:#F5CFDC}
 .mmt{display:grid;gap:6px;padding:10px 0;border-top:1px dashed #F2C4D3}.mmt:first-child{border-top:0;padding-top:0}
 .mmh{display:flex;align-items:center;gap:8px}.mmh .tm{background:var(--blush);color:var(--rose);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}.mmh .del{margin-left:auto}
-.mmt p{margin:0;white-space:pre-wrap}.mmph{display:flex;gap:6px;flex-wrap:wrap}.mmph img{width:76px;height:76px;object-fit:cover;border-radius:12px;background:var(--blush)}
+.mmt p{margin:0;white-space:pre-wrap}.mmph{display:flex;gap:6px;flex-wrap:wrap}.mmzoom{padding:0;border:0;background:none;border-radius:12px;line-height:0;cursor:zoom-in}.mmph img{width:76px;height:76px;object-fit:cover;border-radius:12px;background:var(--blush)}
 .mmadd{display:grid;gap:8px;margin-top:8px;padding:12px;border-radius:16px;background:#FFF4F7}.mmadd .row2{display:flex;gap:8px;align-items:center}.mmadd input[type=time]{min-height:44px;border:1.5px solid #F2C4D3;border-radius:12px;padding:0 10px;background:#fff;font-size:15px}
 .mmadd .up{min-height:44px;flex:1;margin:0}.mmpend{display:flex;gap:6px;flex-wrap:wrap}.mmpend span{position:relative}.mmpend img{width:60px;height:60px;object-fit:cover;border-radius:10px}.mmpend button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:var(--rose);color:#fff;font-size:14px;line-height:1}
 .affdet{width:100%}.affdet summary{cursor:pointer;list-style:none;font-weight:700;font-size:14px;color:var(--rose);text-align:center;padding:6px}.affdet summary::-webkit-details-marker{display:none}.affdet ul{margin-top:6px}
@@ -857,7 +857,7 @@ const mmKey = (t) => (t && t < '04:00' ? '2' : '1') + (t || '');
 const momentsOf = (j) => (j.moments || []).slice().sort((a, b) => (mmKey(a.t) < mmKey(b.t) ? -1 : 1));
 function momentHtml(x, canDel) {
   return '<div class="mmt"><div class="mmh"><span class="tm">' + esc(tf(x.t)) + '</span>' + (canDel ? (mm.del === x.id ? '<button type="button" class="pill solid" data-mm="delyes" data-id="' + esc(x.id) + '" style="margin-left:auto;min-height:36px">Delete?</button><button type="button" class="pill" data-mm="delno" style="min-height:36px">Keep</button>' : '<button type="button" class="del" data-mm="del" data-id="' + esc(x.id) + '" aria-label="Delete moment at ' + esc(tf(x.t)) + '">\u00d7</button>') : '') + '</div>' +
-    (x.text ? '<p>' + esc(x.text) + '</p>' : '') + ((x.photos || []).length ? '<div class="mmph">' + x.photos.map((id) => '<img data-mid="' + esc(id) + '" alt="Photo from ' + esc(tf(x.t)) + '">').join('') + '</div>' : '') + '</div>';
+    (x.text ? '<p>' + esc(x.text) + '</p>' : '') + ((x.photos || []).length ? '<div class="mmph">' + x.photos.map((id) => '<button type="button" class="mmzoom" data-view="' + esc(id) + '" aria-label="View photo from ' + esc(tf(x.t)) + '"><img data-mid="' + esc(id) + '" alt=""></button>').join('') + '</div>' : '') + '</div>';
 }
 function renderMoments() {
   const j = data.journal[TODAY] || {}; const L = momentsOf(j);
@@ -884,6 +884,9 @@ $('moments').addEventListener('click', (e) => {
   else if (a === 'delyes') { const x = (j.moments || []).find((y) => y.id === b.dataset.id); if (x) (x.photos || []).forEach(mdel); j.moments = (j.moments || []).filter((y) => y.id !== b.dataset.id); mm.del = ''; markSaved(j); save(); renderPast(); }
   renderMoments(); jsSync();
 });
+function openView(e) { const v = e.target.closest('[data-view]'); if (!v) return false; e.preventDefault(); e.stopPropagation(); murl(v.dataset.view).then((u) => { if (!u) return; $('lb-img').src = u; $('lb').hidden = false; $('lb-x').focus(); }); return true; }
+$('moments').addEventListener('click', openView, true);
+$('past').addEventListener('click', openView, true);
 $('moments').addEventListener('change', async (e) => {
   if (e.target.id !== 'mm-photo') return; const fs = [...(e.target.files || [])].slice(0, 6); if (!fs.length) return;
   const keep = $('mm-text').value, tm = $('mm-time').value;
