@@ -422,6 +422,8 @@ details p{margin:0 0 12px;white-space:pre-wrap}
 #st-cur,[data-navslot]{width:100%}
 .listhead{display:flex;justify-content:space-between;align-items:center;margin:12px 4px 0}.closex{border:1.5px solid var(--line);background:#fff;color:var(--rose);font-weight:700;font-size:13px;border-radius:99px;padding:6px 12px;min-height:36px}
 .gchips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-top:8px;scrollbar-width:none}.gchips::-webkit-scrollbar{display:none}.gchips button{flex:none;border:1.5px dashed var(--pink);background:#fff;color:var(--deep);font-weight:700;font-size:13px;border-radius:99px;padding:7px 12px}.gchips button[aria-pressed=true]{background:var(--blush);border-style:solid;border-color:var(--rose);color:var(--rose)}
+.gmini .wmt{flex:1;min-width:0}.gmini .bar{display:block}
+#money .item .bar,#money .gmini .bar{display:block;width:100%;background:var(--blush)}#money .item .bar i,#money .gmini .bar i{display:block;height:100%}
 .chev{font-size:13px;color:var(--soft)}
 .wmini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 14px;font:inherit;color:inherit}.wmini img,.wmini .wdot{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;background:var(--blush);display:grid;place-items:center;color:var(--rose)}.wmt{flex:1;min-width:0;display:grid}.wmt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cutesel{position:relative;margin-top:4px}
@@ -1780,7 +1782,7 @@ $('ibadah').addEventListener('click', (e) => {
 });
 
 /* ---- Money ---- */
-const mo = { form: null, del: '', msg: '', cat: 'Food', smsg: '', open: {}, bedit: false };
+const mo = { form: null, del: '', msg: '', cat: 'Food', smsg: '', open: {}, bedit: false, gopen: {} };
 const BUDGET_CATS = () => spendOpts().concat(['Charity']);
 const monthSpent = (cat) => Math.round(data.money.spends.filter((x) => x.cat === cat && inMonth(x.date, THIS_MONTH)).reduce((t, x) => t + x.amt, 0) * 100) / 100;
 function budgetNote(cat, before) {
@@ -1810,13 +1812,14 @@ function renderMoney() {
     '<div class="list">' + g.map((x) => {
       if (f && f.id === x.id) return goalForm(f);
       const pct = x.target ? Math.min(100, Math.round((x.saved / x.target) * 100)) : 0;
+      if (!mo.gopen[x.id] && mo.del !== x.id) return '<button type="button" class="card wmini gmini" data-gopen="' + esc(x.id) + '" aria-expanded="false"><span class="wmt"><b>' + esc(x.name) + '</b><span class="small">' + esc(rm(x.saved)) + ' of ' + esc(rm(x.target)) + (pct >= 100 ? ' \u00b7 reached \u2661' : '') + '</span><span class="bar" style="margin-top:4px"><i style="width:' + pct + '%"></i></span></span><span class="tag">' + pct + '%</span><span class="chev" aria-hidden="true">\u25BE</span></button>';
       return '<article class="card item"><div class="ih"><h3>' + esc(x.name) + '</h3><span class="tag">' + pct + '%</span></div><b class="big">' + rm(x.saved) + ' <span class="small">of ' + rm(x.target) + '</span></b><span class="bar"><i style="width:' + pct + '%"></i></span>' +
         (pct >= 100 ? '<span class="when">Goal reached! So proud of you \u2661</span>' : '') +
         '<div class="two"><label>Add savings (' + CUR() + ')<input type="number" inputmode="decimal" step="any" min="0" id="dep-' + esc(x.id) + '"></label><label>Date<input type="date" id="depd-' + esc(x.id) + '" value="' + TODAY + '" max="' + TODAY + '"></label></div><button type="button" class="pill solid" data-dep="' + esc(x.id) + '">Add savings</button>' +
         '<span class="small">Savings are added to Spend today automatically.</span>' +
         ((x.deposits || []).length ? '<div class="seg">' + x.deposits.slice(-4).reverse().map((d) => '<button type="button" data-deprm="' + esc(d.id) + '" data-g="' + esc(x.id) + '" aria-label="Remove ' + esc(rm(d.amt)) + ' saved ' + esc(fmtDate(d.date)) + '">' + esc(rm(d.amt)) + ' \u00b7 ' + esc(shortDay(d.date)) + ' \u00d7</button>').join('') + '</div>' : '') +
         (mo.del === x.id ? '<div class="ask" role="alert"><p>Delete \u201c' + esc(x.name) + '\u201d?</p><div class="acts" style="margin:0"><button type="button" class="solid" data-mo="del-yes" data-id="' + esc(x.id) + '">Yes, delete</button><button type="button" data-mo="del-no">Keep it</button></div></div>'
-          : '<div class="acts" style="margin:0"><button type="button" data-mo="edit" data-id="' + esc(x.id) + '">Edit</button><button type="button" data-mo="del" data-id="' + esc(x.id) + '">Delete</button></div>') + '</article>';
+          : '<div class="acts" style="margin:0"><button type="button" data-mo="edit" data-id="' + esc(x.id) + '">Edit</button><button type="button" data-mo="del" data-id="' + esc(x.id) + '">Delete</button><button type="button" data-gopen="' + esc(x.id) + '" aria-expanded="true">Close \u25B4</button></div>') + '</article>';
     }).join('') + '</div>' +
     (f && !f.id ? goalForm(f) : '<button type="button" class="addbtn" data-mo="add">+ New savings goal</button>') +
     '<details class="card coll" data-coll="ns" style="margin-top:14px"' + (mo.open.ns ? ' open' : '') + '><summary><span style="display:grid"><span class="cap">No-spend days</span><b>' + nsMonth + ' this month' + (data.money.nospend[TODAY] ? ' \u00b7 today \u2661' : '') + '</b></span></summary><div>' +
@@ -1941,6 +1944,7 @@ $('money').addEventListener('click', (e) => {
   else if (ds.mo === 'del-yes') { data.money.goals = data.money.goals.filter((g) => g.id !== ds.id); mo.del = ''; syncSavingSpends(); save(); }
   else if (ds.mo === 'ns') { if (data.money.nospend[TODAY]) delete data.money.nospend[TODAY]; else data.money.nospend[TODAY] = true; mo.smsg = ''; save(); }
   else if (ds.scat) mo.cat = ds.scat;
+  else if (ds.gopen) { mo.gopen[ds.gopen] = !mo.gopen[ds.gopen]; if (!mo.gopen[ds.gopen] && mo.del === ds.gopen) mo.del = ''; }
   else if (ds.sp === 'catedit') { mo.catEdit = !mo.catEdit; mo.open.sp = true; }
   else if (ds.bg === 'edit') { mo.bedit = !mo.bedit; mo.open.sp = true; }
   else if (ds.bg === 'cancel') mo.bedit = false;
@@ -1972,7 +1976,7 @@ $('money').addEventListener('submit', (e) => {
   const name = $('mo-name').value.trim(); const target = parseFloat($('mo-target').value);
   if (!name || !(target > 0)) { mo.msg = 'Add a name and a goal amount.'; renderMoney(); return; }
   if (f.id) { const x = data.money.goals.find((g) => g.id === f.id); x.name = name; x.target = target; syncSavingSpends(); }
-  else data.money.goals.push({ id: newId(), name: name, target: target, saved: 0, deposits: [], created: TODAY });
+  else { const gid = newId(); data.money.goals.push({ id: gid, name: name, target: target, saved: 0, deposits: [], created: TODAY }); mo.gopen[gid] = true; }
   mo.form = null; mo.msg = ''; save(); renderMoney();
 });
 
