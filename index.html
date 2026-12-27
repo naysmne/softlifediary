@@ -75,6 +75,7 @@ html[data-theme=night] .nudge{background:#3A2733}
 </style>
 </head>
 <body>
+<div class="lock" id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lk-t"></div>
 
 <style>
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -325,6 +326,11 @@ details p{margin:0 0 12px;white-space:pre-wrap}
 .up:focus-within{outline:3px solid var(--pink);outline-offset:2px}
 .rm{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center}
 .msg{min-height:20px;font-size:14px;font-weight:600;color:var(--rose)}
+.lock{position:fixed;inset:0;z-index:100;background:linear-gradient(170deg,#FFF6F4,#FCE4EC 60%,#F3EAFB);display:grid;place-items:center;padding:24px;overflow:auto}.lock[hidden]{display:none}
+.lkin{width:100%;max-width:320px;display:grid;gap:16px;justify-items:center;text-align:center}.lkdots{display:flex;gap:14px}.lkdots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--rose)}.lkdots i.f{background:var(--rose)}
+.lkpad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center}.lkpad button{height:72px;border-radius:50%;border:1.5px solid #F2C4D3;background:rgba(255,255,255,.85);font-size:26px;font-weight:700;color:var(--ink)}.lkpad button:active{background:var(--blush)}.lkpad .lkx{border:0;background:none;font-size:20px}
+.lkmsg{min-height:20px;color:var(--rose);font-weight:700;font-size:14px}.lkshake{animation:lks .35s}@keyframes lks{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.lklink{border:0;background:none;color:var(--rose);font-weight:700;font-size:14px;text-decoration:underline;min-height:44px}
 .lb{position:fixed;inset:0;background:rgba(60,20,40,.88);display:grid;place-items:center;z-index:20;padding:16px}
 .lb[hidden]{display:none}
 .lb img{max-width:100%;max-height:85vh;border-radius:16px}
@@ -371,6 +377,11 @@ details p{margin:0 0 12px;white-space:pre-wrap}
 .gt b{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:1;color:var(--rose)}
 .gt span{font-weight:600;font-size:14px}
 .gmood{background:rgba(255,255,255,.85);border-radius:20px;padding:14px;margin-top:10px;display:grid;gap:8px}
+.pgin>.card{margin:10px 0 0}.pgin>.card:first-child{margin-top:0}
+.phc{background:linear-gradient(160deg,#FFF6F9,#F6EEFC)}.phr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;font-size:14px;line-height:1.4;padding-top:6px;border-top:1px dashed #F2C4D3}.phr b{color:var(--rose)}
+.bgrow{display:grid;gap:4px;padding:8px 0;border-top:1px solid var(--line)}.bgh{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}.bgl{color:var(--soft)}
+.bgrow.near .mbar i{background:#E58AA8}.bgrow.over .mbar i{background:var(--rose)}.bgrow.over .bgl{color:var(--rose);font-weight:700}
+.bged{display:grid;gap:8px;padding:12px;border-radius:16px;background:#FFF4F7;margin:6px 0}.bgin{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:8px;font-size:14px;font-weight:600}.bgin input{min-height:44px}
 .mb{display:grid;grid-template-columns:72px minmax(0,1fr) 24px;gap:8px;align-items:center;font-size:14px;font-weight:600}
 .mbar{height:10px;background:var(--blush);border-radius:99px;overflow:hidden}.mbar i{display:block;height:100%;background:var(--pink);border-radius:99px}
 .hcard input:not([type=checkbox]):not([type=file]),.two input{width:100%;min-height:46px;border:1px solid #F2C4D3;border-radius:14px;padding:0 12px;background:#FFF9FA;font-size:16px;color:var(--ink)}
@@ -1483,6 +1494,7 @@ function lmBind(el, id, getList, setList, onRename, rerender) {
   el.addEventListener('change', (e) => {
     if (!box() || !box().contains(e.target) || e.target.dataset.lmi === undefined) return;
     const list = getList().slice(); const i = +e.target.dataset.lmi; const v = clean(e.target.value);
+    if (v === list[i]) return;
     if (!v || list.some((x, j) => j !== i && x.toLowerCase() === v.toLowerCase())) { e.target.value = list[i]; return; }
     const old = list[i]; list[i] = v; setList(list); onRename(old, v); save(); rerender();
   });
@@ -1510,8 +1522,16 @@ function pregInfo() {
 }
 function pregCard() {
   const pg = data.cycle.preg; const pi = pregInfo();
+  if (cy.pgOpen === undefined) cy.pgOpen = !!pi;
+  const open = cy.pgOpen || cy.pgEdit;
+  const head = pi ? 'Week ' + pi.wk + (pi.dd ? ' + ' + pi.dd + ' ' + pl(pi.dd, 'day') : '') : 'Pregnancy tracker';
+  const sub = pi ? 'Trimester ' + pi.tri + ' \u00b7 ' + (pi.left > 0 ? pi.left + ' ' + pl(pi.left, 'day') + ' to go' : 'any day now') : 'Expecting? Track weeks, check-ups & kicks';
+  return '<details class="card jsec pgsec" id="pg-sec"' + (open ? ' open' : '') + ' style="margin-top:12px"><summary><span class="jst"><span class="cap">Pregnancy</span><b class="serif">' + esc(head) + '</b><span class="small">' + esc(sub) + '</span></span></summary><div class="pgin">' + pregInner() + '</div></details>';
+}
+function pregInner() {
+  const pg = data.cycle.preg; const pi = pregInfo();
   if (!pg.on || cy.pgEdit) {
-    return '<div class="card hcard"><span class="stt">Pregnancy</span>' + (pg.on ? '' : '<span class="small">Expecting? Track your weeks, check-ups and little kicks here \u2661</span>') +
+    return '<div class="card hcard">' +
       '<div class="two"><label>Due date<input type="date" id="pg-due" value="' + esc(pg.due || '') + '"></label><label>or first day of last period<input type="date" id="pg-lmp" max="' + TODAY + '"></label></div>' +
       '<span class="small">Add either one, we\u2019ll work out the other.</span><div class="msg" id="pg-msg" role="status"></div>' +
       '<div class="acts" style="margin:0"><button type="button" class="solid" data-pg="save">' + (pg.on ? 'Save dates' : 'Start pregnancy tracker') + '</button>' + (pg.on ? '<button type="button" data-pg="cancel">Cancel</button>' : '') + '</div></div>';
@@ -1538,6 +1558,7 @@ data.puasa.ramadan = { '2027': { start: '2027-02-08', end: '2027-03-09', tentati
 if (!data.ibadah) data.ibadah = { days: {} };
 if (!data.money) data.money = { goals: [], nospend: {} };
 if (!data.money.spends) data.money.spends = [];
+if (!data.money.budgets) data.money.budgets = {};
 if (!data.move) data.move = { logs: [] };
 
 /* ---- cycle maths ---- */
@@ -1563,6 +1584,27 @@ function cycleStats() {
   const day = last ? dayDiff(last.start, TODAY) + 1 : 0;
   const next = last ? addDays(last.start, cycleLen) : '';
   return { ps, cycleLen, periodLen, last, day, next, known: gaps.length };
+}
+const PHASES = {
+  men: { name: 'Menstrual phase', title: 'Rest & renew', energy: 'Energy is often lower now, and that\u2019s okay.', move: 'Gentle walks, stretching or slow yoga.', food: 'Warm meals, iron-rich foods (leafy greens, lentils, red meat) and plenty of water.', mind: 'Say no to extra plans. Cosy self-care counts as productive today.' },
+  fol: { name: 'Follicular phase', title: 'Fresh start', energy: 'Energy is usually rising, a lovely time to begin things.', move: 'Try something new: dance, cardio, a new class.', food: 'Fresh, colourful plates and lighter meals.', mind: 'Plan, brainstorm and say yes to that coffee catch-up.' },
+  ovu: { name: 'Ovulation phase', title: 'Your glow days', energy: 'Energy and confidence often peak around now.', move: 'Your strongest workouts: strength, HIIT, long walks.', food: 'Fibre, veggies and lots of water.', mind: 'A great time for big conversations, dates or presenting.' },
+  lut: { name: 'Luteal phase', title: 'Slow down softly', energy: 'Energy may dip and cravings can show up.', move: 'Pilates, lighter strength or an evening walk.', food: 'Complex carbs and magnesium-rich snacks (dark chocolate, nuts, bananas). Go easy on caffeine and salt if you feel bloated.', mind: 'Finish rather than start. Be extra kind to yourself.' }
+};
+function cyclePhase() {
+  if (!modOn('cycle') || pregInfo()) return null;
+  const st = cycleStats(); if (!st.last || !st.day) return null;
+  const inPer = st.last.end ? TODAY <= st.last.end : st.day <= st.periodLen;
+  const ov = Math.max(st.periodLen + 2, st.cycleLen - 14); let k;
+  if (inPer) k = 'men'; else if (st.day < ov - 1) k = 'fol'; else if (st.day <= ov + 1) k = 'ovu'; else k = 'lut';
+  return Object.assign({ key: k, day: st.day, late: st.day > st.cycleLen }, PHASES[k]);
+}
+function phaseCard(compact) {
+  const ph = cyclePhase(); if (!ph) return '';
+  if (compact) return '<div class="card hcard phc"><span class="cap">Cycle tip \u00b7 ' + esc(ph.name.toLowerCase()) + '</span><span>' + esc(ph.move) + '</span><a class="small" href="#cycle" style="color:var(--rose);font-weight:700;text-decoration:none">More cycle tips \u203a</a></div>';
+  return '<div class="card hcard phc"><span class="cap">Day ' + ph.day + ' \u00b7 ' + esc(ph.name) + ' (around)</span><b class="serif" style="font-size:24px;line-height:1.1">' + esc(ph.title) + '</b>' +
+    (ph.late ? '<span class="small">Your period may come any day now.</span>' : '') +
+    [['Energy', ph.energy], ['Move', ph.move], ['Nourish', ph.food], ['Mind', ph.mind]].map((x) => '<div class="phr"><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>').join('') + '</div>';
 }
 function predictedSet(st) {
   const set = new Set(); if (!st.last) return set;
@@ -1614,7 +1656,7 @@ function renderCycle() {
         '<span>' + (late ? 'Your period may be a little late. Estimates can be off, and that\u2019s okay.' : 'Next period: around <b>' + esc(fmtDate(st.next)) + '</b> (in ' + dayDiff(TODAY, st.next) + ' ' + pl(dayDiff(TODAY, st.next), 'day') + ')') + '</span>' +
         '<span class="small">Average cycle ' + st.cycleLen + ' days \u00b7 period ' + st.periodLen + ' days' + (st.known ? '' : ' (default until you log 2 cycles)') + '</span>'
       : '<b class="serif" style="font-size:24px">Let\u2019s start your cycle diary</b><span>Tap the day your last period started, then \u201cMy period started\u201d.</span>') +
-    '</div>') +
+    '</div>') + phaseCard(false) +
     '<div class="card" style="margin-top:12px"><div class="row" style="align-items:center"><button type="button" class="nav-m" data-cym="-1" aria-label="Previous month">\u2039</button><b class="serif" style="font-size:20px">' + esc(monthName(cy.month)) + '</b><button type="button" class="nav-m" data-cym="1" aria-label="Next month">\u203a</button></div>' +
       calendar(cy.month, (k) => { const c = []; if (per.has(k)) c.push('per'); else if (pred.has(k)) c.push('pred'); if (k === TODAY) c.push('tod'); if (paid.has(k)) c.push('gp'); return c; }) +
       '<div class="legend"><span><i class="lg per"></i>Period</span>' + (pgOn ? '' : '<span><i class="lg pred"></i>Estimate</span>') + (modOn('puasa') ? '<span><i class="lg gp"></i>Puasa ganti</span>' : '') + '</div></div>' +
@@ -1634,6 +1676,7 @@ function renderCycle() {
     (pgOn || cy.pgEdit ? '' : pregCard());
 }
 function setLog(k, f, v) { const d = data.cycle.days[k] || (data.cycle.days[k] = {}); d[f] = v; save(); }
+$('cycle').addEventListener('toggle', (e) => { if (e.target.id === 'pg-sec') cy.pgOpen = e.target.open; }, true);
 $('cycle').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const ds = b.dataset; const sel = cy.sel;
   if (ds.cym) cy.month = shiftMonth(cy.month, +ds.cym);
@@ -1656,7 +1699,7 @@ $('cycle').addEventListener('click', (e) => {
     if (a === 'save') {
       const due = $('pg-due').value, lmp = $('pg-lmp').value; const nd = lmp ? addDays(lmp, 280) : due;
       if (!nd) { $('pg-msg').textContent = 'Add your due date or the first day of your last period \u2661'; return; }
-      pg.due = nd; const first = !pg.on; pg.on = true; cy.pgEdit = false; save(); if (first) { fxFall(); toast('Congratulations, mama \u2661'); }
+      pg.due = nd; const first = !pg.on; pg.on = true; cy.pgEdit = false; cy.pgOpen = true; save(); if (first) { fxFall(); toast('Congratulations, mama \u2661'); }
     }
     else if (a === 'edit') cy.pgEdit = true;
     else if (a === 'cancel') cy.pgEdit = false;
@@ -1737,8 +1780,20 @@ $('ibadah').addEventListener('click', (e) => {
 });
 
 /* ---- Money ---- */
-const mo = { form: null, del: '', msg: '', cat: 'Food', smsg: '', open: {} };
-const SPEND_CATS = ['Food', 'Transport', 'Shopping', 'Bills', 'Self-care', 'Gifts', 'Others'];
+const mo = { form: null, del: '', msg: '', cat: 'Food', smsg: '', open: {}, bedit: false };
+const BUDGET_CATS = () => spendOpts().concat(['Charity']);
+const monthSpent = (cat) => Math.round(data.money.spends.filter((x) => x.cat === cat && inMonth(x.date, THIS_MONTH)).reduce((t, x) => t + x.amt, 0) * 100) / 100;
+function budgetNote(cat, before) {
+  const lim = +data.money.budgets[cat]; if (!(lim > 0)) return '';
+  const now = monthSpent(cat); const p0 = before / lim, p1 = now / lim;
+  if (p1 >= 1 && p0 < 1) return 'You\u2019ve reached your ' + cat + ' budget for this month. Go gently \u2661';
+  if (p1 >= 0.8 && p0 < 0.8) return 'Heads up: ' + Math.round(p1 * 100) + '% of your ' + cat + ' budget used \u2661';
+  return '';
+}
+const SPEND_CATS = ['Food', 'Transport', 'Shopping', 'Bills', 'Self-care', 'Gifts'];
+if (!Array.isArray(data.money.spendCats)) data.money.spendCats = SPEND_CATS.slice();
+if (data.money.spends.some((x) => x.cat === 'Others' && !x.from) && !data.money.spendCats.includes('Others')) data.money.spendCats.push('Others');
+const spendOpts = () => data.money.spendCats.slice();
 const CURRENCIES = [['RM', 'Malaysian Ringgit (RM)'], ['S$', 'Singapore Dollar (S$)'], ['B$', 'Brunei Dollar (B$)'], ['Rp', 'Indonesian Rupiah (Rp)'], ['\u20b1', 'Philippine Peso (\u20b1)'], ['\u0e3f', 'Thai Baht (\u0e3f)'], ['\u20ab', 'Vietnamese Dong (\u20ab)'], ['$', 'US Dollar ($)'], ['A$', 'Australian Dollar (A$)'], ['C$', 'Canadian Dollar (C$)'], ['\u00a3', 'British Pound (\u00a3)'], ['\u20ac', 'Euro (\u20ac)'], ['AED', 'UAE Dirham (AED)'], ['SAR', 'Saudi Riyal (SAR)'], ['QAR', 'Qatari Riyal (QAR)'], ['\u20b9', 'Indian Rupee (\u20b9)'], ['Rs', 'Pakistani Rupee (Rs)'], ['\u09f3', 'Bangladeshi Taka (\u09f3)'], ['\u00a5', 'Japanese Yen (\u00a5)'], ['\u20a9', 'Korean Won (\u20a9)'], ['HK$', 'Hong Kong Dollar (HK$)'], ['NZ$', 'New Zealand Dollar (NZ$)'], ['\u20ba', 'Turkish Lira (\u20ba)'], ['E\u00a3', 'Egyptian Pound (E\u00a3)']];
 const CUR = () => (data.settings && data.settings.currency) || 'RM';
 const NODEC = ['Rp', '\u20ab', '\u00a5', '\u20a9'];
@@ -1833,18 +1888,35 @@ $('money').addEventListener('click', (e) => {
   else return;
   renderMoney();
 });
+function budgetBlock(byCat, top) {
+  const B = data.money.budgets; const has = Object.keys(B).some((c) => +B[c] > 0);
+  const cats = Object.keys(byCat).concat(Object.keys(B).filter((c) => +B[c] > 0 && !(c in byCat))).sort((a, b) => ((+B[b] > 0) - (+B[a] > 0)) || (byCat[b] || 0) - (byCat[a] || 0));
+  const row = (c) => {
+    const sp = Math.round((byCat[c] || 0) * 100) / 100; const lim = +B[c] || 0; const p = lim ? sp / lim : 0;
+    const cls = lim ? (p >= 1 ? ' over' : p >= 0.8 ? ' near' : '') : '';
+    return '<div class="bgrow' + cls + '"><div class="bgh"><span>' + esc(c) + '</span><b>' + rm(sp) + (lim ? ' <span class="small">/ ' + rm(lim) + '</span>' : '') + '</b></div>' +
+      '<span class="mbar"><i style="width:' + Math.min(100, Math.round((lim ? p : sp / top) * 100)) + '%"></i></span>' +
+      (lim ? '<span class="small bgl">' + (p >= 1 ? (sp > lim ? rm(Math.round((sp - lim) * 100) / 100) + ' over, that\u2019s okay, next month is fresh \u2661' : 'Budget reached') : rm(Math.round((lim - sp) * 100) / 100) + ' left') + '</span>' : '') + '</div>';
+  };
+  const editor = '<div class="bged"><span class="small">Set a monthly limit per category. Leave empty for no limit.</span>' + BUDGET_CATS().map((c) => '<label class="bgin"><span>' + esc(c) + '</span><input type="number" inputmode="decimal" min="0" step="any" data-bgc="' + esc(c) + '" placeholder="No limit" value="' + (+B[c] > 0 ? esc(B[c]) : '') + '"></label>').join('') +
+    '<div class="acts" style="margin:0"><button type="button" class="solid" data-bg="save">Save budgets</button><button type="button" data-bg="cancel">Cancel</button></div></div>';
+  return '<div class="lvhead" style="margin-top:10px"><span class="fl2" style="margin:0;flex:1">This month' + (has ? ' \u00b7 budgets' : ' by category') + '</span><button type="button" class="editbtn" data-bg="edit" aria-expanded="' + mo.bedit + '">' + (has ? 'Edit budgets' : 'Set budgets') + '</button></div>' +
+    (mo.bedit ? editor : '') + (cats.length ? cats.map(row).join('') : '<span class="small">Nothing spent yet this month.</span>');
+}
 function spendCard() {
+  if (!spendOpts().includes(mo.cat)) mo.cat = spendOpts()[0];
   const today = data.money.spends.filter((x) => x.date === TODAY);
   const month = data.money.spends.filter((x) => inMonth(x.date, THIS_MONTH));
   const sum = (a) => Math.round(a.reduce((t, x) => t + x.amt, 0) * 100) / 100;
   const byCat = {}; month.forEach((x) => { byCat[x.cat] = (byCat[x.cat] || 0) + x.amt; });
   const cats = Object.keys(byCat).sort((a, b) => byCat[b] - byCat[a]); const top = cats.length ? byCat[cats[0]] : 1;
   return '<details class="card coll" data-coll="sp" style="margin-top:14px"' + (mo.open.sp ? ' open' : '') + '><summary><span style="display:grid"><span class="cap">Spend today</span><b>' + rm(sum(today)) + ' today <span class="small">\u00b7 ' + rm(sum(month)) + ' this month</span></b></span></summary><div>' +
-    chipRow('Category', 'scat', SPEND_CATS, mo.cat) +
+    chipRow('Category', 'scat', spendOpts(), mo.cat) +
+    '<button type="button" class="editbtn" data-sp="catedit" aria-pressed="' + !!mo.catEdit + '" style="align-self:flex-start">' + (mo.catEdit ? 'Done editing categories' : 'Edit categories') + '</button>' + (mo.catEdit ? lmHtml('spcats', data.money.spendCats, 'Add a category, e.g. Kids') : '') +
     '<div class="two"><label>Amount (' + CUR() + ')<input type="number" inputmode="decimal" step="any" min="0" id="sp-amt" placeholder="12.50"></label><label>What for? (optional)<input id="sp-note" maxlength="60" placeholder="Lunch with Aina"></label></div>' +
     '<button type="button" class="pill solid" data-sp="add">Add spending</button><div class="msg" role="status">' + esc(mo.smsg) + '</div>' +
     (today.length ? today.map((x) => '<div class="row" style="align-items:center;border-top:1px solid var(--line);padding-top:6px"><span><b>' + rm(x.amt) + '</b> \u00b7 ' + esc(x.cat) + (x.note ? '<br><span class="small">' + esc(x.note) + '</span>' : '') + '</span>' + (x.from === 'charity' ? '<a class="small" href="#charity" style="color:var(--rose);font-weight:700">From Charity \u203a</a>' : x.from === 'debt' ? '<span class="small" style="color:var(--rose);font-weight:700">From Debts</span>' : x.from === 'saving' ? '<span class="small" style="color:var(--rose);font-weight:700">From Savings</span>' : '<button type="button" class="del" data-sprm="' + esc(x.id) + '" aria-label="Delete this spending">\u00d7</button>') + '</div>').join('') : '') +
-    (cats.length ? '<span class="fl2">This month by category</span>' + cats.map((c) => '<div class="mb" style="grid-template-columns:84px minmax(0,1fr) auto"><span>' + esc(c) + '</span><span class="mbar"><i style="width:' + Math.round((byCat[c] / top) * 100) + '%"></i></span><b>' + rm(byCat[c]) + '</b></div>').join('') : '') +
+    budgetBlock(byCat, top) +
     '</div></details>';
 }
 function calendarSimple(ym, on) {
@@ -1853,6 +1925,11 @@ function calendarSimple(ym, on) {
   for (let d = 1; d <= days; d++) { const k = ym + '-' + String(d).padStart(2, '0'); c += '<span class="mini' + (on(k) ? ' on' : '') + (k === TODAY ? ' tod' : '') + '">' + d + '</span>'; }
   return '<div class="cal" aria-hidden="true">' + c + '</div>';
 }
+lmBind($('money'), 'spcats', () => data.money.spendCats, (l) => { data.money.spendCats = l; if (!l.includes(mo.cat)) mo.cat = l[0]; }, (o, n) => {
+  data.money.spends.forEach((x) => { if (x.cat === o && !x.from) x.cat = n; });
+  if (data.money.budgets[o] !== undefined) { data.money.budgets[n] = data.money.budgets[o]; delete data.money.budgets[o]; }
+  if (mo.cat === o) mo.cat = n;
+}, () => renderMoney());
 $('money').addEventListener('toggle', (e) => { const d = e.target; if (d.dataset && d.dataset.coll) mo.open[d.dataset.coll] = d.open; }, true);
 $('money').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const ds = b.dataset;
@@ -1864,10 +1941,16 @@ $('money').addEventListener('click', (e) => {
   else if (ds.mo === 'del-yes') { data.money.goals = data.money.goals.filter((g) => g.id !== ds.id); mo.del = ''; syncSavingSpends(); save(); }
   else if (ds.mo === 'ns') { if (data.money.nospend[TODAY]) delete data.money.nospend[TODAY]; else data.money.nospend[TODAY] = true; mo.smsg = ''; save(); }
   else if (ds.scat) mo.cat = ds.scat;
+  else if (ds.sp === 'catedit') { mo.catEdit = !mo.catEdit; mo.open.sp = true; }
+  else if (ds.bg === 'edit') { mo.bedit = !mo.bedit; mo.open.sp = true; }
+  else if (ds.bg === 'cancel') mo.bedit = false;
+  else if (ds.bg === 'save') { const B = {}; document.querySelectorAll('[data-bgc]').forEach((i) => { const v = parseFloat(i.value); if (v > 0) B[i.dataset.bgc] = Math.round(v * 100) / 100; }); data.money.budgets = B; mo.bedit = false; save(); toast('Budgets saved \u2661'); }
   else if (ds.sp === 'add') {
     const v = parseFloat($('sp-amt').value); if (!(v > 0)) { mo.smsg = 'How much did you spend?'; renderMoney(); $('sp-amt').focus(); return; }
+    const before = monthSpent(mo.cat);
     data.money.spends.push({ id: newId(), date: TODAY, amt: Math.round(v * 100) / 100, cat: mo.cat, note: $('sp-note').value.trim() });
     mo.smsg = data.money.nospend[TODAY] ? 'Logged. Today is no longer marked as a no-spend day.' : 'Logged \u2661';
+    { const bn = budgetNote(mo.cat, before); if (bn) { mo.smsg = bn; toast(bn); } }
     delete data.money.nospend[TODAY]; save();
   }
   else if (ds.sprm) { data.money.spends = data.money.spends.filter((x) => x.id !== ds.sprm); mo.smsg = ''; save(); }
@@ -1905,6 +1988,7 @@ function renderMove() {
   const recent = data.move.logs.slice().sort((a, b) => (b.date + b.id > a.date + a.id ? 1 : -1)).slice(0, 20);
   $('move').innerHTML =
     '<div class="card glow" style="text-align:center"><span class="cap">This week</span><b class="serif" style="font-size:34px;line-height:1">' + total + ' minutes</b><span>' + (moveStreak() ? moveStreak() + '-day movement streak \u2661' : 'Every little bit of movement counts.') + '</span></div>' +
+    phaseCard(true) +
     '<div class="card hcard"><span class="cap">Log movement</span>' + chipRow('Type', 'mvt', data.move.types.concat(['Other']), mv.type) + '<button type="button" class="editbtn" data-mv="manage" aria-pressed="' + mv.manage + '" style="align-self:flex-start">' + (mv.manage ? 'Done editing types' : 'Edit types') + '</button>' + (mv.manage ? lmHtml('mvtypes', data.move.types, 'Add a type, e.g. Badminton') : '') +
       (mv.type === 'Other' ? '<label class="fl2" for="mv-other" style="margin:0">What did you do?</label><input id="mv-other" maxlength="30" placeholder="Badminton, hiking, muay thai\u2026" value="' + esc(mv.other || '') + '">' : '') +
       '<div class="two"><label>Minutes<input type="number" inputmode="numeric" min="1" id="mv-min" placeholder="30"></label><label>Steps (optional)<input type="number" inputmode="numeric" min="0" id="mv-steps"></label></div>' +
@@ -2803,6 +2887,59 @@ const MODS = [
 const HUB = ['tasks', 'ramadan', 'cycle', 'puasa', 'ibadah', 'move', 'water', 'money', 'glow', 'people', 'growth', 'supps', 'sleep', 'charity'];
 if (!data.settings) data.settings = {};
 const S = data.settings;
+/* ---- Diary lock (PIN) ---- */
+async function pinHash(pin, salt) {
+  const txt = salt + ':' + pin;
+  try { const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)); return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join(''); }
+  catch (e) { let h = 5381; for (let i = 0; i < txt.length; i++) h = ((h << 5) + h + txt.charCodeAt(i)) >>> 0; return 'd' + h.toString(16); }
+}
+const lk = { entry: '', tries: 0, until: 0, forgot: false, msg: '', hiddenAt: 0 };
+function drawLock() {
+  const el = $('lock');
+  if (lk.forgot) {
+    el.innerHTML = '<div class="lkin"><h2 class="script" id="lk-t" style="font-size:40px;line-height:1.1;margin:0">Forgot your PIN?</h2>' +
+      '<p style="margin:0">Your PIN keeps your diary private, so there\u2019s no way around it. The only way back in is to reset the diary on this phone.</p>' +
+      '<p class="small" style="margin:0">If you have a backup (Google Drive or a file), you can restore it right after the reset.</p>' +
+      '<label class="sth" for="lk-reset" style="margin:0">Type RESET to erase this phone\u2019s diary</label><input id="lk-reset" autocomplete="off" autocapitalize="characters" style="text-align:center;max-width:220px">' +
+      '<div class="lkmsg" role="status">' + esc(lk.msg) + '</div><div class="acts" style="margin:0;justify-content:center"><button type="button" class="solid" data-lk="reset">Reset diary</button><button type="button" data-lk="back">Back</button></div></div>';
+    return;
+  }
+  const wait = Math.max(0, Math.ceil((lk.until - Date.now()) / 1000));
+  el.innerHTML = '<div class="lkin"><svg width="56" height="40" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 12C12 2 2 2 3 10c1 7 9 6 17 3z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><path d="M20 12c8-10 18-10 17-2-1 7-9 6-17 3z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><path d="M18.5 14 12 26l4-1.5 3 2.5 1-12z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><path d="M21.5 14 28 26l-4-1.5-3 2.5-1-12z" fill="#F9C6D5" stroke="#E58AA8" stroke-width="1.2"/><ellipse cx="20" cy="13" rx="3.4" ry="3.1" fill="#EE9AB5"/></svg>' +
+    '<h2 class="script" id="lk-t" style="font-size:44px;line-height:1.1;margin:0">' + (S.name ? 'Hi ' + esc(S.name) : 'Welcome back') + '</h2><span class="serif" style="font-style:italic;font-size:18px">Enter your PIN to open your diary</span>' +
+    '<div class="lkdots" aria-label="' + lk.entry.length + ' of 4 digits entered">' + [0, 1, 2, 3].map((i) => '<i' + (i < lk.entry.length ? ' class="f"' : '') + '></i>').join('') + '</div>' +
+    '<div class="lkmsg" role="status">' + esc(wait ? 'Too many tries. Wait ' + wait + 's \u2661' : lk.msg) + '</div>' +
+    '<div class="lkpad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'].map((k) => k === '' ? '<span></span>' : k === 'del' ? '<button type="button" class="lkx" data-lkk="del" aria-label="Delete digit">\u232B</button>' : '<button type="button" data-lkk="' + k + '">' + k + '</button>').join('') + '</div>' +
+    '<button type="button" class="lklink" data-lk="forgot">Forgot PIN?</button></div>';
+}
+function showLock() { if (!S.pin) return; lk.entry = ''; lk.msg = ''; lk.forgot = false; $('lock').hidden = false; document.body.style.overflow = 'hidden'; drawLock(); }
+function hideLock() { $('lock').hidden = true; document.body.style.overflow = ''; }
+async function lockKey(k) {
+  if (Date.now() < lk.until) { drawLock(); return; }
+  if (k === 'del') lk.entry = lk.entry.slice(0, -1); else if (lk.entry.length < 4) lk.entry += k;
+  lk.msg = ''; drawLock();
+  if (lk.entry.length === 4) {
+    const ok = (await pinHash(lk.entry, S.pin.salt)) === S.pin.hash;
+    if (ok) { lk.tries = 0; hideLock(); return; }
+    lk.tries++; lk.entry = ''; lk.msg = 'Not quite, try again \u2661';
+    if (lk.tries >= 5) { lk.until = Date.now() + 30000; lk.tries = 0; setTimeout(drawLock, 30500); }
+    drawLock(); const d = $('lock').querySelector('.lkdots'); if (d) d.classList.add('lkshake');
+  }
+}
+$('lock').addEventListener('click', (e) => {
+  const k = e.target.closest('[data-lkk]'); if (k) { lockKey(k.dataset.lkk); return; }
+  const b = e.target.closest('[data-lk]'); if (!b) return;
+  if (b.dataset.lk === 'forgot') { lk.forgot = true; lk.msg = ''; drawLock(); $('lk-reset').focus(); }
+  else if (b.dataset.lk === 'back') { lk.forgot = false; lk.msg = ''; drawLock(); }
+  else if (b.dataset.lk === 'reset') {
+    if ($('lk-reset').value.trim().toUpperCase() !== 'RESET') { lk.msg = 'Type RESET to confirm'; drawLock(); return; }
+    try { localStorage.removeItem(KEY); localStorage.setItem('sld-pinreset', '1'); indexedDB.deleteDatabase('softlifediary-media'); } catch (err) {}
+    location.hash = '#home'; location.reload();
+  }
+});
+document.addEventListener('keydown', (e) => { if ($('lock').hidden || lk.forgot) return; if (/^[0-9]$/.test(e.key)) lockKey(e.key); else if (e.key === 'Backspace') lockKey('del'); });
+document.addEventListener('visibilitychange', () => { if (!S.pin) return; if (document.hidden) lk.hiddenAt = Date.now(); else if (lk.hiddenAt && Date.now() - lk.hiddenAt > 60000) showLock(); });
+showLock();
 if (!S.mods) S.mods = { today: true, journal: true, diary: true, world: true };
 if (!S.lists) S.lists = {};
 Object.keys(CATS).forEach((k) => { if (S.lists[k] === undefined) S.lists[k] = true; });
@@ -2962,7 +3099,7 @@ function renderHome() {
   const done = doneToday(); const ids = data.habits.map((x) => x.id);
   const bits = [];
   if (modOn('today')) bits.push(ids.filter((id) => done[id]).length + ' of ' + ids.length + ' habits');
-  if (modOn('cycle')) { const pgi = pregInfo(); if (pgi) bits.push('week ' + pgi.wk + ' of pregnancy'); else if (st.last) bits.push('cycle day ' + st.day); }
+  if (modOn('cycle')) { const pgi = pregInfo(); if (pgi) bits.push('week ' + pgi.wk + ' of pregnancy'); else if (st.last) { const ph = cyclePhase(); bits.push('cycle day ' + st.day + (ph ? ' \u00b7 ' + ph.title.toLowerCase() : '')); } }
   if (modOn('people')) { const bt = peopleSummary().bdays.filter((x) => x.b.days === 0); if (bt.length) bits.push(bt[0].p.name + '\u2019s birthday today'); }
   if (modOn('world') && listOn('tasks')) { const tn = data.tasks.filter((x) => !x.done && x.date === TODAY).length; if (tn) bits.push(tn + ' ' + (tn === 1 ? 'task' : 'tasks') + ' today'); }
   if (modOn('journal')) bits.push(j.saved ? 'page written \u2713' : j.mood ? 'feeling ' + j.mood.toLowerCase() : 'no page yet');
@@ -2991,12 +3128,47 @@ $('settings').addEventListener('click', (e) => {
   if (t) { S.theme = t.dataset.themeSet; save(); applyLook(); renderSettings(); }
   else if (f) { S.font = f.dataset.fontSet; save(); applyLook(); renderSettings(); }
 });
+const lks = { mode: '', msg: '' };
+function lockCard() {
+  const on = !!S.pin;
+  const form = (lab1, lab2, btn) => '<div class="bged"><label class="sth" for="lk-a" style="margin:0">' + lab1 + '</label><input id="lk-a" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" style="letter-spacing:8px;text-align:center">' +
+    (lab2 ? '<label class="sth" for="lk-b" style="margin:0">' + lab2 + '</label><input id="lk-b" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" style="letter-spacing:8px;text-align:center">' : '') +
+    '<div class="msg" role="status">' + esc(lks.msg) + '</div><div class="acts" style="margin:0"><button type="button" class="solid" data-lks="' + btn + '">' + (btn === 'off' ? 'Turn off lock' : 'Save PIN') + '</button><button type="button" data-lks="cancel">Cancel</button></div></div>';
+  return '<div class="card hcard"><span class="stt">Diary lock</span>' +
+    '<span class="small">' + (on ? 'Your diary asks for your PIN when it opens, and after a minute away \u2661' : 'Keep peeking eyes out with a 4-digit PIN.') + '</span>' +
+    (lks.mode === 'set' ? form('New 4-digit PIN', 'Type it again', 'save') : lks.mode === 'change' ? form('Current PIN', '', 'chk') : lks.mode === 'new' ? form('New 4-digit PIN', 'Type it again', 'save') : lks.mode === 'off' ? form('Current PIN', '', 'off') :
+      '<div class="acts" style="margin:0">' + (on ? '<button type="button" class="solid" data-lks="lock">Lock now</button><button type="button" data-lks="change">Change PIN</button><button type="button" data-lks="offask">Turn off</button>' : '<button type="button" class="solid" data-lks="set">Set a PIN</button>') + '</div>') +
+    (on || lks.mode === 'set' ? '<span class="small">If you forget your PIN, the only way back in is to reset the diary on this phone, so keep a backup \u2661</span>' : '') + '</div>';
+}
+$('settings').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-lks]'); if (!b) return; const a = b.dataset.lks; lks.msg = '';
+  const val = (id) => ($(id) ? $(id).value.trim() : '');
+  if (a === 'set') lks.mode = 'set';
+  else if (a === 'change') lks.mode = 'change';
+  else if (a === 'offask') lks.mode = 'off';
+  else if (a === 'cancel') lks.mode = '';
+  else if (a === 'lock') { lks.mode = ''; showLock(); return; }
+  else if (a === 'save') {
+    const p1 = val('lk-a'), p2 = val('lk-b');
+    if (!/^[0-9]{4}$/.test(p1)) { lks.msg = 'Use exactly 4 numbers.'; }
+    else if (p1 !== p2) { lks.msg = 'The two PINs don\u2019t match.'; }
+    else { const salt = newId(); S.pin = { salt: salt, hash: await pinHash(p1, salt) }; save(); lks.mode = ''; toast('Diary lock is on \u2661'); }
+  }
+  else if (a === 'chk' || a === 'off') {
+    const ok = S.pin && (await pinHash(val('lk-a'), S.pin.salt)) === S.pin.hash;
+    if (!ok) lks.msg = 'That PIN isn\u2019t right.';
+    else if (a === 'chk') lks.mode = 'new';
+    else { delete S.pin; save(); lks.mode = ''; toast('Diary lock is off'); }
+  }
+  renderSettings();
+  const f = $('lk-a'); if (f) f.focus();
+});
 function renderSettings() {
   h.custom = true;
   $('settings').innerHTML =
     '<div class="card hcard"><span class="stt">Profile</span><label class="sth" for="st-name">Your name</label><input id="st-name" maxlength="24" value="' + esc(S.name || '') + '"><label class="sth" for="st-bday">Your birthday</label><input type="date" id="st-bday" value="' + esc(S.birthday || '') + '"><span class="small">We\u2019ll celebrate you on your day \u2661</span><label class="sth" for="st-cur">Currency</label><div class="cutesel"><select id="st-cur">' + CURRENCIES.map(([c, l]) => '<option value="' + esc(c) + '"' + (CUR() === c ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select></div></div>' +
     '<div class="card hcard"><span class="stt">Daily reminder</span>' + reminderBlock('st') + '<p class="msg" role="status" id="st-rmsg"></p></div>' +
-    backupCard() + customCard() + navCard() +
+    lockCard() + backupCard() + customCard() + navCard() +
     '<div class="card hcard"><span class="stt">Sounds</span><label class="sw" style="border-top:0;padding-top:0"><span><b>Cute sounds</b><span class="small">A soft ting when you tick things off</span></span><input type="checkbox" role="switch" id="st-sound"' + (S.sounds !== false ? ' checked' : '') + '><i aria-hidden="true"></i></label></div>';
 }
 
@@ -3011,6 +3183,7 @@ async function buildBackup() {
   }
   for (const l of data.love || []) for (const ph of l.photos || []) { try { const b = await mget(ph); if (b) media[ph] = { type: b.type, b64: await toB64(b) }; } catch (e) {} }
   for (const o of data.wishes || []) { if (o.photo) { try { const b = await mget(o.photo); if (b) media[o.photo] = { type: b.type, b64: await toB64(b) }; } catch (e) {} } }
+  for (const k of Object.keys(data.journal || {})) for (const m of data.journal[k].moments || []) for (const ph of m.photos || []) { try { const b = await mget(ph); if (b) media[ph] = { type: b.type, b64: await toB64(b) }; } catch (e) {} }
   for (const o of data.outfits) { if (o.photo) { try { const b = await mget(o.photo); if (b) media[o.photo] = { type: b.type, b64: await toB64(b) }; } catch (e) {} } }
   return new Blob([JSON.stringify({ app: 'soft-life-diary', version: 1, created: new Date().toISOString(), data: data, media: media })], { type: 'application/json' });
 }
@@ -3041,6 +3214,7 @@ async function doRestore(p) {
   setMsg('Restoring\u2026');
   for (const id of Object.keys(p.media || {})) { try { await mput(id, fromB64(p.media[id].b64, p.media[id].type)); } catch (e) {} }
   data = Object.assign({ habits: DEFAULT_HABITS.slice(), days: {}, journal: {}, affShift: {}, items: [] }, p.data);
+  try { if (localStorage.getItem('sld-pinreset')) { if (data.settings) delete data.settings.pin; localStorage.removeItem('sld-pinreset'); } } catch (e) {}
   save(); location.hash = '#home'; location.reload();
 }
 
