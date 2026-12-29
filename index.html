@@ -97,6 +97,28 @@ html[data-theme=night] .nudge{background:#3A2733}
 .jtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--white);border:1px solid var(--line);border-radius:99px;padding:4px;margin:12px 0 4px}
 .jtabs a{min-height:44px;display:grid;place-items:center;border-radius:99px;text-decoration:none;color:var(--soft);font-weight:700;font-size:14px}
 .jtabs a[aria-current]{background:var(--rose);color:#fff}
+.lktoday{display:block;padding:10px 12px;margin:4px 0;border-radius:14px;background:#FFF0F5;color:var(--ink);text-decoration:none;font-size:14px}
+.seg.segscroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.segscroll::-webkit-scrollbar{display:none}.segscroll button{flex:none}
+#wd-q{width:100%;min-height:46px;border:1px solid #F2C4D3;border-radius:99px;padding:0 18px;background:#fff;font-size:16px;color:var(--ink)}
+.wdtabs{margin:0 0 14px;justify-content:center}.wdcnt{font-family:Quicksand,sans-serif;font-size:14px;font-weight:700;background:var(--blush);color:var(--rose);border-radius:99px;padding:3px 10px;vertical-align:middle}
+.wdgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}.wdcell{display:grid;gap:4px;padding:6px;border:1.5px solid #F5D3DF;border-radius:18px;background:#fff;text-align:left;color:var(--ink)}
+.wdimg{aspect-ratio:1;border-radius:13px;background:linear-gradient(160deg,#FFF6F9,#FCE4EC);display:grid;place-items:center;overflow:hidden}.wdimg img{width:88%;height:88%;object-fit:contain}
+.wdn{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}.wdph{display:grid;place-items:center;gap:6px;text-align:center;padding:8px}
+.wdprev{aspect-ratio:1;width:min(100%,230px,30vh);margin:0 auto;border-radius:20px;background:linear-gradient(160deg,#FFF6F9,#FCE4EC);display:grid;place-items:center;overflow:hidden}.wdprev img{width:92%;height:92%;object-fit:contain}
+.crst{position:relative;margin:8px auto;overflow:hidden;border-radius:14px;background:#fff;touch-action:none;user-select:none}.crst img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.crbox{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(90,30,55,.45),inset 0 0 0 1px var(--rose);cursor:move;touch-action:none}
+.crh{position:absolute;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--rose);touch-action:none}.crh.crh-nw{left:-15px;top:-15px;cursor:nwse-resize}.crh.crh-ne{right:-15px;top:-15px;cursor:nesw-resize}.crh.crh-sw{left:-15px;bottom:-15px;cursor:nesw-resize}.crh.crh-se{right:-15px;bottom:-15px;cursor:nwse-resize}
+.wdform .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wdform .seg::-webkit-scrollbar{display:none}.wdform .seg button{flex:none}
+.wdform .acts{gap:6px}.wdform .acts button,.wdform .acts .up{min-height:42px;padding:0 14px;font-size:14px}
+.wdprev.erasing{outline:3px dashed var(--rose);outline-offset:-3px}.wdprev.erasing img{cursor:crosshair}
+.wdprev.cut{background-color:#fff;background-image:linear-gradient(45deg,#FCE4EC 25%,transparent 25%,transparent 75%,#FCE4EC 75%),linear-gradient(45deg,#FCE4EC 25%,transparent 25%,transparent 75%,#FCE4EC 75%);background-size:22px 22px;background-position:0 0,11px 11px}
+.wdrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.wdmini{flex:none;width:64px;height:64px;border-radius:14px;background:#FFF4F7;display:grid;place-items:center;position:relative}.wdmini img{width:86%;height:86%;object-fit:contain}.wdmini b{position:absolute;bottom:2px;right:4px;font-size:11px;color:var(--rose)}
+.lkboard{position:relative;aspect-ratio:3/4;border-radius:150px 150px 26px 26px;background:radial-gradient(ellipse at 50% 95%,rgba(232,150,180,.25),transparent 55%),linear-gradient(170deg,#FFF9FB,#FBE3EC);border:3px solid #F3C3D4;box-shadow:inset 0 0 0 6px #fff;overflow:hidden}
+.lkboard.edit{touch-action:pan-y}.lkp{position:absolute;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 4px 6px rgba(150,60,90,.15))}.lkboard.edit .lkp{touch-action:none;cursor:grab}.lkp.sel{outline:2px dashed var(--rose);outline-offset:3px;border-radius:6px}
+.lkhint{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;color:var(--soft)}
+.lktools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.lktools button{min-height:44px;min-width:48px;border-radius:99px;border:1.5px solid #F2C4D3;background:#fff;color:var(--rose);font-weight:700;padding:0 14px;font-size:15px}
+.lkpick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px}.lkpick button{flex:none;width:76px;height:76px;border-radius:16px;border:1.5px solid #F5D3DF;background:#FFF4F7;display:grid;place-items:center;padding:4px}.lkpick img{width:100%;height:100%;object-fit:contain}
+.lkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.lkcard{display:grid;gap:4px;padding:8px;border:1.5px solid #F5D3DF;border-radius:20px;background:#fff;text-align:left;color:var(--ink)}.lkcard .lkboard{border-width:2px;box-shadow:inset 0 0 0 3px #fff}
 .ofgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .ofcell{padding:0;border:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--blush);position:relative}
 .ofcell img{width:100%;height:100%;object-fit:cover;display:block}
@@ -2250,13 +2272,15 @@ function outfitDetail(o) {
       : '<div class="acts" style="margin:0"><button type="button" data-of="edit" data-id="' + esc(o.id) + '">Edit</button><button type="button" data-of="del" data-id="' + esc(o.id) + '">Delete</button><button type="button" data-of="close">Close</button></div>') + '</article>';
 }
 function renderOutfits() {
+  { const tt = { log: ['Outfit Archive', 'my style, my story'], wardrobe: ['My Wardrobe', 'every piece I love, in one place'], looks: ['My Looks', 'mix, match & plan my outfits'] }[wd.tab]; $('t-outfits').textContent = tt[0]; const sub = $('t-outfits').nextElementSibling; if (sub) sub.textContent = tt[1]; }
+  if (wd.tab !== 'log') { $('outfits').innerHTML = wdTabs() + (wd.tab === 'wardrobe' ? wardrobeHtml() : looksHtml()); hydrateIn($('outfits')); return; }
   const d = of.draft;
   const list = data.outfits.filter((o) => of.filter === 'All' || (of.filter === 'Favourites' ? o.fav : o.occasion === of.filter)).sort((a, b) => (b.date + b.id > a.date + a.id ? 1 : -1));
   const months = {}; list.forEach((o) => { const m = o.date.slice(0, 7); (months[m] = months[m] || []).push(o); });
   const open = data.outfits.find((o) => o.id === of.open);
   const top = pieceCounts().filter((p) => p.n > 1).slice(0, 5);
   const used = ['All', 'Favourites'].concat(data.occList.filter((x) => data.outfits.some((o) => o.occasion === x)));
-  $('outfits').innerHTML =
+  $('outfits').innerHTML = wdTabs() +
     (d ? outfitForm(d) : '<button type="button" class="addbtn" data-of="add" style="margin-top:0">+ Log today\u2019s outfit</button>') +
     (open && !d ? outfitDetail(open) : '') +
     (data.outfits.length ? '<div class="seg" role="group" aria-label="Filter outfits" style="margin:14px 0 6px">' + used.map((x) => '<button type="button" data-offil="' + x + '" aria-pressed="' + (of.filter === x) + '">' + (x === 'Favourites' ? '\u2661 Favourites' : x) + '</button>').join('') + '</div>' : '') +
@@ -2310,6 +2334,333 @@ $('outfits').addEventListener('submit', (e) => {
   if (d.oldPhoto && d.oldPhoto !== o.photo) mdel(d.oldPhoto);
   save(); of.draft = null; of.msg = ''; of.open = o.id; renderOutfits(); window.scrollTo({ top: 0 });
 });
+
+/* ---------- Wardrobe & Looks ---------- */
+if (!data.wardrobe) data.wardrobe = { items: [], cats: ['Tops', 'Bottoms', 'Dresses', 'Abaya & Kurung', 'Hijabs', 'Outerwear', 'Shoes', 'Bags', 'Accessories'], looks: [] };
+const WD = data.wardrobe;
+WD.items.forEach((x) => { if (x.archived) delete x.archived; });
+const wd = { tab: 'log', cat: 'All', q: '', draft: null, catEdit: false, look: null, sel: -1, pcat: 'All', msg: '', ldel: false, idel: false, busy: false };
+const csrc = (id) => (id && urls.has(id) ? urls.get(id) : '');
+const wdItem = (id) => WD.items.find((x) => x.id === id);
+const HANGER = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D88CA7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7a2 2 0 1 1 2-2"/><path d="M12 7v1.5L3 15a1.5 1.5 0 0 0 1 2.7h16a1.5 1.5 0 0 0 1-2.7l-9-6.5"/></svg>';
+function wdTabs() {
+  return '<div class="seg wdtabs" role="group" aria-label="Style sections">' + [['log', 'Outfit log'], ['wardrobe', 'Wardrobe'], ['looks', 'Looks']].map((t) => '<button type="button" data-wdtab="' + t[0] + '" aria-pressed="' + (wd.tab === t[0]) + '">' + t[1] + '</button>').join('') + '</div>';
+}
+function wdThumb(it, cls) { return it && it.photo ? '<img class="' + (cls || '') + '" src="' + csrc(it.photo) + '" data-mid="' + esc(it.photo) + '" alt="">' : '<span class="wdph">' + HANGER + '</span>'; }
+function wdGridHtml() {
+  const q = wd.q.trim().toLowerCase();
+  const L = WD.items.filter((x) => (wd.cat === 'All' || x.cat === wd.cat) && (!q || (x.name || '').toLowerCase().includes(q) || (x.cat || '').toLowerCase().includes(q))).sort((a, b) => (b.added > a.added ? 1 : -1));
+  if (!L.length) return '<div class="empty">' + (WD.items.length ? 'No pieces here yet.' : 'Your dream closet starts here. Snap a piece on a plain background and add it \u2661') + '</div>';
+  return '<div class="wdgrid">' + L.map((x) => '<button type="button" class="wdcell" data-wdedit="' + esc(x.id) + '" aria-label="Edit ' + esc(x.name || 'item') + '"><span class="wdimg">' + wdThumb(x) + '</span><span class="wdn">' + esc(x.name || 'Untitled') + '</span></button>').join('') + '</div>';
+}
+function wdInsights() {
+  const act = WD.items.slice(); if (act.length < 3) return '';
+  const top = act.filter((x) => x.worn > 0).sort((a, b) => b.worn - a.worn).slice(0, 3);
+  const cut = addDays(TODAY, -60); const rest = act.filter((x) => (x.lastWorn || x.added) < cut).slice(0, 8);
+  if (!top.length && !rest.length) return '';
+  return '<div class="card hcard"><span class="cap">Closet insights</span>' +
+    (top.length ? '<span class="small">Most worn</span><div class="wdrow">' + top.map((x) => '<span class="wdmini">' + wdThumb(x) + '<b>\u00d7' + x.worn + '</b></span>').join('') + '</div>' : '') +
+    (rest.length ? '<span class="small">Not worn in 60+ days \u00b7 shop your closet first \u2661</span><div class="wdrow">' + rest.map((x) => '<span class="wdmini">' + wdThumb(x) + '</span>').join('') + '</div>' : '') + '</div>';
+}
+function cropStage(d) {
+  const c = d.crop; const R2 = (n) => Math.round(n * 10) / 10;
+  return '<div class="crst" id="cr-st" style="aspect-ratio:' + d.cw + '/' + d.ch + ';width:min(100%, calc(58vh * ' + d.cw + ' / ' + d.ch + '))"><img src="' + csrc(d.photo) + '" alt="Photo to crop" draggable="false">' +
+    '<div class="crbox" id="cr-box" data-crh="move" style="left:' + R2(c.x) + '%;top:' + R2(c.y) + '%;width:' + R2(c.w) + '%;height:' + R2(c.h) + '%">' +
+    ['nw', 'ne', 'sw', 'se'].map((k) => '<span class="crh crh-' + k + '" data-crh="' + k + '"></span>').join('') + '</div></div>' +
+    '<span class="small" style="text-align:center">Drag the corners to crop, drag the middle to move</span>' +
+    '<div class="acts" style="margin:0;justify-content:center"><button type="button" class="solid" data-wd="crop-ok"' + (wd.busy ? ' disabled' : '') + '>Apply crop</button><button type="button" data-wd="crop-no">Cancel</button></div>';
+}
+function wdForm(d) {
+  if (d.crop) return '<div class="card hcard wdform"><span class="stt">Crop</span>' + cropStage(d) + '</div>';
+  return '<div class="card hcard wdform"><span class="stt">' + (d.id ? 'Edit piece' : 'Add a piece') + '</span>' +
+    '<div class="wdprev' + (d.photo && (d.photo !== d.orig || d.alpha) ? ' cut' : '') + (d.erase ? ' erasing' : '') + '">' + (d.photo ? '<img id="wd-img" src="' + csrc(d.photo) + '" data-mid="' + esc(d.photo) + '" alt="Photo of this piece">' : '<span class="wdph">' + HANGER + '<span class="small">Lay it flat on a plain bed, floor or wall</span></span>') + '</div>' +
+    (d.erase ? '<span class="small" style="text-align:center;color:var(--rose);font-weight:700">Tap any leftover background to erase it \u2661</span>' : '') +
+    '<div class="acts" style="margin:0;justify-content:center"><label class="up" style="margin:0;flex:none">' + (d.photo ? 'Change photo' : '+ Photo') + '<input type="file" id="wd-photo" accept="image/*"></label>' +
+    (d.orig && !d.alpha && d.photo === d.orig && !(d.hist || []).length ? '<button type="button" class="solid" data-wd="cut"' + (wd.busy ? ' disabled' : '') + '>\u2702 Remove background</button>' : '') +
+    (d.photo && !d.erase ? '<button type="button" data-wd="crop"' + (wd.busy ? ' disabled' : '') + '>Crop</button>' : '') +
+    (d.photo ? '<button type="button" data-wd="erase" aria-pressed="' + !!d.erase + '"' + (wd.busy ? ' disabled' : '') + '>' + (d.erase ? 'Done erasing' : 'Tap to erase') + '</button>' : '') +
+    ((d.hist || []).length || (d.orig && d.photo !== d.orig) ? '<button type="button" data-wd="uncut"' + (wd.busy ? ' disabled' : '') + '>Undo</button>' : '') + '</div>' +
+    (d.photo && (d.photo !== d.orig || d.tried || d.erase) ? '<label class="fl2" for="wd-tol" style="margin:0">' + (d.erase ? 'Erase strength' : 'Cut-out strength') + ' <span class="small">(slide if edges look off)</span></label><input type="range" id="wd-tol" min="10" max="90" value="' + (d.tol || 40) + '">' : '') +
+    (!d.photo || (d.orig && d.photo === d.orig && !d.alpha) ? '<p class="small" style="margin:0">Tip: your phone can cut out too. On iPhone, open the photo, press and hold the piece, then Share \u2192 Save Image, and add that here. It stays see-through \u2661</p>' : '') +
+    '<div class="msg" role="status">' + esc(wd.msg) + '</div>' +
+    '<label class="fl2" for="wd-name">Name</label><input id="wd-name" data-wdf="name" maxlength="40" placeholder="Pink satin blouse" value="' + esc(d.name || '') + '">' +
+    chipRow('Category', 'wdic', WD.cats, d.cat) +
+    '<div class="acts" style="margin:0"><button type="button" class="solid" data-wd="save">Save piece</button><button type="button" data-wd="cancel">Cancel</button>' +
+    (d.id ? '' + (wd.idel ? '' : '<button type="button" data-wd="idel">Delete</button>') : '') + '</div>' +
+    (wd.idel ? '<div class="ask" role="alert"><p>Delete this piece? It will also leave any looks it\u2019s in.</p><div class="acts" style="margin:0"><button type="button" class="solid" data-wd="idel-yes">Yes, delete</button><button type="button" data-wd="idel-no">Keep it</button></div></div>' : '') + '</div>';
+}
+function wardrobeHtml() {
+  if (wd.draft) return wdForm(wd.draft);
+  const n = WD.items.length;
+  const cats = ['All'].concat(WD.cats);
+  if (!cats.includes(wd.cat)) wd.cat = 'All';
+  return '<div class="lvhead" style="margin:4px 0 10px"><b class="serif" style="font-size:22px;flex:1">' + n + ' ' + pl(n, 'piece') + '</b><button type="button" class="pill solid" data-wd="add">+ Add piece</button></div>' +
+    (WD.items.length ? '<label class="sr" for="wd-q">Search wardrobe</label><input id="wd-q" type="text" enterkeyhint="search" autocomplete="off" placeholder="Search your wardrobe\u2026" value="' + esc(wd.q) + '" style="margin-bottom:8px">' +
+      '<div class="seg segscroll" role="group" aria-label="Filter by category">' + cats.map((c) => '<button type="button" data-wdcat="' + esc(c) + '" aria-pressed="' + (wd.cat === c) + '">' + esc(c) + '</button>').join('') + '</div>' : '') +
+    '<button type="button" class="editbtn" data-wd="catedit" aria-pressed="' + wd.catEdit + '" style="margin:6px 0">' + (wd.catEdit ? 'Done editing categories' : 'Edit categories') + '</button>' + (wd.catEdit ? lmHtml('wdcats', WD.cats, 'Add a category, e.g. Telekung') : '') +
+    '<div id="wd-grid">' + wdGridHtml() + '</div>' + wdInsights();
+}
+function lookBoard(lk, editing) {
+  return '<div class="lkboard' + (editing ? ' edit' : '') + '"' + (editing ? ' id="lk-board"' : '') + '>' + (lk.pieces || []).map((p, i) => {
+    const it = wdItem(p.item); if (!it) return '';
+    return '<img class="lkp' + (editing && wd.sel === i ? ' sel' : '') + '" ' + (editing ? 'data-pi="' + i + '" ' : '') + 'src="' + csrc(it.photo) + '" data-mid="' + esc(it.photo || '') + '" alt="' + esc(it.name || 'piece') + '" style="left:' + p.x + '%;top:' + p.y + '%;width:' + p.w + '%;z-index:' + (p.z || 1) + '" draggable="false">';
+  }).join('') + (editing && !(lk.pieces || []).length ? '<span class="lkhint">Tap your pieces below to dress your look \u2661</span>' : '') + '</div>';
+}
+function lookEditor(lk) {
+  const items = WD.items.filter((x) => x.photo && (wd.pcat === 'All' || x.cat === wd.pcat));
+  const s = wd.sel >= 0 && lk.pieces[wd.sel];
+  return '<div class="card hcard"><span class="stt">' + (lk.id ? 'Edit look' : 'Create a look') + '</span>' + lookBoard(lk, true) +
+    (s ? '<div class="lktools" role="group" aria-label="Selected piece"><button type="button" data-lk2="smaller" aria-label="Make smaller">\u2212</button><button type="button" data-lk2="bigger" aria-label="Make bigger">+</button><button type="button" data-lk2="front">Front</button><button type="button" data-lk2="back">Back</button><button type="button" data-lk2="remove">Remove</button></div>' : '<span class="small" style="text-align:center">Drag pieces to arrange \u00b7 tap one to resize or layer it</span>') +
+    '<div class="seg segscroll" role="group" aria-label="Pick pieces by category">' + ['All'].concat(WD.cats).map((c) => '<button type="button" data-wdpc="' + esc(c) + '" aria-pressed="' + (wd.pcat === c) + '">' + esc(c) + '</button>').join('') + '</div>' +
+    (items.length ? '<div class="lkpick">' + items.map((x) => '<button type="button" data-wdpick="' + esc(x.id) + '" aria-label="Add ' + esc(x.name || 'piece') + '">' + wdThumb(x) + '</button>').join('') + '</div>' : '<span class="small">' + (WD.items.some((x) => x.photo) ? 'No pieces in this category yet.' : 'Add pieces with photos in Wardrobe first \u2661') + '</span>') +
+    '<div class="two"><label>Look name<input id="lk-name" data-wdl="name" maxlength="40" placeholder="Raya day 2" value="' + esc(lk.name || '') + '"></label><label>Plan for (optional)<input type="date" id="lk-date" data-wdl="date" value="' + esc(lk.date || '') + '"></label></div>' +
+    '<div class="msg" role="status">' + esc(wd.msg) + '</div>' +
+    '<div class="acts" style="margin:0"><button type="button" class="solid" data-wd="lsave">Save look</button><button type="button" data-wd="lcancel">Cancel</button>' +
+    (lk.id ? '<button type="button" data-wd="wore"' + (wd.busy ? ' disabled' : '') + '>Wore it today \u2661</button>' + (wd.ldel ? '' : '<button type="button" data-wd="ldel">Delete</button>') : '') + '</div>' +
+    (wd.ldel ? '<div class="ask" role="alert"><p>Delete this look? Your pieces stay in your wardrobe.</p><div class="acts" style="margin:0"><button type="button" class="solid" data-wd="ldel-yes">Yes, delete</button><button type="button" data-wd="ldel-no">Keep it</button></div></div>' : '') + '</div>';
+}
+function looksHtml() {
+  if (wd.look) return lookEditor(wd.look);
+  const L = WD.looks.slice().sort((a, b) => ((b.date || b.created) > (a.date || a.created) ? 1 : -1));
+  const up = L.filter((l) => l.date && l.date >= TODAY).sort((a, b) => (a.date > b.date ? 1 : -1));
+  return '<button type="button" class="addbtn" data-wd="lnew" style="margin-top:0">+ Create a look</button>' +
+    (up.length ? '<span class="fl2">Coming up</span><div class="stat">' + up.slice(0, 4).map((l) => '<span>' + esc(l.name || 'Look') + ' <b>' + esc(l.date === TODAY ? 'today' : shortDay(l.date)) + '</b></span>').join('') + '</div>' : '') +
+    (L.length ? '<div class="lkgrid">' + L.map((l) => '<button type="button" class="lkcard" data-wdlook="' + esc(l.id) + '" aria-label="Open look ' + esc(l.name || '') + '">' + lookBoard(l, false) + '<span class="wdn">' + esc(l.name || 'My look') + '</span>' + (l.date ? '<span class="small">' + esc(l.date === TODAY ? 'Today' : fmtDate(l.date)) + '</span>' : '') + ((l.worn || []).length ? '<span class="small">Worn \u00d7' + l.worn.length + '</span>' : '') + '</button>').join('') + '</div>'
+      : '<div class="empty">Mix and match your wardrobe into dreamy looks, then plan them for your week \u2661</div>');
+}
+function blobImg(b) { return new Promise((res, rej) => { const i = new Image(); const u = URL.createObjectURL(b); i.onload = () => res(i); i.onerror = rej; i.src = u; }); }
+async function shrinkKeep(file) {
+  const img = await blobImg(file);
+  const s = Math.min(1, 1280 / Math.max(img.width, img.height)); const W = Math.max(1, Math.round(img.width * s)), H = Math.max(1, Math.round(img.height * s));
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, W, H);
+  let alpha = false;
+  if (/png|webp|gif/i.test(file.type || '')) { const d = x.getImageData(0, 0, W, H).data; let t = 0; for (let i = 3; i < d.length; i += 16) if (d[i] < 200) t++; alpha = t > (d.length / 16) * 0.03; }
+  const blob = await new Promise((res) => c.toBlob(res, alpha ? 'image/png' : 'image/jpeg', 0.86));
+  return { blob: blob || file, alpha: alpha };
+}
+async function removeBg(blob, tol) {
+  const img = await blobImg(blob);
+  const s = Math.min(1, 900 / Math.max(img.width, img.height)); const W = Math.max(1, Math.round(img.width * s)), H = Math.max(1, Math.round(img.height * s));
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, W, H);
+  /* work on a small, slightly blurred copy so bed textures and folds blend into one background */
+  const k = Math.min(1, 320 / Math.max(W, H)); const w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k)); const N = w * h;
+  const sc = document.createElement('canvas'); sc.width = w; sc.height = h; const sx = sc.getContext('2d', { willReadFrequently: true });
+  sx.filter = 'blur(' + Math.max(1, Math.round(w / 160)) + 'px)'; sx.drawImage(c, 0, 0, w, h); sx.filter = 'none';
+  const p = sx.getImageData(0, 0, w, h).data;
+  /* background palette from the border (handles two-tone backgrounds and soft shadows) */
+  const edge = []; const bw = Math.max(2, Math.round(Math.min(w, h) * 0.02));
+  for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) if (xx < bw || yy < bw || xx >= w - bw || yy >= h - bw) edge.push(yy * w + xx);
+  const bucket = {}; edge.forEach((i) => { const key = (p[i * 4] >> 4) + ',' + (p[i * 4 + 1] >> 4) + ',' + (p[i * 4 + 2] >> 4); (bucket[key] = bucket[key] || []).push(i); });
+  const groups = Object.values(bucket).sort((a, b) => b.length - a.length); const pal = []; let covered = 0;
+  for (const g of groups) { if (pal.length >= 10 || covered > edge.length * 0.92) break; let r = 0, gg = 0, b = 0; g.forEach((i) => { r += p[i * 4]; gg += p[i * 4 + 1]; b += p[i * 4 + 2]; }); pal.push([r / g.length, gg / g.length, b / g.length]); covered += g.length; }
+  const busy = pal.length >= 8;
+  const dP = (i) => { let m = 1e9; for (const c2 of pal) { const d = Math.abs(p[i * 4] - c2[0]) + Math.abs(p[i * 4 + 1] - c2[1]) + Math.abs(p[i * 4 + 2] - c2[2]); if (d < m) m = d; } return m; };
+  const dN = (a, i) => Math.abs(p[a * 4] - p[i * 4]) + Math.abs(p[a * 4 + 1] - p[i * 4 + 1]) + Math.abs(p[a * 4 + 2] - p[i * 4 + 2]);
+  const T = tol * 1.5, TN = Math.max(8, tol * 0.6);
+  const bg = new Uint8Array(N); const q = new Int32Array(N); let qh = 0, qt = 0;
+  edge.forEach((i) => { if (!bg[i] && dP(i) < T * 1.3) { bg[i] = 1; q[qt++] = i; } });
+  while (qh < qt) { const i = q[qh++]; const xx = i % w;
+    const nb = [xx > 0 ? i - 1 : -1, xx < w - 1 ? i + 1 : -1, i - w, i + w];
+    for (const m of nb) { if (m < 0 || m >= N || bg[m]) continue; if (dP(m) < T || (dN(i, m) < TN && dP(m) < T * 1.8)) { bg[m] = 1; q[qt++] = m; } } }
+  /* keep the main piece(s): drop little leftover specks */
+  const lab = new Int32Array(N).fill(-1); const sizes = []; let id = 0;
+  for (let i = 0; i < N; i++) { if (bg[i] || lab[i] >= 0) continue; let n = 0; qh = 0; qt = 0; q[qt++] = i; lab[i] = id;
+    while (qh < qt) { const j = q[qh++]; n++; const xx = j % w; const nb = [xx > 0 ? j - 1 : -1, xx < w - 1 ? j + 1 : -1, j - w, j + w];
+      for (const m of nb) { if (m < 0 || m >= N || bg[m] || lab[m] >= 0) continue; lab[m] = id; q[qt++] = m; } }
+    sizes.push(n); id++; }
+  if (!sizes.length) return { blob: null, busy: busy };
+  const big = Math.max(...sizes); if (big < N * 0.02) return { blob: null, busy: busy };
+  const mk = document.createElement('canvas'); mk.width = w; mk.height = h; const mx = mk.getContext('2d'); const md = mx.createImageData(w, h);
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let i = 0; i < N; i++) { if (bg[i] || sizes[lab[i]] < big * 0.12) continue; md.data[i * 4 + 3] = 255; const xx = i % w, yy = (i / w) | 0; if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+  mx.putImageData(md, 0, 0);
+  /* scale the soft mask back up onto the full photo */
+  x.globalCompositeOperation = 'destination-in'; x.imageSmoothingEnabled = true; x.drawImage(mk, 0, 0, W, H); x.globalCompositeOperation = 'source-over';
+  const f = W / w; const pad = Math.round(Math.max(x1 - x0, y1 - y0) * f * 0.04);
+  const X0 = Math.max(0, Math.floor(x0 * f) - pad), Y0 = Math.max(0, Math.floor(y0 * f) - pad), X1 = Math.min(W, Math.ceil((x1 + 1) * f) + pad), Y1 = Math.min(H, Math.ceil((y1 + 1) * f) + pad);
+  const o = document.createElement('canvas'); o.width = X1 - X0; o.height = Y1 - Y0; o.getContext('2d').drawImage(c, X0, Y0, o.width, o.height, 0, 0, o.width, o.height);
+  const out = await new Promise((res) => o.toBlob(res, 'image/png'));
+  return { blob: out, busy: busy };
+}
+/* tap-to-erase: removes the touching area of similar colour */
+async function wandErase(blob, fx, fy, tol) {
+  const img = await blobImg(blob); const W = img.width, H = img.height;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+  const im = x.getImageData(0, 0, W, H); const p = im.data; const N = W * H;
+  const sx = Math.min(W - 1, Math.max(0, Math.round(fx * W))), sy = Math.min(H - 1, Math.max(0, Math.round(fy * H))); const s0 = sy * W + sx;
+  if (p[s0 * 4 + 3] < 20) return null;
+  let r = 0, g = 0, b = 0, n = 0; for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const xx = sx + dx, yy = sy + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const i = yy * W + xx; if (p[i * 4 + 3] < 20) continue; r += p[i * 4]; g += p[i * 4 + 1]; b += p[i * 4 + 2]; n++; }
+  r /= n; g /= n; b /= n; const T = tol * 1.6;
+  const seen = new Uint8Array(N); const q = new Int32Array(N); let qh = 0, qt = 0; q[qt++] = s0; seen[s0] = 1;
+  while (qh < qt) { const i = q[qh++]; p[i * 4 + 3] = 0; const xx = i % W; const nb = [xx > 0 ? i - 1 : -1, xx < W - 1 ? i + 1 : -1, i - W, i + W];
+    for (const m of nb) { if (m < 0 || m >= N || seen[m]) continue; seen[m] = 1; if (p[m * 4 + 3] < 20) continue; const d = Math.abs(p[m * 4] - r) + Math.abs(p[m * 4 + 1] - g) + Math.abs(p[m * 4 + 2] - b); if (d < T) q[qt++] = m; else if (d < T * 1.4) p[m * 4 + 3] = Math.min(p[m * 4 + 3], 120); } }
+  x.putImageData(im, 0, 0);
+  return new Promise((res) => c.toBlob(res, 'image/png'));
+}
+async function wdCut() {
+  const d = wd.draft; if (!d || !d.orig) return;
+  wd.busy = true; d.tried = true; wd.msg = 'Cutting it out\u2026'; renderOutfits();
+  try {
+    const src = await mget(d.orig); const res = await removeBg(src, d.tol || 40);
+    if (!res.blob) { wd.msg = 'Hmm, this one didn\u2019t cut out well. Try sliding the strength lower, leave a little background around the piece when cropping, or use a background that contrasts with it \u2661'; }
+    else { if (d.photo !== d.orig && !(d.hist || []).includes(d.photo)) { mdel(d.photo); } d.hist = []; const id = newId(); await mput(id, res.blob); d.photo = id; d.newIds.push(id); await murl(id); wd.msg = res.busy ? 'Done! The background looked busy, so check the edges \u2661' : 'Background removed \u2661'; }
+  } catch (err) { wd.msg = 'Couldn\u2019t cut this photo out. Try another one?'; }
+  wd.busy = false; renderOutfits();
+}
+async function composeLook(lk) {
+  const W = 900, H = 1200; const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#FFF6F9'); gr.addColorStop(1, '#FCE4EC'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  const ps = (lk.pieces || []).slice().sort((a, b) => (a.z || 1) - (b.z || 1));
+  for (const p of ps) { const it = wdItem(p.item); if (!it || !it.photo) continue; try { const im = await blobImg(await mget(it.photo)); const w = (p.w / 100) * W; const h = w * (im.height / im.width); x.drawImage(im, (p.x / 100) * W, (p.y / 100) * H, w, h); } catch (e) {} }
+  return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.86));
+}
+$('outfits').addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-wdtab]'); if (t) { wd.tab = t.dataset.wdtab; wd.msg = ''; renderOutfits(); return; }
+  if (e.target.id === 'lk-board' && wd.sel >= 0) { wd.sel = -1; renderOutfits(); return; }
+  if (e.target.id === 'wd-img' && wd.draft && wd.draft.erase && !wd.busy) {
+    const d = wd.draft; const im = e.target; const r = im.getBoundingClientRect(); const nw = im.naturalWidth, nh = im.naturalHeight; if (!nw) return;
+    const sc = Math.min(r.width / nw, r.height / nh); const dw = nw * sc, dh = nh * sc; const ox = r.left + (r.width - dw) / 2, oy = r.top + (r.height - dh) / 2;
+    const fx = (e.clientX - ox) / dw, fy = (e.clientY - oy) / dh; if (fx < 0 || fy < 0 || fx > 1 || fy > 1) return;
+    wd.busy = true; wd.msg = 'Erasing\u2026'; renderOutfits();
+    try { const out = await wandErase(await mget(d.photo), fx, fy, d.tol || 40); if (out) { const id = newId(); await mput(id, out); await murl(id); (d.hist = d.hist || []).push(d.photo); d.photo = id; d.newIds.push(id); wd.msg = 'Erased \u2661 Tap more spots, or Undo'; } else wd.msg = 'That spot is already clear \u2661'; }
+    catch (err) { wd.msg = 'Couldn\u2019t erase that spot.'; }
+    wd.busy = false; renderOutfits(); return;
+  }
+  const b = e.target.closest('button'); if (!b) return; const ds = b.dataset; const d = wd.draft; const lk = wd.look;
+  if (ds.wd === 'add') { wd.draft = { name: '', cat: wd.cat !== 'All' ? wd.cat : WD.cats[0], photo: '', orig: '', tol: 40, newIds: [] }; wd.msg = ''; wd.idel = false; }
+  else if (ds.wdedit) { const it = wdItem(ds.wdedit); wd.draft = Object.assign({}, it, { orig: '', newIds: [], tol: 40, hist: [], erase: false, alpha: true }); wd.msg = ''; wd.idel = false; }
+  else if (ds.wd === 'cancel' && d) { d.newIds.forEach(mdel); wd.draft = null; wd.msg = ''; }
+  else if (ds.wdic && d) d.cat = ds.wdic;
+  else if (ds.wd === 'cut' && d) { wdCut(); return; }
+  else if (ds.wd === 'uncut' && d) {
+    const prev = (d.hist || []).pop() || d.orig;
+    if (d.photo !== prev && d.photo !== d.orig && d.newIds.includes(d.photo)) { mdel(d.photo); d.newIds = d.newIds.filter((y) => y !== d.photo); }
+    d.photo = prev; if (d.photo === d.orig) d.tried = false; wd.msg = '';
+  }
+  else if (ds.wd === 'erase' && d) { d.erase = !d.erase; wd.msg = ''; }
+  else if (ds.wd === 'crop' && d) { try { const im = await blobImg(await mget(d.photo)); d.cw = im.naturalWidth || im.width; d.ch = im.naturalHeight || im.height; d.crop = { x: 6, y: 6, w: 88, h: 88 }; wd.msg = ''; } catch (err) { wd.msg = 'Couldn\u2019t open this photo to crop.'; } }
+  else if (ds.wd === 'crop-no' && d) { d.crop = null; }
+  else if (ds.wd === 'crop-ok' && d && d.crop) {
+    wd.busy = true; renderOutfits();
+    try {
+      const b0 = await mget(d.photo); const im = await blobImg(b0); const c = d.crop; const W = im.naturalWidth || im.width, H = im.naturalHeight || im.height;
+      const sx = Math.round((c.x / 100) * W), sy = Math.round((c.y / 100) * H), sw = Math.max(8, Math.round((c.w / 100) * W)), sh = Math.max(8, Math.round((c.h / 100) * H));
+      const cv = document.createElement('canvas'); cv.width = sw; cv.height = sh; cv.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
+      const png = /png/i.test(b0.type) || d.photo !== d.orig || d.alpha;
+      const out = await new Promise((res) => cv.toBlob(res, png ? 'image/png' : 'image/jpeg', 0.88));
+      const id = newId(); await mput(id, out); await murl(id); (d.hist = d.hist || []).push(d.photo); d.photo = id; d.newIds.push(id);
+      if (d.orig && (d.hist.length === 1 && d.hist[0] === d.orig) && !png) { d.orig = id; d.hist = []; }
+      wd.msg = 'Cropped \u2661';
+    } catch (err) { wd.msg = 'Couldn\u2019t crop this photo.'; }
+    d.crop = null; wd.busy = false;
+  }
+  else if (ds.wd === 'save' && d) {
+    const name = ($('wd-name').value || '').trim(); if (!d.photo && !name) { wd.msg = 'Add a photo or a name first \u2661'; renderOutfits(); return; }
+    const old = d.id ? wdItem(d.id) : null;
+    const keep = { id: d.id || newId(), name: name, cat: d.cat || WD.cats[0], photo: d.photo, added: d.added || TODAY, worn: d.worn || 0, lastWorn: d.lastWorn || '' };
+    if (old && old.photo && old.photo !== keep.photo) mdel(old.photo);
+    if (d.orig && d.orig !== keep.photo) mdel(d.orig);
+    d.newIds.filter((y) => y !== keep.photo && y !== d.orig).forEach(mdel);
+    if (old) Object.assign(old, keep); else WD.items.push(keep);
+    wd.draft = null; wd.msg = ''; save(); toast(old ? 'Piece updated \u2661' : 'Added to your wardrobe \u2661');
+  }
+  else if (ds.wd === 'idel') wd.idel = true;
+  else if (ds.wd === 'idel-no') wd.idel = false;
+  else if (ds.wd === 'idel-yes' && d) { const it = wdItem(d.id); if (it && it.photo) mdel(it.photo); d.newIds.forEach(mdel); WD.items = WD.items.filter((y) => y.id !== d.id); data.wardrobe.items = WD.items; WD.looks.forEach((l) => { l.pieces = (l.pieces || []).filter((p) => p.item !== d.id); }); wd.draft = null; wd.idel = false; save(); }
+  else if (ds.wdcat) { wd.cat = ds.wdcat; }
+  else if (ds.wd === 'catedit') wd.catEdit = !wd.catEdit;
+  else if (ds.wd === 'lnew') { wd.look = { name: '', date: '', pieces: [] }; wd.sel = -1; wd.msg = ''; wd.ldel = false; }
+  else if (ds.wdlook) { const l = WD.looks.find((y) => y.id === ds.wdlook); wd.look = JSON.parse(JSON.stringify(l)); wd.sel = -1; wd.msg = ''; wd.ldel = false; }
+  else if (ds.wdpc) wd.pcat = ds.wdpc;
+  else if (ds.wdpick && lk) { const z = Math.max(0, ...lk.pieces.map((p) => p.z || 1)) + 1; const n = lk.pieces.length; lk.pieces.push({ item: ds.wdpick, x: 26 + (n % 3) * 6, y: 14 + (n % 4) * 6, w: 46, z: z }); wd.sel = lk.pieces.length - 1; }
+  else if (ds.lk2 && lk && wd.sel >= 0) {
+    const p = lk.pieces[wd.sel]; const zs = lk.pieces.map((q) => q.z || 1);
+    if (ds.lk2 === 'smaller') p.w = Math.max(12, p.w - 6); else if (ds.lk2 === 'bigger') p.w = Math.min(100, p.w + 6);
+    else if (ds.lk2 === 'front') p.z = Math.max(...zs) + 1; else if (ds.lk2 === 'back') { lk.pieces.forEach((q) => { q.z = (q.z || 1) + 1; }); p.z = 1; }
+    else if (ds.lk2 === 'remove') { lk.pieces.splice(wd.sel, 1); wd.sel = -1; }
+  }
+  else if (ds.wd === 'lcancel') { wd.look = null; wd.msg = ''; wd.sel = -1; }
+  else if (ds.wd === 'lsave' && lk) {
+    if (!lk.pieces.length) { wd.msg = 'Add at least one piece to your look \u2661'; renderOutfits(); return; }
+    lk.name = ($('lk-name').value || '').trim(); lk.date = $('lk-date').value || '';
+    if (lk.id) { const i = WD.looks.findIndex((y) => y.id === lk.id); WD.looks[i] = lk; } else { lk.id = newId(); lk.created = TODAY; lk.worn = []; WD.looks.push(lk); }
+    wd.look = null; wd.sel = -1; wd.msg = ''; save(); toast(lk.date ? 'Look saved and planned \u2661' : 'Look saved \u2661');
+  }
+  else if (ds.wd === 'ldel') wd.ldel = true;
+  else if (ds.wd === 'ldel-no') wd.ldel = false;
+  else if (ds.wd === 'ldel-yes' && lk) { WD.looks = WD.looks.filter((y) => y.id !== lk.id); data.wardrobe.looks = WD.looks; wd.look = null; wd.ldel = false; save(); }
+  else if (ds.wd === 'wore' && lk) {
+    wd.busy = true; renderOutfits();
+    try {
+      const real = WD.looks.find((y) => y.id === lk.id); Object.assign(real, lk, { name: ($('lk-name').value || '').trim() || lk.name });
+      const blob = await composeLook(real); const pid = newId(); await mput(pid, blob);
+      const names = []; real.pieces.forEach((p) => { const it = wdItem(p.item); if (it) { it.worn = (it.worn || 0) + 1; it.lastWorn = TODAY; if (it.name && !names.includes(it.name)) names.push(it.name); } });
+      real.worn = (real.worn || []).concat(TODAY);
+      data.outfits.push({ id: newId(), date: TODAY, occasion: '', felt: [], rating: 0, pieces: names, note: real.name ? 'From my look \u201c' + real.name + '\u201d' : 'From my look', photo: pid, fav: false, look: real.id });
+      save(); wd.look = null; wd.tab = 'log'; toast('Logged in your Outfit Archive \u2661'); fxFall && fxFall();
+    } catch (err) { wd.msg = 'Couldn\u2019t log this look. Try again?'; }
+    wd.busy = false;
+  }
+  else return;
+  renderOutfits();
+  if (ds.wd === 'add' || ds.wdedit || ds.wd === 'lnew' || ds.wdlook) window.scrollTo({ top: 0 });
+});
+document.addEventListener('click', (e) => { if (e.target.closest('[data-golook]')) { wd.tab = 'looks'; wd.look = null; } }, true);
+$('outfits').addEventListener('input', (e) => {
+  if (e.target.id === 'wd-q') { wd.q = e.target.value; $('wd-grid').innerHTML = wdGridHtml(); hydrateIn($('wd-grid')); }
+  else if (e.target.dataset && e.target.dataset.wdf === 'name' && wd.draft) wd.draft.name = e.target.value;
+  else if (e.target.dataset && e.target.dataset.wdl && wd.look) wd.look[e.target.dataset.wdl] = e.target.value;
+});
+$('outfits').addEventListener('change', async (e) => {
+  const d = wd.draft;
+  if (e.target.id === 'wd-tol' && d) { d.tol = +e.target.value; if (!d.erase && d.orig && !d.alpha && !(d.hist || []).length) wdCut(); return; }
+  if (e.target.id !== 'wd-photo' || !d) return;
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  d.name = $('wd-name').value;
+  wd.msg = 'Adding photo\u2026'; renderOutfits();
+  try { const sk = await shrinkKeep(f); const id = newId(); await mput(id, sk.blob); await murl(id); if (d.photo && d.newIds.includes(d.photo)) mdel(d.photo); d.photo = id; d.orig = id; d.alpha = sk.alpha; d.hist = []; d.erase = false; d.tried = false; d.newIds.push(id); wd.msg = sk.alpha ? 'Already cut out, so we kept it see-through \u2661' : 'Tap Remove background for a neat cut-out \u2661'; }
+  catch (err) { wd.msg = 'Couldn\u2019t save that photo. Your phone may be low on space.'; }
+  renderOutfits();
+});
+const crd = { on: false };
+$('outfits').addEventListener('pointerdown', (e) => {
+  const h = e.target.closest('[data-crh]'); if (!h || !wd.draft || !wd.draft.crop) return;
+  e.preventDefault(); e.stopPropagation(); const r = $('cr-st').getBoundingClientRect();
+  Object.assign(crd, { on: true, k: h.dataset.crh, sx: e.clientX, sy: e.clientY, r: r, c0: Object.assign({}, wd.draft.crop) });
+  try { h.setPointerCapture(e.pointerId); } catch (err) {}
+}, true);
+$('outfits').addEventListener('pointermove', (e) => {
+  if (!crd.on) return; e.preventDefault();
+  const dx = ((e.clientX - crd.sx) / crd.r.width) * 100, dy = ((e.clientY - crd.sy) / crd.r.height) * 100; const c0 = crd.c0; const M = 8; let { x, y, w, h } = c0;
+  if (crd.k === 'move') { x = Math.min(100 - w, Math.max(0, c0.x + dx)); y = Math.min(100 - h, Math.max(0, c0.y + dy)); }
+  else {
+    if (crd.k.includes('w')) { x = Math.min(c0.x + c0.w - M, Math.max(0, c0.x + dx)); w = c0.x + c0.w - x; }
+    if (crd.k.includes('e')) { w = Math.min(100 - c0.x, Math.max(M, c0.w + dx)); }
+    if (crd.k.includes('n')) { y = Math.min(c0.y + c0.h - M, Math.max(0, c0.y + dy)); h = c0.y + c0.h - y; }
+    if (crd.k.includes('s')) { h = Math.min(100 - c0.y, Math.max(M, c0.h + dy)); }
+  }
+  wd.draft.crop = { x: x, y: y, w: w, h: h }; const bx = $('cr-box'); bx.style.left = x + '%'; bx.style.top = y + '%'; bx.style.width = w + '%'; bx.style.height = h + '%';
+}, true);
+const crEnd = () => { crd.on = false; };
+$('outfits').addEventListener('pointerup', crEnd, true); $('outfits').addEventListener('pointercancel', crEnd, true);
+const drag = { on: false };
+$('outfits').addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('#lk-board .lkp'); if (!el || !wd.look) return;
+  e.preventDefault(); const i = +el.dataset.pi; const p = wd.look.pieces[i]; const r = $('lk-board').getBoundingClientRect();
+  Object.assign(drag, { on: true, el: el, i: i, sx: e.clientX, sy: e.clientY, px: p.x, py: p.y, r: r, moved: false });
+  try { el.setPointerCapture(e.pointerId); } catch (err) {}
+  document.querySelectorAll('#lk-board .lkp.sel').forEach((x) => x.classList.remove('sel')); el.classList.add('sel');
+});
+$('outfits').addEventListener('pointermove', (e) => {
+  if (!drag.on) return; e.preventDefault();
+  const dx = ((e.clientX - drag.sx) / drag.r.width) * 100, dy = ((e.clientY - drag.sy) / drag.r.height) * 100;
+  if (Math.abs(dx) + Math.abs(dy) > 1) drag.moved = true;
+  const p = wd.look.pieces[drag.i]; p.x = Math.round(Math.min(95, Math.max(-40, drag.px + dx)) * 10) / 10; p.y = Math.round(Math.min(95, Math.max(-40, drag.py + dy)) * 10) / 10;
+  drag.el.style.left = p.x + '%'; drag.el.style.top = p.y + '%';
+});
+const dragEnd = () => { if (!drag.on) return; drag.on = false; wd.sel = drag.i; renderOutfits(); };
+$('outfits').addEventListener('pointerup', dragEnd); $('outfits').addEventListener('pointercancel', dragEnd);
+lmBind($('outfits'), 'wdcats', () => WD.cats, (l) => { WD.cats = l; data.wardrobe.cats = l; if (!l.includes(wd.cat)) wd.cat = 'All'; if (!l.includes(wd.pcat)) wd.pcat = 'All'; }, (o, n) => { WD.items.forEach((x) => { if (x.cat === o) x.cat = n; }); if (wd.cat === o) wd.cat = n; }, () => renderOutfits());
 
 lmBind($('outfits'), 'occs', () => data.occList, (l) => { data.occList = l; if (of.draft && of.draft.occasion && !l.includes(of.draft.occasion)) of.draft.occasion = ''; }, (o, n) => { data.outfits.forEach((x) => { if (x.occasion === o) x.occasion = n; }); if (of.draft && of.draft.occasion === o) of.draft.occasion = n; if (of.filter === o) of.filter = n; }, () => renderOutfits());
 
@@ -3072,6 +3423,7 @@ function homeTasks() {
   const heart = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#fff" aria-hidden="true" style="display:block"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>';
   return '<div class="card hcard htasks"><div class="lvhead"><b class="sth" style="margin:0;flex:1">Today\u2019s plans</b><a href="#tasks" class="small" style="color:var(--rose);font-weight:700;text-decoration:none;padding:6px">See all \u203a</a><button type="button" class="lvmini plus" data-htadd aria-expanded="' + !!hm2.tadd + '" aria-label="Add a task or event">' + (hm2.tadd ? '\u00d7' : '+') + '</button></div>' +
     (hm2.tadd ? '<div class="tadd"><label for="ht-title" class="sr">New task or event</label><input id="ht-title" maxlength="120" placeholder="Add a task or event\u2026"><button type="button" class="pill solid" data-htsave>Add</button></div><div class="two"><label>Date<input type="date" id="ht-date" value="' + TODAY + '"></label><label>Time (optional)<input type="time" id="ht-time"></label></div>' : '') +
+    ((data.wardrobe ? data.wardrobe.looks : []).filter((l) => l.date === TODAY).map((l) => '<a class="lktoday" href="#outfits" data-golook>\u2661 Wear today: <b>' + esc(l.name || 'your planned look') + '</b> \u203a</a>').join('')) +
     (open.length ? '<div class="tlist">' + open.slice(0, 4).map((t) => '<div class="trow"><button type="button" class="tchk" data-htdone="' + esc(t.id) + '" aria-label="Mark done: ' + esc(t.title) + '"><span class="dot"></span></button><span class="ttext" style="cursor:default"><span>' + esc(t.title) + '</span><span class="small">' + (t.date < TODAY ? 'Overdue \u00b7 ' + esc(fmtDate(t.date)) : 'Today') + (t.time ? ' \u00b7 ' + esc(t.time) : '') + '</span></span></div>').join('') + '</div>' + (open.length > 4 ? '<a href="#tasks" class="small" style="color:var(--rose);font-weight:700;text-decoration:none">+' + (open.length - 4) + ' more \u203a</a>' : '')
       : '<span class="small">Nothing planned today. Enjoy your soft day \u2661</span>') + '</div>';
 }
@@ -3188,6 +3540,7 @@ async function buildBackup() {
   for (const l of data.love || []) for (const ph of l.photos || []) { try { const b = await mget(ph); if (b) media[ph] = { type: b.type, b64: await toB64(b) }; } catch (e) {} }
   for (const o of data.wishes || []) { if (o.photo) { try { const b = await mget(o.photo); if (b) media[o.photo] = { type: b.type, b64: await toB64(b) }; } catch (e) {} } }
   for (const k of Object.keys(data.journal || {})) for (const m of data.journal[k].moments || []) for (const ph of m.photos || []) { try { const b = await mget(ph); if (b) media[ph] = { type: b.type, b64: await toB64(b) }; } catch (e) {} }
+  for (const it of ((data.wardrobe || {}).items || [])) { if (it.photo) { try { const b = await mget(it.photo); if (b) media[it.photo] = { type: b.type, b64: await toB64(b) }; } catch (e) {} } }
   for (const o of data.outfits) { if (o.photo) { try { const b = await mget(o.photo); if (b) media[o.photo] = { type: b.type, b64: await toB64(b) }; } catch (e) {} } }
   return new Blob([JSON.stringify({ app: 'soft-life-diary', version: 1, created: new Date().toISOString(), data: data, media: media })], { type: 'application/json' });
 }
