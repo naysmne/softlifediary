@@ -348,6 +348,9 @@ details p{margin:0 0 12px;white-space:pre-wrap}
 .up:focus-within{outline:3px solid var(--pink);outline-offset:2px}
 .rm{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center}
 .msg{min-height:20px;font-size:14px;font-weight:600;color:var(--rose)}
+.sset{padding:0;margin-top:12px}.sset>summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:58px;padding:14px 20px}.sset>summary::-webkit-details-marker{display:none}.sset>summary .stt{flex:1;margin:0}
+.sset>summary::after{content:'\25BE';color:var(--rose);font-size:14px}.sset[open]>summary::after{content:'\25B4'}.ssbody{padding:0 20px 20px;margin:0;background:none;box-shadow:none;border:0}
+.stwarn{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:90;display:grid;gap:4px;padding:14px 16px;border-radius:18px;background:#fff;border:2px solid var(--rose);box-shadow:0 10px 30px rgba(150,60,90,.25);font-size:14px;color:var(--ink)}.stwarn a{color:var(--rose);font-weight:700;text-decoration:none}
 .lock{position:fixed;inset:0;z-index:100;background:linear-gradient(170deg,#FFF6F4,#FCE4EC 60%,#F3EAFB);display:grid;place-items:center;padding:24px;overflow:auto}.lock[hidden]{display:none}
 .lkin{width:100%;max-width:320px;display:grid;gap:16px;justify-items:center;text-align:center}.lkdots{display:flex;gap:14px}.lkdots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--rose)}.lkdots i.f{background:var(--rose)}
 .lkpad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center}.lkpad button{height:72px;border-radius:50%;border:1.5px solid #F2C4D3;background:rgba(255,255,255,.85);font-size:26px;font-weight:700;color:var(--ink)}.lkpad button:active{background:var(--blush)}.lkpad .lkx{border:0;background:none;font-size:20px}
@@ -663,7 +666,7 @@ nav a[aria-current=page]{background:var(--blush);color:var(--ink);font-weight:70
 <div class="lb" id="lb" hidden role="dialog" aria-label="Photo"><button type="button" id="lb-x" aria-label="Close photo">×</button><img id="lb-img" alt=""></div>
 
 <script>
-{
+(async () => {
 const KEY = 'softlifediary:v1';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -754,14 +757,53 @@ const HEART = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-
 const SPARK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2577F" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/></svg>';
 const CROSS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
+/* ---- Storage: full diary in IndexedDB (large), with a localStorage copy while it fits ---- */
+let ddb = null;
+const openDDB = () => ddb || (ddb = new Promise((res, rej) => { try { const r = indexedDB.open('softlifediary-data', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error('blocked')); } catch (e) { rej(e); } }));
+const withTimeout = (pr, ms) => Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+async function ddbGet(k) { const db = await openDDB(); return new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
+async function ddbPut(k, v) { const db = await openDDB(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('abort')); }); }
 let data = { habits: DEFAULT_HABITS.slice(), days: {}, journal: {}, affShift: {}, items: [] };
-try { const raw = localStorage.getItem(KEY); if (raw) data = Object.assign(data, JSON.parse(raw)); } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
+{
+  let fromLS = null, fromDB = null;
+  try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); if (o && !o.__slim) fromLS = o; } } catch (e) {}
+  try { fromDB = await withTimeout(ddbGet('data'), 2500); } catch (e) {}
+  const pick = fromDB && (!fromLS || (fromDB._ts || 0) > (fromLS._ts || 0)) ? fromDB : fromLS;
+  if (pick) data = Object.assign(data, pick);
+}
+const st = { lsFull: true, dbOk: true, warned: false, timer: 0 };
+function slimCopy() {
+  const j = {}; Object.keys(data.journal || {}).forEach((k) => { if (data.journal[k] && data.journal[k].saved) j[k] = { saved: 1 }; });
+  return { __slim: true, _ts: data._ts, days: data.days, journal: j, settings: { checkin: (data.settings || {}).checkin || {} }, water: data.water ? { goalMl: data.water.goalMl, logs: data.water.logs } : undefined, move: data.move ? { logs: data.move.logs } : undefined, sleep: data.sleep ? { logs: data.sleep.logs } : undefined };
+}
+function writeLS() {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); st.lsFull = true; }
+  catch (e) { st.lsFull = false; try { localStorage.setItem(KEY, JSON.stringify(slimCopy())); } catch (e2) {} }
+}
+async function flushDB() {
+  clearTimeout(st.timer); st.timer = 0;
+  try { await withTimeout(ddbPut('data', JSON.parse(JSON.stringify(data))), 4000); st.dbOk = true; }
+  catch (e) { st.dbOk = false; }
+  storageWarn();
+}
+function storageWarn() {
+  const bad = !st.dbOk && !st.lsFull; const el = document.getElementById('st-warn');
+  if (bad && !el) {
+    const d = document.createElement('div'); d.id = 'st-warn'; d.className = 'stwarn'; d.setAttribute('role', 'alert');
+    d.innerHTML = '<b>Your phone is running out of space</b><span>New changes may not save. Please back up your diary and free up some space \u2661</span><a href="#settings">Back up now \u203a</a>';
+    document.body.appendChild(d);
+  } else if (!bad && el) el.remove();
+}
+const save = () => { data._ts = Date.now(); writeLS(); if (!st.timer) st.timer = setTimeout(flushDB, 300); };
+document.addEventListener('visibilitychange', () => { if (document.hidden && st.timer) flushDB(); });
+window.addEventListener('pagehide', () => { if (st.timer) flushDB(); });
+if (!data._ts) { save(); }
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then((p) => { if (!p) navigator.storage.persist().catch(() => {}); }).catch(() => {}); } catch (e) {}
 
 let editing = false;
 const now = new Date();
 const TODAY = dayKey(now);
-const newDayCheck = () => { if (dayKey(new Date()) !== TODAY) location.reload(); };
+const newDayCheck = () => { if (dayKey(new Date()) !== TODAY) flushDB().finally(() => location.reload()); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) newDayCheck(); });
 window.addEventListener('pageshow', newDayCheck); window.addEventListener('focus', newDayCheck);
 const dayNum = Math.floor(parseDay(TODAY).getTime() / 864e5);
@@ -3281,7 +3323,7 @@ async function lockKey(k) {
     drawLock(); const d = $('lock').querySelector('.lkdots'); if (d) d.classList.add('lkshake');
   }
 }
-$('lock').addEventListener('click', (e) => {
+$('lock').addEventListener('click', async (e) => {
   const k = e.target.closest('[data-lkk]'); if (k) { lockKey(k.dataset.lkk); return; }
   const b = e.target.closest('[data-lk]'); if (!b) return;
   if (b.dataset.lk === 'forgot') { lk.forgot = true; lk.msg = ''; drawLock(); $('lk-reset').focus(); }
@@ -3289,6 +3331,8 @@ $('lock').addEventListener('click', (e) => {
   else if (b.dataset.lk === 'reset') {
     if ($('lk-reset').value.trim().toUpperCase() !== 'RESET') { lk.msg = 'Type RESET to confirm'; drawLock(); return; }
     try { localStorage.removeItem(KEY); localStorage.setItem('sld-pinreset', '1'); indexedDB.deleteDatabase('softlifediary-media'); } catch (err) {}
+    try { if (ddb) { (await ddb).close(); } } catch (err) {}
+    await new Promise((res) => { try { const r = indexedDB.deleteDatabase('softlifediary-data'); r.onsuccess = r.onerror = r.onblocked = () => res(); } catch (err) { res(); } });
     location.hash = '#home'; location.reload();
   }
 });
@@ -3519,12 +3563,40 @@ $('settings').addEventListener('click', async (e) => {
   renderSettings();
   const f = $('lk-a'); if (f) f.focus();
 });
-function renderSettings() {
-  h.custom = true;
+const fmtSize = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB');
+async function storageCard() {
+  const el = $('st-card'); if (!el) return;
+  const text = new Blob([JSON.stringify(data)]).size;
+  let used = 0, quota = 0, persisted = false;
+  try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); used = e.usage || 0; quota = e.quota || 0; } } catch (e) {}
+  try { if (navigator.storage && navigator.storage.persisted) persisted = await navigator.storage.persisted(); } catch (e) {}
+  const pct = quota ? Math.min(100, Math.round((used / quota) * 100)) : 0;
+  const low = quota && used / quota > 0.85;
+  const el2 = $('st-card'); if (!el2) return;
+  el2.innerHTML = '' +
+    '<div class="phr"><b>Diary</b><span>' + fmtSize(text) + ' of entries, plans &amp; settings</span></div>' +
+    (used ? '<div class="phr"><b>In total</b><span>' + fmtSize(used) + ' on this phone, photos included</span></div>' : '') +
+    (quota ? '<span class="mbar"' + (low ? ' style="background:#F9D3DF"' : '') + '><i style="width:' + Math.max(2, pct) + '%"></i></span><span class="small">' + (low ? 'Your phone is getting full. Back up your diary and free some space \u2661' : 'Plenty of room left \u2661') + '</span>' : '') +
+    '<span class="small">' + (persisted ? '\u2713 Protected: your phone won\u2019t clear this diary to make space.' : 'Tip: add the app to your Home Screen so your phone keeps your diary safe.') + (!st.dbOk && !st.lsFull ? ' <b style="color:var(--rose)">Some changes couldn\u2019t save.</b>' : '') + '</span>';
+}
+const setOpen = {};
+$('settings').addEventListener('toggle', (e) => { const d = e.target; if (d.classList && d.classList.contains('sset')) setOpen[d.dataset.st] = d.open; }, true);
+function foldSettings() {
+  [...$('settings').children].forEach((card) => {
+    if (!card.classList.contains('card')) return; const t = card.querySelector(':scope > .stt'); if (!t) return;
+    const title = t.textContent.trim(); const det = document.createElement('details'); det.className = 'card sset'; det.dataset.st = title; if (setOpen[title]) det.open = true;
+    const sum = document.createElement('summary'); sum.innerHTML = '<span class="stt">' + esc(title) + '</span>'; det.appendChild(sum);
+    const body = document.createElement('div'); body.className = 'hcard ssbody'; if (card.id) { body.id = card.id; card.removeAttribute('id'); }
+    t.remove(); while (card.firstChild) body.appendChild(card.firstChild); det.appendChild(body); card.replaceWith(det);
+  });
+}
+function renderSettings() { renderSettings0(); foldSettings(); }
+function renderSettings0() {
+  h.custom = true; setTimeout(storageCard, 0);
   $('settings').innerHTML =
     '<div class="card hcard"><span class="stt">Profile</span><label class="sth" for="st-name">Your name</label><input id="st-name" maxlength="24" value="' + esc(S.name || '') + '"><label class="sth" for="st-bday">Your birthday</label><input type="date" id="st-bday" value="' + esc(S.birthday || '') + '"><span class="small">We\u2019ll celebrate you on your day \u2661</span><label class="sth" for="st-cur">Currency</label><div class="cutesel"><select id="st-cur">' + CURRENCIES.map(([c, l]) => '<option value="' + esc(c) + '"' + (CUR() === c ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select></div></div>' +
     '<div class="card hcard"><span class="stt">Daily reminder</span>' + reminderBlock('st') + '<p class="msg" role="status" id="st-rmsg"></p></div>' +
-    lockCard() + backupCard() + customCard() + navCard() +
+    lockCard() + '<div class="card hcard" id="st-card"><span class="stt">Storage</span><span class="small">Checking your space\u2026</span></div>' + backupCard() + customCard() + navCard() +
     '<div class="card hcard"><span class="stt">Sounds</span><label class="sw" style="border-top:0;padding-top:0"><span><b>Cute sounds</b><span class="small">A soft ting when you tick things off</span></span><input type="checkbox" role="switch" id="st-sound"' + (S.sounds !== false ? ' checked' : '') + '><i aria-hidden="true"></i></label></div>';
 }
 
@@ -3572,7 +3644,7 @@ async function doRestore(p) {
   for (const id of Object.keys(p.media || {})) { try { await mput(id, fromB64(p.media[id].b64, p.media[id].type)); } catch (e) {} }
   data = Object.assign({ habits: DEFAULT_HABITS.slice(), days: {}, journal: {}, affShift: {}, items: [] }, p.data);
   try { if (localStorage.getItem('sld-pinreset')) { if (data.settings) delete data.settings.pin; localStorage.removeItem('sld-pinreset'); } } catch (e) {}
-  save(); location.hash = '#home'; location.reload();
+  save(); await flushDB(); location.hash = '#home'; location.reload();
 }
 
 /* ---- Google Drive (only the backup file this app creates; scope drive.file) ---- */
@@ -3838,7 +3910,7 @@ greet(); welcomeBack(); fixWorldCat(); applyNav(); renderMods(); renderRamadan()
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 }
-}
+})();
 </script>
 </body>
 </html>
